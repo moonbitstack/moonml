@@ -1,0 +1,84 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonml/spec"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moondata/col",
+  "moonbitstack/moonvec",
+}
+
+// Values
+pub fn accuracy_score(Array[Int32], Array[Int32]) -> Double raise Refused
+
+pub fn kfold_split(Int32, Int32, seed? : Int32) -> Array[(Array[Int32], Array[Int32])] raise Refused
+
+pub fn mae(Array[Double], Array[Double]) -> Double raise Refused
+
+pub fn mse(Array[Double], Array[Double]) -> Double raise Refused
+
+pub fn r2_score(Array[Double], Array[Double]) -> Double raise Refused
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  Shape(String)
+  NotFitted(String)
+  Param(String)
+  Convergence(String)
+  Data(String)
+}
+
+// Types and methods
+pub(all) struct Matrix {
+  rows : Int32
+  cols : Int32
+  data : Array[Double]
+}
+pub fn Matrix::from_dataframe(@col.DataFrame, Array[String]) -> Self raise Refused
+pub fn Matrix::from_ndarray(@moonvec.NDArray) -> Self raise Refused
+pub fn Matrix::from_rows(Array[Array[Double]]) -> Self raise Refused
+pub fn Matrix::get(Self, Int32, Int32) -> Double
+pub fn Matrix::new(Int32, Int32, Array[Double]) -> Self raise Refused
+pub fn Matrix::row(Self, Int32) -> Array[Double]
+pub fn Matrix::set(Self, Int32, Int32, Double) -> Unit
+pub fn Matrix::subset_rows(Self, Array[Int32]) -> Self raise Refused
+pub fn Matrix::to_ndarray(Self) -> @moonvec.NDArray raise Refused
+pub fn Matrix::zeros(Int32, Int32) -> Self raise Refused
+
+pub struct Pipeline[T, R] {
+  transformer : T
+  regressor : R
+}
+pub fn[T : Transformer, R : Regressor] Pipeline::fit(Self[T, R], Matrix, Array[Double]) -> Self[T, R] raise Refused
+pub fn[T, R] Pipeline::new(T, R) -> Self[T, R]
+pub fn[T : Transformer, R : Regressor] Pipeline::predict(Self[T, R], Matrix) -> Array[Double] raise Refused
+
+pub struct StandardScaler {
+  mean : Array[Double]
+  scale : Array[Double]
+  fitted : Bool
+}
+pub fn StandardScaler::fit(Self, Matrix) -> Self raise Refused
+pub fn StandardScaler::fit_transform(Self, Matrix) -> (Self, Matrix) raise Refused
+pub fn StandardScaler::new() -> Self
+pub fn StandardScaler::transform(Self, Matrix) -> Matrix raise Refused
+pub impl Transformer for StandardScaler
+
+// Type aliases
+
+// Traits
+pub(open) trait Classifier {
+  fn fit(Self, Matrix, Array[Int32]) -> Self raise Refused
+  fn predict(Self, Matrix) -> Array[Int32] raise Refused
+  fn predict_proba(Self, Matrix) -> Matrix raise Refused
+}
+
+pub(open) trait Regressor {
+  fn fit(Self, Matrix, Array[Double]) -> Self raise Refused
+  fn predict(Self, Matrix) -> Array[Double] raise Refused
+}
+
+pub(open) trait Transformer {
+  fn fit(Self, Matrix) -> Self raise Refused
+  fn transform(Self, Matrix) -> Matrix raise Refused
+}

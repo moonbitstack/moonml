@@ -1,0 +1,6 @@
+pkgtype(kind: "executable")
+
+import {
+  "moonbitstack/moonml",
+  "moonbitstack/moonml/spec",
+}

@@ -1,0 +1,14 @@
+import {
+  "moonbitstack/moonml/spec",
+  "moonbitstack/moonml/linear",
+  "moonbitstack/moonml/tree",
+  "moonbitstack/moonml/gbdt",
+  "moonbitstack/moonml/neighbors",
+  "moonbitstack/moonml/cluster",
+  "moonbitstack/moonml/automl",
+}
+
+import {
+  "moonbitstack/moonvec/index",
+  "moonbitstack/moondata/col",
+} for "test"

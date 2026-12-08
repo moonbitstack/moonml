@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonml/cluster"
+
+import {
+  "moonbitstack/moonml/spec",
+}
+
+// Values
+pub fn ca_step_1d(Array[Int32], Int32) -> Array[Int32]
+
+// Errors
+
+// Types and methods
+pub struct DBSCAN {
+  eps : Double
+  min_samples : Int32
+  labels : Array[Int32]
+}
+pub fn DBSCAN::fit_predict(Self, @spec.Matrix) -> Array[Int32]
+pub fn DBSCAN::new(eps? : Double, min_samples? : Int32) -> Self raise @spec.Refused
+
+pub struct KMeans {
+  k : Int32
+  max_iter : Int32
+  seed : Int32
+  centroids : Array[Array[Double]]
+  labels : Array[Int32]
+  inertia : Double
+  fitted : Bool
+}
+pub fn KMeans::fit(Self, @spec.Matrix) -> Self raise @spec.Refused
+pub fn KMeans::new(k? : Int32, max_iter? : Int32, seed? : Int32) -> Self raise @spec.Refused
+pub fn KMeans::predict(Self, @spec.Matrix) -> Array[Int32] raise @spec.Refused
+
+pub struct PCA {
+  n_components : Int32
+  mean : Array[Double]
+  components : Array[Array[Double]]
+  explained_variance_ratio : Array[Double]
+  fitted : Bool
+}
+pub fn PCA::fit(Self, @spec.Matrix) -> Self raise @spec.Refused
+pub fn PCA::new(n_components? : Int32) -> Self raise @spec.Refused
+pub fn PCA::transform(Self, @spec.Matrix) -> @spec.Matrix raise @spec.Refused
+pub impl @spec.Transformer for PCA
+
+// Type aliases
+
+// Traits

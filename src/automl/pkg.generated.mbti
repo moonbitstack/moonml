@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonml/automl"
+
+import {
+  "moonbitstack/moonml/gbdt",
+  "moonbitstack/moonml/linear",
+  "moonbitstack/moonml/spec",
+  "moonbitstack/moonml/tree",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AutoRegressor {
+  folds : Int32
+  seed : Int32
+  best_name : String
+  best_cv_mse : Double
+  trials : Array[TrialResult]
+  ridge_model : @linear.Ridge?
+  lasso_model : @linear.Lasso?
+  rf_model : @tree.RandomForestRegressor?
+  gbdt_model : @gbdt.GBDT?
+}
+pub fn AutoRegressor::fit(Self, @spec.Matrix, Array[Double]) -> Self raise @spec.Refused
+pub fn AutoRegressor::new(folds? : Int32, seed? : Int32) -> Self raise @spec.Refused
+pub fn AutoRegressor::predict(Self, @spec.Matrix) -> Array[Double] raise @spec.Refused
+
+pub(all) struct TrialResult {
+  name : String
+  cv_mse : Double
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonml"
+
+import {
+  "moonbitstack/moonml/automl",
+  "moonbitstack/moonml/cluster",
+  "moonbitstack/moonml/gbdt",
+  "moonbitstack/moonml/linear",
+  "moonbitstack/moonml/neighbors",
+  "moonbitstack/moonml/spec",
+  "moonbitstack/moonml/tree",
+}
+
+// Values
+pub fn auto_regressor(folds? : Int32) -> @automl.AutoRegressor raise @spec.Refused
+
+pub fn decision_tree(max_depth? : Int32) -> @tree.DecisionTreeRegressor raise @spec.Refused
+
+pub fn gbdt(n_estimators? : Int32, learning_rate? : Double, max_depth? : Int32) -> @gbdt.GBDT raise @spec.Refused
+
+pub fn kmeans(k? : Int32) -> @cluster.KMeans raise @spec.Refused
+
+pub fn knn_regressor(k? : Int32) -> @neighbors.KNeighborsRegressor raise @spec.Refused
+
+pub fn lasso(alpha? : Double) -> @linear.Lasso raise @spec.Refused
+
+pub fn logistic(c? : Double) -> @linear.LogisticRegression raise @spec.Refused
+
+pub fn matrix(Array[Array[Double]]) -> @spec.Matrix raise @spec.Refused
+
+pub fn pca(n_components? : Int32) -> @cluster.PCA raise @spec.Refused
+
+pub fn ridge(alpha? : Double) -> @linear.Ridge raise @spec.Refused
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

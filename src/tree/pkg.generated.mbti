@@ -1,0 +1,69 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonml/tree"
+
+import {
+  "moonbitstack/moonml/spec",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+type ClfNode
+
+pub struct DecisionTreeClassifier {
+  max_depth : Int32
+  min_samples_split : Int32
+  n_classes : Int32
+  root : ClfNode?
+  in_dim : Int32
+}
+pub fn DecisionTreeClassifier::fit(Self, @spec.Matrix, Array[Int32]) -> Self raise @spec.Refused
+pub fn DecisionTreeClassifier::new(max_depth? : Int32, min_samples_split? : Int32) -> Self raise @spec.Refused
+pub fn DecisionTreeClassifier::predict(Self, @spec.Matrix) -> Array[Int32] raise @spec.Refused
+pub fn DecisionTreeClassifier::predict_proba(Self, @spec.Matrix) -> @spec.Matrix raise @spec.Refused
+pub impl @spec.Classifier for DecisionTreeClassifier
+
+pub struct DecisionTreeRegressor {
+  max_depth : Int32
+  min_samples_split : Int32
+  root : RegNode?
+  in_dim : Int32
+}
+pub fn DecisionTreeRegressor::fit(Self, @spec.Matrix, Array[Double]) -> Self raise @spec.Refused
+pub fn DecisionTreeRegressor::new(max_depth? : Int32, min_samples_split? : Int32) -> Self raise @spec.Refused
+pub fn DecisionTreeRegressor::predict(Self, @spec.Matrix) -> Array[Double] raise @spec.Refused
+pub impl @spec.Regressor for DecisionTreeRegressor
+
+pub struct ExtraTreesRegressor {
+  n_estimators : Int32
+  max_depth : Int32
+  min_samples_split : Int32
+  seed : Int32
+  trees : Array[RegNode]
+  in_dim : Int32
+}
+pub fn ExtraTreesRegressor::fit(Self, @spec.Matrix, Array[Double]) -> Self raise @spec.Refused
+pub fn ExtraTreesRegressor::new(n_estimators? : Int32, max_depth? : Int32, min_samples_split? : Int32, seed? : Int32) -> Self raise @spec.Refused
+pub fn ExtraTreesRegressor::predict(Self, @spec.Matrix) -> Array[Double] raise @spec.Refused
+pub impl @spec.Regressor for ExtraTreesRegressor
+
+pub struct RandomForestRegressor {
+  n_estimators : Int32
+  max_depth : Int32
+  min_samples_split : Int32
+  seed : Int32
+  trees : Array[RegNode]
+  in_dim : Int32
+}
+pub fn RandomForestRegressor::fit(Self, @spec.Matrix, Array[Double]) -> Self raise @spec.Refused
+pub fn RandomForestRegressor::new(n_estimators? : Int32, max_depth? : Int32, min_samples_split? : Int32, seed? : Int32) -> Self raise @spec.Refused
+pub fn RandomForestRegressor::predict(Self, @spec.Matrix) -> Array[Double] raise @spec.Refused
+pub impl @spec.Regressor for RandomForestRegressor
+
+type RegNode
+
+// Type aliases
+
+// Traits
