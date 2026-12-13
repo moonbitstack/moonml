@@ -13,7 +13,8 @@ moon add moonbitstack/moonml
 | Package | Role |
 | :---: | :---: |
 | `moonbitstack/moonml` | Root facade re-exporting core ML estimators |
-| `moonbitstack/moonml/spec` | `Refused` errors, `Matrix`, `Regressor`/`Classifier`/`Transformer`, `StandardScaler`, `Pipeline`, `kfold_split`, and metrics |
+| `moonbitstack/moonml/spec` | `Refused` errors, `moonvec.NDArray` 2D helpers, `Regressor`/`Classifier`/`Transformer`, `Pipeline`, `kfold_split`, and metrics |
+| `moonbitstack/moonml/preprocess` | `StandardScaler` (`fit`/`transform`/`fit_transform`) over `moonvec.NDArray` |
 | `moonbitstack/moonml/linear` | `OLS`, `Ridge`, `Lasso`, `ElasticNet`, `LogisticRegression`, and `ShallowMLP` |
 | `moonbitstack/moonml/tree` | `DecisionTreeRegressor`, `DecisionTreeClassifier`, `RandomForestRegressor`, and `ExtraTreesRegressor` |
 | `moonbitstack/moonml/gbdt` | Unified `GBDT` with `Exact`, `Histogram`, `SecondOrder`, and `Symmetric` strategies |

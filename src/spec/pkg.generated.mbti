@@ -10,13 +10,29 @@ import {
 // Values
 pub fn accuracy_score(Array[Int32], Array[Int32]) -> Double raise Refused
 
+pub fn from_flat_2d(Int32, Int32, Array[Double]) -> @moonvec.NDArray raise Refused
+
+pub fn get2d(@moonvec.NDArray, Int32, Int32) -> Double raise Refused
+
 pub fn kfold_split(Int32, Int32, seed? : Int32) -> Array[(Array[Int32], Array[Int32])] raise Refused
 
 pub fn mae(Array[Double], Array[Double]) -> Double raise Refused
 
+pub fn matrix_from_dataframe(@col.DataFrame, Array[String]) -> @moonvec.NDArray raise Refused
+
+pub fn matrix_from_rows(Array[Array[Double]]) -> @moonvec.NDArray raise Refused
+
+pub fn matrix_zeros(Int32, Int32) -> @moonvec.NDArray raise Refused
+
 pub fn mse(Array[Double], Array[Double]) -> Double raise Refused
 
 pub fn r2_score(Array[Double], Array[Double]) -> Double raise Refused
+
+pub fn shape2d(@moonvec.NDArray) -> (Int32, Int32) raise Refused
+
+pub fn subset_rows(@moonvec.NDArray, Array[Int32]) -> @moonvec.NDArray raise Refused
+
+pub fn to_flat_2d(@moonvec.NDArray) -> (Int32, Int32, Array[Double]) raise Refused
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -29,56 +45,29 @@ pub(all) suberror Refused {
 }
 
 // Types and methods
-pub(all) struct Matrix {
-  rows : Int32
-  cols : Int32
-  data : Array[Double]
-}
-pub fn Matrix::from_dataframe(@col.DataFrame, Array[String]) -> Self raise Refused
-pub fn Matrix::from_ndarray(@moonvec.NDArray) -> Self raise Refused
-pub fn Matrix::from_rows(Array[Array[Double]]) -> Self raise Refused
-pub fn Matrix::get(Self, Int32, Int32) -> Double
-pub fn Matrix::new(Int32, Int32, Array[Double]) -> Self raise Refused
-pub fn Matrix::row(Self, Int32) -> Array[Double]
-pub fn Matrix::set(Self, Int32, Int32, Double) -> Unit
-pub fn Matrix::subset_rows(Self, Array[Int32]) -> Self raise Refused
-pub fn Matrix::to_ndarray(Self) -> @moonvec.NDArray raise Refused
-pub fn Matrix::zeros(Int32, Int32) -> Self raise Refused
-
 pub struct Pipeline[T, R] {
   transformer : T
   regressor : R
 }
-pub fn[T : Transformer, R : Regressor] Pipeline::fit(Self[T, R], Matrix, Array[Double]) -> Self[T, R] raise Refused
+pub fn[T : Transformer, R : Regressor] Pipeline::fit(Self[T, R], @moonvec.NDArray, Array[Double]) -> Self[T, R] raise Refused
 pub fn[T, R] Pipeline::new(T, R) -> Self[T, R]
-pub fn[T : Transformer, R : Regressor] Pipeline::predict(Self[T, R], Matrix) -> Array[Double] raise Refused
-
-pub struct StandardScaler {
-  mean : Array[Double]
-  scale : Array[Double]
-  fitted : Bool
-}
-pub fn StandardScaler::fit(Self, Matrix) -> Self raise Refused
-pub fn StandardScaler::fit_transform(Self, Matrix) -> (Self, Matrix) raise Refused
-pub fn StandardScaler::new() -> Self
-pub fn StandardScaler::transform(Self, Matrix) -> Matrix raise Refused
-pub impl Transformer for StandardScaler
+pub fn[T : Transformer, R : Regressor] Pipeline::predict(Self[T, R], @moonvec.NDArray) -> Array[Double] raise Refused
 
 // Type aliases
 
 // Traits
 pub(open) trait Classifier {
-  fn fit(Self, Matrix, Array[Int32]) -> Self raise Refused
-  fn predict(Self, Matrix) -> Array[Int32] raise Refused
-  fn predict_proba(Self, Matrix) -> Matrix raise Refused
+  fn fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise Refused
+  fn predict(Self, @moonvec.NDArray) -> Array[Int32] raise Refused
+  fn predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise Refused
 }
 
 pub(open) trait Regressor {
-  fn fit(Self, Matrix, Array[Double]) -> Self raise Refused
-  fn predict(Self, Matrix) -> Array[Double] raise Refused
+  fn fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise Refused
+  fn predict(Self, @moonvec.NDArray) -> Array[Double] raise Refused
 }
 
 pub(open) trait Transformer {
-  fn fit(Self, Matrix) -> Self raise Refused
-  fn transform(Self, Matrix) -> Matrix raise Refused
+  fn fit(Self, @moonvec.NDArray) -> Self raise Refused
+  fn transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise Refused
 }

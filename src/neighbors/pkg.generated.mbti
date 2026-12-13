@@ -3,6 +3,7 @@ package "moonbitstack/moonml/neighbors"
 
 import {
   "moonbitstack/moonml/spec",
+  "moonbitstack/moonvec",
   "moonbitstack/moonvec/index",
 }
 
@@ -28,9 +29,9 @@ pub struct KNeighborsClassifier {
   labels : Array[Int32]
   in_dim : Int32
 }
-pub fn KNeighborsClassifier::fit(Self, @spec.Matrix, Array[Int32]) -> Self raise @spec.Refused
+pub fn KNeighborsClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise @spec.Refused
 pub fn KNeighborsClassifier::new(k? : Int32, backend? : IndexBackend, metric? : @index.Metric) -> Self raise @spec.Refused
-pub fn KNeighborsClassifier::predict(Self, @spec.Matrix) -> Array[Int32] raise @spec.Refused
+pub fn KNeighborsClassifier::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @spec.Refused
 
 pub struct KNeighborsRegressor {
   k : Int32
@@ -40,9 +41,9 @@ pub struct KNeighborsRegressor {
   targets : Array[Double]
   in_dim : Int32
 }
-pub fn KNeighborsRegressor::fit(Self, @spec.Matrix, Array[Double]) -> Self raise @spec.Refused
+pub fn KNeighborsRegressor::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @spec.Refused
 pub fn KNeighborsRegressor::new(k? : Int32, backend? : IndexBackend, metric? : @index.Metric) -> Self raise @spec.Refused
-pub fn KNeighborsRegressor::predict(Self, @spec.Matrix) -> Array[Double] raise @spec.Refused
+pub fn KNeighborsRegressor::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
 pub impl @spec.Regressor for KNeighborsRegressor
 
 // Type aliases

@@ -1,6 +1,13 @@
 ///|
-pub fn matrix(rows : Array[Array[Double]]) -> @spec.Matrix raise @spec.Refused {
-  @spec.Matrix::from_rows(rows)
+pub fn matrix(
+  rows : Array[Array[Double]],
+) -> @moonvec.NDArray raise @spec.Refused {
+  @spec.matrix_from_rows(rows)
+}
+
+///|
+pub fn standard_scaler() -> @preprocess.StandardScaler {
+  @preprocess.StandardScaler::new()
 }
 
 ///|

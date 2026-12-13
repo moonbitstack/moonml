@@ -3,6 +3,7 @@ package "moonbitstack/moonml/linear"
 
 import {
   "moonbitstack/moonml/spec",
+  "moonbitstack/moonvec",
 }
 
 // Values
@@ -19,9 +20,9 @@ pub struct ElasticNet {
   intercept : Double
   fitted : Bool
 }
-pub fn ElasticNet::fit(Self, @spec.Matrix, Array[Double]) -> Self raise @spec.Refused
+pub fn ElasticNet::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @spec.Refused
 pub fn ElasticNet::new(alpha? : Double, l1_ratio? : Double, max_iter? : Int32, tol? : Double) -> Self raise @spec.Refused
-pub fn ElasticNet::predict(Self, @spec.Matrix) -> Array[Double] raise @spec.Refused
+pub fn ElasticNet::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
 pub impl @spec.Regressor for ElasticNet
 
 pub struct Lasso {
@@ -32,9 +33,9 @@ pub struct Lasso {
   intercept : Double
   fitted : Bool
 }
-pub fn Lasso::fit(Self, @spec.Matrix, Array[Double]) -> Self raise @spec.Refused
+pub fn Lasso::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @spec.Refused
 pub fn Lasso::new(alpha? : Double, max_iter? : Int32, tol? : Double) -> Self raise @spec.Refused
-pub fn Lasso::predict(Self, @spec.Matrix) -> Array[Double] raise @spec.Refused
+pub fn Lasso::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
 pub impl @spec.Regressor for Lasso
 
 pub struct LogisticRegression {
@@ -45,10 +46,10 @@ pub struct LogisticRegression {
   intercept : Double
   fitted : Bool
 }
-pub fn LogisticRegression::fit(Self, @spec.Matrix, Array[Int32]) -> Self raise @spec.Refused
+pub fn LogisticRegression::fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise @spec.Refused
 pub fn LogisticRegression::new(c? : Double, max_iter? : Int32, tol? : Double) -> Self raise @spec.Refused
-pub fn LogisticRegression::predict(Self, @spec.Matrix) -> Array[Int32] raise @spec.Refused
-pub fn LogisticRegression::predict_proba(Self, @spec.Matrix) -> @spec.Matrix raise @spec.Refused
+pub fn LogisticRegression::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @spec.Refused
+pub fn LogisticRegression::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
 pub impl @spec.Classifier for LogisticRegression
 
 pub struct OLS {
@@ -56,9 +57,9 @@ pub struct OLS {
   intercept : Double
   fitted : Bool
 }
-pub fn OLS::fit(Self, @spec.Matrix, Array[Double]) -> Self raise @spec.Refused
+pub fn OLS::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @spec.Refused
 pub fn OLS::new() -> Self
-pub fn OLS::predict(Self, @spec.Matrix) -> Array[Double] raise @spec.Refused
+pub fn OLS::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
 pub impl @spec.Regressor for OLS
 
 pub struct Ridge {
@@ -67,9 +68,9 @@ pub struct Ridge {
   intercept : Double
   fitted : Bool
 }
-pub fn Ridge::fit(Self, @spec.Matrix, Array[Double]) -> Self raise @spec.Refused
+pub fn Ridge::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @spec.Refused
 pub fn Ridge::new(alpha? : Double) -> Self raise @spec.Refused
-pub fn Ridge::predict(Self, @spec.Matrix) -> Array[Double] raise @spec.Refused
+pub fn Ridge::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
 pub impl @spec.Regressor for Ridge
 
 pub struct ShallowMLP {
@@ -84,9 +85,9 @@ pub struct ShallowMLP {
   in_dim : Int32
   fitted : Bool
 }
-pub fn ShallowMLP::fit(Self, @spec.Matrix, Array[Double]) -> Self raise @spec.Refused
+pub fn ShallowMLP::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @spec.Refused
 pub fn ShallowMLP::new(hidden? : Int32, lr? : Double, epochs? : Int32, seed? : Int32) -> Self raise @spec.Refused
-pub fn ShallowMLP::predict(Self, @spec.Matrix) -> Array[Double] raise @spec.Refused
+pub fn ShallowMLP::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
 pub impl @spec.Regressor for ShallowMLP
 
 // Type aliases

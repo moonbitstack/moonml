@@ -3,6 +3,7 @@ package "moonbitstack/moonml/cluster"
 
 import {
   "moonbitstack/moonml/spec",
+  "moonbitstack/moonvec",
 }
 
 // Values
@@ -16,7 +17,7 @@ pub struct DBSCAN {
   min_samples : Int32
   labels : Array[Int32]
 }
-pub fn DBSCAN::fit_predict(Self, @spec.Matrix) -> Array[Int32]
+pub fn DBSCAN::fit_predict(Self, @moonvec.NDArray) -> Array[Int32]
 pub fn DBSCAN::new(eps? : Double, min_samples? : Int32) -> Self raise @spec.Refused
 
 pub struct KMeans {
@@ -28,9 +29,9 @@ pub struct KMeans {
   inertia : Double
   fitted : Bool
 }
-pub fn KMeans::fit(Self, @spec.Matrix) -> Self raise @spec.Refused
+pub fn KMeans::fit(Self, @moonvec.NDArray) -> Self raise @spec.Refused
 pub fn KMeans::new(k? : Int32, max_iter? : Int32, seed? : Int32) -> Self raise @spec.Refused
-pub fn KMeans::predict(Self, @spec.Matrix) -> Array[Int32] raise @spec.Refused
+pub fn KMeans::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @spec.Refused
 
 pub struct PCA {
   n_components : Int32
@@ -39,9 +40,9 @@ pub struct PCA {
   explained_variance_ratio : Array[Double]
   fitted : Bool
 }
-pub fn PCA::fit(Self, @spec.Matrix) -> Self raise @spec.Refused
+pub fn PCA::fit(Self, @moonvec.NDArray) -> Self raise @spec.Refused
 pub fn PCA::new(n_components? : Int32) -> Self raise @spec.Refused
-pub fn PCA::transform(Self, @spec.Matrix) -> @spec.Matrix raise @spec.Refused
+pub fn PCA::transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
 pub impl @spec.Transformer for PCA
 
 // Type aliases

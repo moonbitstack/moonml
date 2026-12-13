@@ -1,17 +1,18 @@
 ///|
 fn center_xy(
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
   y : Array[Double],
-) -> (Array[Double], Double, Array[Double], Array[Double]) raise @spec.Refused {
-  if x.rows != y.length() {
+) -> (Int32, Int32, Array[Double], Double, Array[Double], Array[Double]) raise @spec.Refused {
+  let (rows, cols, data) = @spec.to_flat_2d(x)
+  if rows != y.length() {
     raise @spec.Refused::Shape("X rows must match y length")
   }
-  let n = x.rows.to_double()
-  let x_mean = Array::make(x.cols, 0.0)
-  for j = 0; j < x.cols; j = j + 1 {
+  let n = rows.to_double()
+  let x_mean = Array::make(cols, 0.0)
+  for j = 0; j < cols; j = j + 1 {
     let mut s = 0.0
-    for i = 0; i < x.rows; i = i + 1 {
-      s += x.get(i, j)
+    for i = 0; i < rows; i = i + 1 {
+      s += data[i * cols + j]
     }
     x_mean[j] = s / n
   }
@@ -20,25 +21,24 @@ fn center_xy(
     y_sum += v
   }
   let y_mean = y_sum / n
-  let xc = Array::make(x.rows * x.cols, 0.0)
-  for i = 0; i < x.rows; i = i + 1 {
-    for j = 0; j < x.cols; j = j + 1 {
-      xc[i * x.cols + j] = x.get(i, j) - x_mean[j]
+  let xc = Array::make(rows * cols, 0.0)
+  for i = 0; i < rows; i = i + 1 {
+    for j = 0; j < cols; j = j + 1 {
+      let idx = i * cols + j
+      xc[idx] = data[idx] - x_mean[j]
     }
   }
   let yc = y.map(fn(v) { v - y_mean })
-  (x_mean, y_mean, xc, yc)
+  (rows, cols, x_mean, y_mean, xc, yc)
 }
 
 ///|
 fn solve_ridge_raw(
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
   y : Array[Double],
   alpha : Double,
 ) -> (Array[Double], Double) raise @spec.Refused {
-  let (x_mean, y_mean, xc, yc) = center_xy(x, y)
-  let p = x.cols
-  let n = x.rows
+  let (n, p, x_mean, y_mean, xc, yc) = center_xy(x, y)
   let gram = Array::make(p * p, 0.0)
   let rhs = Array::make(p, 0.0)
   for j = 0; j < p; j = j + 1 {
@@ -88,16 +88,18 @@ fn solve_ridge_raw(
 fn linear_predict(
   coef : Array[Double],
   intercept : Double,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
 ) -> Array[Double] raise @spec.Refused {
-  if x.cols != coef.length() {
+  let (rows, cols, data) = @spec.to_flat_2d(x)
+  if cols != coef.length() {
     raise @spec.Refused::Shape("feature dimension mismatch")
   }
-  let out = Array::make(x.rows, intercept)
-  for i = 0; i < x.rows; i = i + 1 {
+  let out = Array::make(rows, intercept)
+  for i = 0; i < rows; i = i + 1 {
     let mut s = intercept
-    for j = 0; j < x.cols; j = j + 1 {
-      s += x.get(i, j) * coef[j]
+    let base = i * cols
+    for j = 0; j < cols; j = j + 1 {
+      s += data[base + j] * coef[j]
     }
     out[i] = s
   }
@@ -119,7 +121,7 @@ pub fn OLS::new() -> OLS {
 ///|
 pub fn OLS::fit(
   _self : OLS,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
   y : Array[Double],
 ) -> OLS raise @spec.Refused {
   let (coef, intercept) = solve_ridge_raw(x, y, 1.0e-12)
@@ -129,7 +131,7 @@ pub fn OLS::fit(
 ///|
 pub fn OLS::predict(
   self : OLS,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
 ) -> Array[Double] raise @spec.Refused {
   if !self.fitted {
     raise @spec.Refused::NotFitted("OLS is not fitted")
@@ -166,7 +168,7 @@ pub fn Ridge::new(alpha~ : Double = 1.0) -> Ridge raise @spec.Refused {
 ///|
 pub fn Ridge::fit(
   self : Ridge,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
   y : Array[Double],
 ) -> Ridge raise @spec.Refused {
   let (coef, intercept) = solve_ridge_raw(x, y, self.alpha)
@@ -176,7 +178,7 @@ pub fn Ridge::fit(
 ///|
 pub fn Ridge::predict(
   self : Ridge,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
 ) -> Array[Double] raise @spec.Refused {
   if !self.fitted {
     raise @spec.Refused::NotFitted("Ridge is not fitted")
@@ -207,16 +209,14 @@ fn soft_threshold(z : Double, gamma : Double) -> Double {
 
 ///|
 fn coord_descent_enet(
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
   y : Array[Double],
   alpha : Double,
   l1_ratio : Double,
   max_iter : Int32,
   tol : Double,
 ) -> (Array[Double], Double) raise @spec.Refused {
-  let (x_mean, y_mean, xc, yc) = center_xy(x, y)
-  let n = x.rows
-  let p = x.cols
+  let (n, p, x_mean, y_mean, xc, yc) = center_xy(x, y)
   let nf = n.to_double()
   let l1 = alpha * l1_ratio * nf
   let l2 = alpha * (1.0 - l1_ratio) * nf
@@ -293,7 +293,7 @@ pub fn Lasso::new(
 ///|
 pub fn Lasso::fit(
   self : Lasso,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
   y : Array[Double],
 ) -> Lasso raise @spec.Refused {
   let (coef, intercept) = coord_descent_enet(
@@ -317,7 +317,7 @@ pub fn Lasso::fit(
 ///|
 pub fn Lasso::predict(
   self : Lasso,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
 ) -> Array[Double] raise @spec.Refused {
   if !self.fitted {
     raise @spec.Refused::NotFitted("Lasso is not fitted")
@@ -370,7 +370,7 @@ pub fn ElasticNet::new(
 ///|
 pub fn ElasticNet::fit(
   self : ElasticNet,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
   y : Array[Double],
 ) -> ElasticNet raise @spec.Refused {
   let (coef, intercept) = coord_descent_enet(
@@ -395,7 +395,7 @@ pub fn ElasticNet::fit(
 ///|
 pub fn ElasticNet::predict(
   self : ElasticNet,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
 ) -> Array[Double] raise @spec.Refused {
   if !self.fitted {
     raise @spec.Refused::NotFitted("ElasticNet is not fitted")
@@ -455,14 +455,13 @@ pub fn LogisticRegression::new(
 ///|
 pub fn LogisticRegression::fit(
   self : LogisticRegression,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
   y : Array[Int32],
 ) -> LogisticRegression raise @spec.Refused {
-  if x.rows != y.length() {
+  let (n, p, data) = @spec.to_flat_2d(x)
+  if n != y.length() {
     raise @spec.Refused::Shape("X rows must match y length")
   }
-  let n = x.rows
-  let p = x.cols
   let dim = p + 1
   let lam = 1.0 / self.c
   let theta = Array::make(dim, 0.0)
@@ -470,19 +469,20 @@ pub fn LogisticRegression::fit(
     let grad = Array::make(dim, 0.0)
     let hess = Array::make(dim * dim, 0.0)
     for i = 0; i < n; i = i + 1 {
+      let base = i * p
       let mut z = theta[p]
       for j = 0; j < p; j = j + 1 {
-        z += x.get(i, j) * theta[j]
+        z += data[base + j] * theta[j]
       }
       let prob = sigmoid(z)
       let yi = y[i].to_double()
       let diff = prob - yi
       let w_i = prob * (1.0 - prob) + 1.0e-12
       for j = 0; j < p; j = j + 1 {
-        let xij = x.get(i, j)
+        let xij = data[base + j]
         grad[j] += diff * xij
         for k = j; k < p; k = k + 1 {
-          let xik = x.get(i, k)
+          let xik = data[base + k]
           hess[j * dim + k] += w_i * xij * xik
         }
         hess[j * dim + p] += w_i * xij
@@ -544,36 +544,39 @@ pub fn LogisticRegression::fit(
 ///|
 pub fn LogisticRegression::predict_proba(
   self : LogisticRegression,
-  x : @spec.Matrix,
-) -> @spec.Matrix raise @spec.Refused {
+  x : @moonvec.NDArray,
+) -> @moonvec.NDArray raise @spec.Refused {
   if !self.fitted {
     raise @spec.Refused::NotFitted("LogisticRegression is not fitted")
   }
-  if x.cols != self.coef.length() {
+  let (rows, cols, data) = @spec.to_flat_2d(x)
+  if cols != self.coef.length() {
     raise @spec.Refused::Shape("feature dimension mismatch")
   }
-  let out = @spec.Matrix::zeros(x.rows, 2)
-  for i = 0; i < x.rows; i = i + 1 {
+  let out = Array::make(rows * 2, 0.0)
+  for i = 0; i < rows; i = i + 1 {
+    let base = i * cols
     let mut z = self.intercept
-    for j = 0; j < x.cols; j = j + 1 {
-      z += x.get(i, j) * self.coef[j]
+    for j = 0; j < cols; j = j + 1 {
+      z += data[base + j] * self.coef[j]
     }
     let p1 = sigmoid(z)
-    out.set(i, 0, 1.0 - p1)
-    out.set(i, 1, p1)
+    out[i * 2] = 1.0 - p1
+    out[i * 2 + 1] = p1
   }
-  out
+  @spec.from_flat_2d(rows, 2, out)
 }
 
 ///|
 pub fn LogisticRegression::predict(
   self : LogisticRegression,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
 ) -> Array[Int32] raise @spec.Refused {
   let probs = self.predict_proba(x)
-  let out = Array::make(x.rows, 0)
-  for i = 0; i < x.rows; i = i + 1 {
-    out[i] = if probs.get(i, 1) >= 0.5 { 1 } else { 0 }
+  let (rows, cols, pdata) = @spec.to_flat_2d(probs)
+  let out = Array::make(rows, 0)
+  for i = 0; i < rows; i = i + 1 {
+    out[i] = if pdata[i * cols + 1] >= 0.5 { 1 } else { 0 }
   }
   out
 }
@@ -634,14 +637,13 @@ pub fn ShallowMLP::new(
 ///|
 pub fn ShallowMLP::fit(
   self : ShallowMLP,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
   y : Array[Double],
 ) -> ShallowMLP raise @spec.Refused {
-  if x.rows != y.length() {
+  let (n, d, data) = @spec.to_flat_2d(x)
+  if n != y.length() {
     raise @spec.Refused::Shape("X rows must match y length")
   }
-  let n = x.rows
-  let d = x.cols
   let h = self.hidden
   let rng = @moonrand.seeded(
     Bytes::makei(4, fn(i) { ((self.seed >> (i * 8)) & 0xFF).to_byte() }),
@@ -661,12 +663,13 @@ pub fn ShallowMLP::fit(
     let gw2 = Array::make(h, 0.0)
     let mut gb2 = 0.0
     for i = 0; i < n; i = i + 1 {
+      let base = i * d
       let hid = Array::make(h, 0.0)
       let mut pred = b2
       for k = 0; k < h; k = k + 1 {
         let mut z = b1[k]
         for j = 0; j < d; j = j + 1 {
-          z += x.get(i, j) * w1[j * h + k]
+          z += data[base + j] * w1[j * h + k]
         }
         let act = @math.tanh(z)
         hid[k] = act
@@ -679,7 +682,7 @@ pub fn ShallowMLP::fit(
         let dz = err * w2[k] * (1.0 - hid[k] * hid[k])
         gb1[k] += dz
         for j = 0; j < d; j = j + 1 {
-          gw1[j * h + k] += dz * x.get(i, j)
+          gw1[j * h + k] += dz * data[base + j]
         }
       }
     }
@@ -709,21 +712,23 @@ pub fn ShallowMLP::fit(
 ///|
 pub fn ShallowMLP::predict(
   self : ShallowMLP,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
 ) -> Array[Double] raise @spec.Refused {
   if !self.fitted {
     raise @spec.Refused::NotFitted("ShallowMLP is not fitted")
   }
-  if x.cols != self.in_dim {
+  let (rows, cols, data) = @spec.to_flat_2d(x)
+  if cols != self.in_dim {
     raise @spec.Refused::Shape("feature dimension mismatch")
   }
-  let out = Array::make(x.rows, self.b2)
-  for i = 0; i < x.rows; i = i + 1 {
+  let out = Array::make(rows, self.b2)
+  for i = 0; i < rows; i = i + 1 {
+    let base = i * cols
     let mut pred = self.b2
     for k = 0; k < self.hidden; k = k + 1 {
       let mut z = self.b1[k]
       for j = 0; j < self.in_dim; j = j + 1 {
-        z += x.get(i, j) * self.w1[j * self.hidden + k]
+        z += data[base + j] * self.w1[j * self.hidden + k]
       }
       pred += @math.tanh(z) * self.w2[k]
     }

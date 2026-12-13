@@ -40,24 +40,31 @@ pub fn KMeans::new(
 }
 
 ///|
+fn row_slice(data : Array[Double], cols : Int32, row : Int32) -> Array[Double] {
+  let base = row * cols
+  Array::makei(cols, fn(j) { data[base + j] })
+}
+
+///|
 pub fn KMeans::fit(
   self : KMeans,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
 ) -> KMeans raise @spec.Refused {
-  if x.rows < self.k {
+  let (n_rows, n_cols, data) = @spec.to_flat_2d(x)
+  if n_rows < self.k {
     raise @spec.Refused::Shape("rows < k in KMeans")
   }
   let rng = @moonrand.seeded(
     Bytes::makei(4, fn(i) { ((self.seed >> (i * 8)) & 0xFF).to_byte() }),
   )
   let centroids : Array[Array[Double]] = []
-  let first = @moonrand.randrange(rng, x.rows.to_int64()).to_int()
-  centroids.push(x.row(first))
+  let first = @moonrand.randrange(rng, n_rows.to_int64()).to_int()
+  centroids.push(row_slice(data, n_cols, first))
   for _c = 1; _c < self.k; _c = _c + 1 {
     let mut best_i = 0
     let mut best_d = -1.0
-    for i = 0; i < x.rows; i = i + 1 {
-      let ri = x.row(i)
+    for i = 0; i < n_rows; i = i + 1 {
+      let ri = row_slice(data, n_cols, i)
       let mut min_d = sq_dist(ri, centroids[0])
       for j = 1; j < centroids.length(); j = j + 1 {
         let d = sq_dist(ri, centroids[j])
@@ -70,15 +77,15 @@ pub fn KMeans::fit(
         best_i = i
       }
     }
-    centroids.push(x.row(best_i))
+    centroids.push(row_slice(data, n_cols, best_i))
   }
-  let labels = Array::make(x.rows, 0)
+  let labels = Array::make(n_rows, 0)
   let mut inertia = 0.0
   for _it = 0; _it < self.max_iter; _it = _it + 1 {
     let mut changed = false
     inertia = 0.0
-    for i = 0; i < x.rows; i = i + 1 {
-      let ri = x.row(i)
+    for i = 0; i < n_rows; i = i + 1 {
+      let ri = row_slice(data, n_cols, i)
       let mut best_c = 0
       let mut best_d = sq_dist(ri, centroids[0])
       for c = 1; c < self.k; c = c + 1 {
@@ -94,19 +101,20 @@ pub fn KMeans::fit(
       }
       inertia += best_d
     }
-    let sums = Array::makei(self.k, fn(_) { Array::make(x.cols, 0.0) })
+    let sums = Array::makei(self.k, fn(_) { Array::make(n_cols, 0.0) })
     let counts = Array::make(self.k, 0)
-    for i = 0; i < x.rows; i = i + 1 {
+    for i = 0; i < n_rows; i = i + 1 {
       let c = labels[i]
       counts[c] += 1
-      for j = 0; j < x.cols; j = j + 1 {
-        sums[c][j] += x.get(i, j)
+      let base = i * n_cols
+      for j = 0; j < n_cols; j = j + 1 {
+        sums[c][j] += data[base + j]
       }
     }
     for c = 0; c < self.k; c = c + 1 {
       if counts[c] > 0 {
         let cnt = counts[c].to_double()
-        for j = 0; j < x.cols; j = j + 1 {
+        for j = 0; j < n_cols; j = j + 1 {
           centroids[c][j] = sums[c][j] / cnt
         }
       }
@@ -129,14 +137,15 @@ pub fn KMeans::fit(
 ///|
 pub fn KMeans::predict(
   self : KMeans,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
 ) -> Array[Int32] raise @spec.Refused {
   if !self.fitted {
     raise @spec.Refused::NotFitted("KMeans is not fitted")
   }
-  let out = Array::make(x.rows, 0)
-  for i = 0; i < x.rows; i = i + 1 {
-    let ri = x.row(i)
+  let (n_rows, n_cols, data) = @spec.to_flat_2d(x)
+  let out = Array::make(n_rows, 0)
+  for i = 0; i < n_rows; i = i + 1 {
+    let ri = row_slice(data, n_cols, i)
     let mut best_c = 0
     let mut best_d = sq_dist(ri, self.centroids[0])
     for c = 1; c < self.k; c = c + 1 {
@@ -170,11 +179,17 @@ pub fn DBSCAN::new(
 }
 
 ///|
-fn region_query(x : @spec.Matrix, idx : Int32, eps2 : Double) -> Array[Int32] {
-  let ri = x.row(idx)
+fn region_query(
+  n : Int32,
+  cols : Int32,
+  data : Array[Double],
+  idx : Int32,
+  eps2 : Double,
+) -> Array[Int32] {
+  let ri = row_slice(data, cols, idx)
   let out : Array[Int32] = []
-  for j = 0; j < x.rows; j = j + 1 {
-    if sq_dist(ri, x.row(j)) <= eps2 {
+  for j = 0; j < n; j = j + 1 {
+    if sq_dist(ri, row_slice(data, cols, j)) <= eps2 {
       out.push(j)
     }
   }
@@ -182,8 +197,8 @@ fn region_query(x : @spec.Matrix, idx : Int32, eps2 : Double) -> Array[Int32] {
 }
 
 ///|
-pub fn DBSCAN::fit_predict(self : DBSCAN, x : @spec.Matrix) -> Array[Int32] {
-  let n = x.rows
+pub fn DBSCAN::fit_predict(self : DBSCAN, x : @moonvec.NDArray) -> Array[Int32] {
+  let (n, cols, data) = @spec.to_flat_2d(x) catch { _ => return [] }
   let eps2 = self.eps * self.eps
   let labels = Array::make(n, -2)
   let mut cid = 0
@@ -191,7 +206,7 @@ pub fn DBSCAN::fit_predict(self : DBSCAN, x : @spec.Matrix) -> Array[Int32] {
     if labels[i] != -2 {
       continue
     }
-    let nbrs = region_query(x, i, eps2)
+    let nbrs = region_query(n, cols, data, i, eps2)
     if nbrs.length() < self.min_samples {
       labels[i] = -1
       continue
@@ -209,7 +224,7 @@ pub fn DBSCAN::fit_predict(self : DBSCAN, x : @spec.Matrix) -> Array[Int32] {
         continue
       }
       labels[p] = cid
-      let pn = region_query(x, p, eps2)
+      let pn = region_query(n, cols, data, p, eps2)
       if pn.length() >= self.min_samples {
         for q in pn {
           queue.push(q)
@@ -245,18 +260,17 @@ pub fn PCA::new(n_components~ : Int32 = 2) -> PCA raise @spec.Refused {
 }
 
 ///|
-pub fn PCA::fit(self : PCA, x : @spec.Matrix) -> PCA raise @spec.Refused {
-  if self.n_components > x.cols {
+pub fn PCA::fit(self : PCA, x : @moonvec.NDArray) -> PCA raise @spec.Refused {
+  let (n, p, data) = @spec.to_flat_2d(x)
+  if self.n_components > p {
     raise @spec.Refused::Param("n_components exceeds feature dim")
   }
-  let n = x.rows
-  let p = x.cols
   let nf = n.to_double()
   let mean = Array::make(p, 0.0)
   for j = 0; j < p; j = j + 1 {
     let mut s = 0.0
     for i = 0; i < n; i = i + 1 {
-      s += x.get(i, j)
+      s += data[i * p + j]
     }
     mean[j] = s / nf
   }
@@ -266,7 +280,8 @@ pub fn PCA::fit(self : PCA, x : @spec.Matrix) -> PCA raise @spec.Refused {
     for k = j; k < p; k = k + 1 {
       let mut s = 0.0
       for i = 0; i < n; i = i + 1 {
-        s += (x.get(i, j) - mean[j]) * (x.get(i, k) - mean[k])
+        let base = i * p
+        s += (data[base + j] - mean[j]) * (data[base + k] - mean[k])
       }
       let v = s / denom
       cov[j * p + k] = v
@@ -324,25 +339,27 @@ pub fn PCA::fit(self : PCA, x : @spec.Matrix) -> PCA raise @spec.Refused {
 ///|
 pub fn PCA::transform(
   self : PCA,
-  x : @spec.Matrix,
-) -> @spec.Matrix raise @spec.Refused {
+  x : @moonvec.NDArray,
+) -> @moonvec.NDArray raise @spec.Refused {
   if !self.fitted {
     raise @spec.Refused::NotFitted("PCA is not fitted")
   }
-  if x.cols != self.mean.length() {
+  let (n_rows, n_cols, data) = @spec.to_flat_2d(x)
+  if n_cols != self.mean.length() {
     raise @spec.Refused::Shape("feature dimension mismatch")
   }
-  let out = @spec.Matrix::zeros(x.rows, self.n_components)
-  for i = 0; i < x.rows; i = i + 1 {
+  let out = Array::make(n_rows * self.n_components, 0.0)
+  for i = 0; i < n_rows; i = i + 1 {
+    let base = i * n_cols
     for c = 0; c < self.n_components; c = c + 1 {
       let mut s = 0.0
-      for j = 0; j < x.cols; j = j + 1 {
-        s += (x.get(i, j) - self.mean[j]) * self.components[c][j]
+      for j = 0; j < n_cols; j = j + 1 {
+        s += (data[base + j] - self.mean[j]) * self.components[c][j]
       }
-      out.set(i, c, s)
+      out[i * self.n_components + c] = s
     }
   }
-  out
+  @spec.from_flat_2d(n_rows, self.n_components, out)
 }
 
 ///|

@@ -9,37 +9,60 @@ pub(all) suberror Refused {
 }
 
 ///|
-pub(all) struct Matrix {
-  rows : Int32
-  cols : Int32
-  data : Array[Double]
+pub fn shape2d(x : @moonvec.NDArray) -> (Int32, Int32) raise Refused {
+  let sh = x.shape()
+  if sh.length() != 2 || sh[0] <= 0 || sh[1] <= 0 {
+    raise Refused::Shape("expected non-empty 2D NDArray")
+  }
+  (sh[0], sh[1])
 }
 
 ///|
-pub fn Matrix::new(
+pub fn to_flat_2d(
+  x : @moonvec.NDArray,
+) -> (Int32, Int32, Array[Double]) raise Refused {
+  let (r, c) = shape2d(x)
+  let data = x.to_doubles() catch {
+    _ => raise Refused::Shape("moonvec to_doubles error")
+  }
+  (r, c, data)
+}
+
+///|
+pub fn from_flat_2d(
   rows : Int32,
   cols : Int32,
   data : Array[Double],
-) -> Matrix raise Refused {
+) -> @moonvec.NDArray raise Refused {
   if rows <= 0 || cols <= 0 {
     raise Refused::Shape("rows and cols must be positive")
   }
   if data.length() != rows * cols {
     raise Refused::Shape("data length does not match rows * cols")
   }
-  Matrix::{ rows, cols, data: data.copy(), }
+  let arr = @moonvec.array(data) catch {
+    _ => raise Refused::Shape("moonvec array error")
+  }
+  @moonvec.reshape(arr, [rows, cols]) catch {
+    _ => raise Refused::Shape("moonvec reshape error")
+  }
 }
 
 ///|
-pub fn Matrix::zeros(rows : Int32, cols : Int32) -> Matrix raise Refused {
+pub fn matrix_zeros(
+  rows : Int32,
+  cols : Int32,
+) -> @moonvec.NDArray raise Refused {
   if rows <= 0 || cols <= 0 {
     raise Refused::Shape("rows and cols must be positive")
   }
-  Matrix::{ rows, cols, data: Array::make(rows * cols, 0.0), }
+  from_flat_2d(rows, cols, Array::make(rows * cols, 0.0))
 }
 
 ///|
-pub fn Matrix::from_rows(rows : Array[Array[Double]]) -> Matrix raise Refused {
+pub fn matrix_from_rows(
+  rows : Array[Array[Double]],
+) -> @moonvec.NDArray raise Refused {
   let r = rows.length()
   if r == 0 {
     raise Refused::Shape("empty row array")
@@ -51,74 +74,46 @@ pub fn Matrix::from_rows(rows : Array[Array[Double]]) -> Matrix raise Refused {
   let data : Array[Double] = []
   for i = 0; i < r; i = i + 1 {
     if rows[i].length() != c {
-      raise Refused::Shape("ragged rows in Matrix::from_rows")
+      raise Refused::Shape("ragged rows in matrix_from_rows")
     }
     for j = 0; j < c; j = j + 1 {
       data.push(rows[i][j])
     }
   }
-  Matrix::{ rows: r, cols: c, data, }
+  from_flat_2d(r, c, data)
 }
 
 ///|
-pub fn Matrix::get(self : Matrix, r : Int32, c : Int32) -> Double {
-  self.data[r * self.cols + c]
+pub fn get2d(
+  x : @moonvec.NDArray,
+  r : Int32,
+  c : Int32,
+) -> Double raise Refused {
+  let (_, cols, data) = to_flat_2d(x)
+  data[r * cols + c]
 }
 
 ///|
-pub fn Matrix::set(self : Matrix, r : Int32, c : Int32, v : Double) -> Unit {
-  self.data[r * self.cols + c] = v
-}
-
-///|
-pub fn Matrix::row(self : Matrix, r : Int32) -> Array[Double] {
-  let out : Array[Double] = []
-  let base = r * self.cols
-  for j = 0; j < self.cols; j = j + 1 {
-    out.push(self.data[base + j])
-  }
-  out
-}
-
-///|
-pub fn Matrix::subset_rows(
-  self : Matrix,
+pub fn subset_rows(
+  x : @moonvec.NDArray,
   indices : Array[Int32],
-) -> Matrix raise Refused {
-  let rows : Array[Array[Double]] = []
+) -> @moonvec.NDArray raise Refused {
+  let (_, cols, data) = to_flat_2d(x)
+  let out : Array[Double] = []
   for idx in indices {
-    rows.push(self.row(idx))
+    let base = idx * cols
+    for j = 0; j < cols; j = j + 1 {
+      out.push(data[base + j])
+    }
   }
-  Matrix::from_rows(rows)
+  from_flat_2d(indices.length(), cols, out)
 }
 
 ///|
-pub fn Matrix::to_ndarray(self : Matrix) -> @moonvec.NDArray raise Refused {
-  let arr = @moonvec.array(self.data) catch {
-    _ => raise Refused::Shape("moonvec array error")
-  }
-  @moonvec.reshape(arr, [self.rows, self.cols]) catch {
-    _ => raise Refused::Shape("moonvec reshape error")
-  }
-}
-
-///|
-pub fn Matrix::from_ndarray(nd : @moonvec.NDArray) -> Matrix raise Refused {
-  let sh = nd.shape()
-  if sh.length() != 2 {
-    raise Refused::Shape("expected 2D NDArray")
-  }
-  let doubles = nd.to_doubles() catch {
-    _ => raise Refused::Shape("moonvec to_doubles error")
-  }
-  Matrix::new(sh[0], sh[1], doubles)
-}
-
-///|
-pub fn Matrix::from_dataframe(
+pub fn matrix_from_dataframe(
   df : @col.DataFrame,
   cols : Array[String],
-) -> Matrix raise Refused {
+) -> @moonvec.NDArray raise Refused {
   if cols.length() == 0 {
     raise Refused::Data("empty column list")
   }
@@ -145,107 +140,26 @@ pub fn Matrix::from_dataframe(
       }
     }
   }
-  Matrix::new(n, c, data)
+  from_flat_2d(n, c, data)
 }
 
 ///|
 pub(open) trait Regressor {
-  fn fit(Self, Matrix, Array[Double]) -> Self raise Refused
-  fn predict(Self, Matrix) -> Array[Double] raise Refused
+  fn fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise Refused
+  fn predict(Self, @moonvec.NDArray) -> Array[Double] raise Refused
 }
 
 ///|
 pub(open) trait Classifier {
-  fn fit(Self, Matrix, Array[Int32]) -> Self raise Refused
-  fn predict(Self, Matrix) -> Array[Int32] raise Refused
-  fn predict_proba(Self, Matrix) -> Matrix raise Refused
+  fn fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise Refused
+  fn predict(Self, @moonvec.NDArray) -> Array[Int32] raise Refused
+  fn predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise Refused
 }
 
 ///|
 pub(open) trait Transformer {
-  fn fit(Self, Matrix) -> Self raise Refused
-  fn transform(Self, Matrix) -> Matrix raise Refused
-}
-
-///|
-pub struct StandardScaler {
-  mean : Array[Double]
-  scale : Array[Double]
-  fitted : Bool
-}
-
-///|
-pub fn StandardScaler::new() -> StandardScaler {
-  StandardScaler::{ mean: [], scale: [], fitted: false, }
-}
-
-///|
-pub fn StandardScaler::fit(
-  _self : StandardScaler,
-  x : Matrix,
-) -> StandardScaler raise Refused {
-  if x.rows <= 0 {
-    raise Refused::Shape("empty matrix")
-  }
-  let n = x.rows.to_double()
-  let mean = Array::make(x.cols, 0.0)
-  let scale = Array::make(x.cols, 1.0)
-  for j = 0; j < x.cols; j = j + 1 {
-    let mut s = 0.0
-    for i = 0; i < x.rows; i = i + 1 {
-      s += x.get(i, j)
-    }
-    let m = s / n
-    mean[j] = m
-    let mut v = 0.0
-    for i = 0; i < x.rows; i = i + 1 {
-      let d = x.get(i, j) - m
-      v += d * d
-    }
-    let sd = (v / n).sqrt()
-    scale[j] = if sd < 1.0e-12 { 1.0 } else { sd }
-  }
-  StandardScaler::{ mean, scale, fitted: true, }
-}
-
-///|
-pub fn StandardScaler::transform(
-  self : StandardScaler,
-  x : Matrix,
-) -> Matrix raise Refused {
-  if !self.fitted {
-    raise Refused::NotFitted("StandardScaler is not fitted")
-  }
-  if x.cols != self.mean.length() {
-    raise Refused::Shape("feature dimension mismatch")
-  }
-  let out = Matrix::zeros(x.rows, x.cols)
-  for i = 0; i < x.rows; i = i + 1 {
-    for j = 0; j < x.cols; j = j + 1 {
-      out.set(i, j, (x.get(i, j) - self.mean[j]) / self.scale[j])
-    }
-  }
-  out
-}
-
-///|
-pub fn StandardScaler::fit_transform(
-  self : StandardScaler,
-  x : Matrix,
-) -> (StandardScaler, Matrix) raise Refused {
-  let f = self.fit(x)
-  let tx = f.transform(x)
-  (f, tx)
-}
-
-///|
-pub impl Transformer for StandardScaler with fn fit(self, x) {
-  self.fit(x)
-}
-
-///|
-pub impl Transformer for StandardScaler with fn transform(self, x) {
-  self.transform(x)
+  fn fit(Self, @moonvec.NDArray) -> Self raise Refused
+  fn transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise Refused
 }
 
 ///|
@@ -374,7 +288,7 @@ pub fn[T, R] Pipeline::new(transformer : T, regressor : R) -> Pipeline[T, R] {
 ///|
 pub fn[T : Transformer, R : Regressor] Pipeline::fit(
   self : Pipeline[T, R],
-  x : Matrix,
+  x : @moonvec.NDArray,
   y : Array[Double],
 ) -> Pipeline[T, R] raise Refused {
   let ft = T::fit(self.transformer, x)
@@ -386,7 +300,7 @@ pub fn[T : Transformer, R : Regressor] Pipeline::fit(
 ///|
 pub fn[T : Transformer, R : Regressor] Pipeline::predict(
   self : Pipeline[T, R],
-  x : Matrix,
+  x : @moonvec.NDArray,
 ) -> Array[Double] raise Refused {
   let xt = T::transform(self.transformer, x)
   R::predict(self.regressor, xt)

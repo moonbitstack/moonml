@@ -1,11 +1,13 @@
 import {
   "moonbitstack/moonml/spec",
+  "moonbitstack/moonml/preprocess",
   "moonbitstack/moonml/linear",
   "moonbitstack/moonml/tree",
   "moonbitstack/moonml/gbdt",
   "moonbitstack/moonml/neighbors",
   "moonbitstack/moonml/cluster",
   "moonbitstack/moonml/automl",
+  "moonbitstack/moonvec",
 }
 
 import {

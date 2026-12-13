@@ -20,14 +20,19 @@ priv enum BoostNode {
 }
 
 ///|
-fn eval_boost_node(node : BoostNode, x : @spec.Matrix, row : Int32) -> Double {
+fn eval_boost_node(
+  node : BoostNode,
+  cols : Int32,
+  data : Array[Double],
+  row : Int32,
+) -> Double {
   match node {
     BoostNode::Leaf(v) => v
     BoostNode::Split(f, t, l, r) =>
-      if x.get(row, f) <= t {
-        eval_boost_node(l, x, row)
+      if data[row * cols + f] <= t {
+        eval_boost_node(l, cols, data, row)
       } else {
-        eval_boost_node(r, x, row)
+        eval_boost_node(r, cols, data, row)
       }
   }
 }
@@ -36,13 +41,15 @@ fn eval_boost_node(node : BoostNode, x : @spec.Matrix, row : Int32) -> Double {
 fn eval_oblivious(
   splits : Array[(Int32, Double)],
   leaves : Array[Double],
-  x : @spec.Matrix,
+  cols : Int32,
+  data : Array[Double],
   row : Int32,
 ) -> Double {
   let mut idx = 0
+  let base = row * cols
   for d = 0; d < splits.length(); d = d + 1 {
     let (f, thr) = splits[d]
-    let bit = if x.get(row, f) <= thr { 0 } else { 1 }
+    let bit = if data[base + f] <= thr { 0 } else { 1 }
     idx = (idx << 1) | bit
   }
   leaves[idx]
@@ -50,7 +57,8 @@ fn eval_oblivious(
 
 ///|
 fn build_hist_or_second_order(
-  x : @spec.Matrix,
+  cols : Int32,
+  data : Array[Double],
   grad : Array[Double],
   hess : Array[Double],
   idx : Array[Int32],
@@ -83,11 +91,11 @@ fn build_hist_or_second_order(
   let mut best_gain = 0.0
   let mut best_feat = -1
   let mut best_thr = 0.0
-  for j = 0; j < x.cols; j = j + 1 {
-    let mut lo = x.get(idx[0], j)
+  for j = 0; j < cols; j = j + 1 {
+    let mut lo = data[idx[0] * cols + j]
     let mut hi = lo
     for i in idx {
-      let v = x.get(i, j)
+      let v = data[i * cols + j]
       if v < lo {
         lo = v
       }
@@ -108,7 +116,7 @@ fn build_hist_or_second_order(
     } else {
       let vals : Array[Double] = []
       for i in idx {
-        vals.push(x.get(i, j))
+        vals.push(data[i * cols + j])
       }
       vals.sort()
       for k = 0; k < n - 1; k = k + 1 {
@@ -125,7 +133,7 @@ fn build_hist_or_second_order(
       let mut hr = 0.0
       let mut cr = 0
       for i in idx {
-        if x.get(i, j) <= thr {
+        if data[i * cols + j] <= thr {
           gl += grad[i]
           hl += hess[i]
           cl += 1
@@ -156,7 +164,7 @@ fn build_hist_or_second_order(
   let left_idx : Array[Int32] = []
   let right_idx : Array[Int32] = []
   for i in idx {
-    if x.get(i, best_feat) <= best_thr {
+    if data[i * cols + best_feat] <= best_thr {
       left_idx.push(i)
     } else {
       right_idx.push(i)
@@ -166,7 +174,8 @@ fn build_hist_or_second_order(
     best_feat,
     best_thr,
     build_hist_or_second_order(
-      x,
+      cols,
+      data,
       grad,
       hess,
       left_idx,
@@ -177,7 +186,8 @@ fn build_hist_or_second_order(
       second_order,
     ),
     build_hist_or_second_order(
-      x,
+      cols,
+      data,
       grad,
       hess,
       right_idx,
@@ -192,12 +202,13 @@ fn build_hist_or_second_order(
 
 ///|
 fn build_symmetric_tree(
-  x : @spec.Matrix,
+  n : Int32,
+  cols : Int32,
+  data : Array[Double],
   grad : Array[Double],
   max_depth : Int32,
   reg_lambda : Double,
 ) -> (Array[(Int32, Double)], Array[Double]) {
-  let n = x.rows
   let mut bucket_ids = Array::make(n, 0)
   let splits : Array[(Int32, Double)] = []
   for d = 0; d < max_depth; d = d + 1 {
@@ -205,8 +216,8 @@ fn build_symmetric_tree(
     let mut best_score = -1.0
     let mut best_feat = 0
     let mut best_thr = 0.0
-    for j = 0; j < x.cols; j = j + 1 {
-      let vals = Array::makei(n, fn(i) { x.get(i, j) })
+    for j = 0; j < cols; j = j + 1 {
+      let vals = Array::makei(n, fn(i) { data[i * cols + j] })
       vals.sort()
       for k = 0; k < n - 1; k = k + 1 {
         if vals[k + 1] <= vals[k] + 1.0e-12 {
@@ -219,7 +230,7 @@ fn build_symmetric_tree(
         let cr = Array::make(n_buckets, 0)
         for i = 0; i < n; i = i + 1 {
           let b = bucket_ids[i]
-          if x.get(i, j) <= thr {
+          if data[i * cols + j] <= thr {
             gl[b] += grad[i]
             cl[b] += 1
           } else {
@@ -246,7 +257,7 @@ fn build_symmetric_tree(
     splits.push((best_feat, best_thr))
     let next_ids = Array::make(n, 0)
     for i = 0; i < n; i = i + 1 {
-      let bit = if x.get(i, best_feat) <= best_thr { 0 } else { 1 }
+      let bit = if data[i * cols + best_feat] <= best_thr { 0 } else { 1 }
       next_ids[i] = (bucket_ids[i] << 1) | bit
     }
     bucket_ids = next_ids
@@ -309,13 +320,13 @@ pub fn GBDT::new(
 ///|
 pub fn GBDT::fit(
   self : GBDT,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
   y : Array[Double],
 ) -> GBDT raise @spec.Refused {
-  if x.rows != y.length() {
+  let (n, cols, data) = @spec.to_flat_2d(x)
+  if n != y.length() {
     raise @spec.Refused::Shape("X rows must match y length")
   }
-  let n = x.rows
   let mut sum = 0.0
   for v in y {
     sum += v
@@ -336,7 +347,8 @@ pub fn GBDT::fit(
       BoostStrategy::Histogram =>
         BoostTree::SplitTree(
           build_hist_or_second_order(
-            x,
+            cols,
+            data,
             grad,
             hess,
             all_idx,
@@ -350,7 +362,8 @@ pub fn GBDT::fit(
       BoostStrategy::SecondOrder =>
         BoostTree::SplitTree(
           build_hist_or_second_order(
-            x,
+            cols,
+            data,
             grad,
             hess,
             all_idx,
@@ -363,7 +376,9 @@ pub fn GBDT::fit(
         )
       BoostStrategy::Symmetric => {
         let (splits, leaves) = build_symmetric_tree(
-          x,
+          n,
+          cols,
+          data,
           grad,
           self.max_depth,
           self.reg_lambda,
@@ -374,8 +389,8 @@ pub fn GBDT::fit(
     for i = 0; i < n; i = i + 1 {
       let step = match tree {
         BoostTree::Cart(dt) => dt.predict(x)[i]
-        BoostTree::SplitTree(node) => eval_boost_node(node, x, i)
-        BoostTree::Oblivious(sp, lv) => eval_oblivious(sp, lv, x, i)
+        BoostTree::SplitTree(node) => eval_boost_node(node, cols, data, i)
+        BoostTree::Oblivious(sp, lv) => eval_oblivious(sp, lv, cols, data, i)
       }
       preds[i] += self.learning_rate * step
     }
@@ -389,7 +404,7 @@ pub fn GBDT::fit(
     strategy: self.strategy,
     base_score,
     trees,
-    in_dim: x.cols,
+    in_dim: cols,
     fitted: true,
   }
 }
@@ -397,30 +412,31 @@ pub fn GBDT::fit(
 ///|
 pub fn GBDT::predict(
   self : GBDT,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
 ) -> Array[Double] raise @spec.Refused {
   if !self.fitted {
     raise @spec.Refused::NotFitted("GBDT is not fitted")
   }
-  if x.cols != self.in_dim {
+  let (n_rows, cols, data) = @spec.to_flat_2d(x)
+  if cols != self.in_dim {
     raise @spec.Refused::Shape("feature dimension mismatch")
   }
-  let out = Array::make(x.rows, self.base_score)
+  let out = Array::make(n_rows, self.base_score)
   for tree in self.trees {
     match tree {
       BoostTree::Cart(dt) => {
         let step = dt.predict(x)
-        for i = 0; i < x.rows; i = i + 1 {
+        for i = 0; i < n_rows; i = i + 1 {
           out[i] += self.learning_rate * step[i]
         }
       }
       BoostTree::SplitTree(node) =>
-        for i = 0; i < x.rows; i = i + 1 {
-          out[i] += self.learning_rate * eval_boost_node(node, x, i)
+        for i = 0; i < n_rows; i = i + 1 {
+          out[i] += self.learning_rate * eval_boost_node(node, cols, data, i)
         }
       BoostTree::Oblivious(sp, lv) =>
-        for i = 0; i < x.rows; i = i + 1 {
-          out[i] += self.learning_rate * eval_oblivious(sp, lv, x, i)
+        for i = 0; i < n_rows; i = i + 1 {
+          out[i] += self.learning_rate * eval_oblivious(sp, lv, cols, data, i)
         }
     }
   }

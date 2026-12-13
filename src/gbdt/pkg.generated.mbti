@@ -3,6 +3,7 @@ package "moonbitstack/moonml/gbdt"
 
 import {
   "moonbitstack/moonml/spec",
+  "moonbitstack/moonvec",
 }
 
 // Values
@@ -30,9 +31,9 @@ pub struct GBDT {
   in_dim : Int32
   fitted : Bool
 }
-pub fn GBDT::fit(Self, @spec.Matrix, Array[Double]) -> Self raise @spec.Refused
+pub fn GBDT::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @spec.Refused
 pub fn GBDT::new(n_estimators? : Int32, learning_rate? : Double, max_depth? : Int32, reg_lambda? : Double, strategy? : BoostStrategy) -> Self raise @spec.Refused
-pub fn GBDT::predict(Self, @spec.Matrix) -> Array[Double] raise @spec.Refused
+pub fn GBDT::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
 pub impl @spec.Regressor for GBDT
 
 // Type aliases

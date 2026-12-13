@@ -49,8 +49,8 @@ test "sklearn_logistic_parity" {
   let pred = clf.predict(xt)
   assert_eq(pred, [0, 1])
   let proba = clf.predict_proba(xt)
-  assert_true((proba.get(0, 0) - 0.9878223921936801).abs() < 1.0e-4)
-  assert_true((proba.get(1, 1) - 0.9900342806062463).abs() < 1.0e-4)
+  assert_true((@spec.get2d(proba, 0, 0) - 0.9878223921936801).abs() < 1.0e-4)
+  assert_true((@spec.get2d(proba, 1, 1) - 0.9900342806062463).abs() < 1.0e-4)
 }
 
 ///|
@@ -123,12 +123,12 @@ test "trees_gbdt_and_mlp" {
   assert_eq(dt_clf.predict(@moonml.matrix([[-1.5, -1.2], [1.6, 1.5]])), [0, 1])
 
   let pipe = @spec.Pipeline::new(
-    @spec.StandardScaler::new(),
+    @moonml.standard_scaler(),
     @moonml.ridge(alpha=1.0),
   ).fit(x, y)
   assert_true(@spec.r2_score(y, pipe.predict(x)) > 0.95)
 
-  let (_, xs) = @spec.StandardScaler::new().fit_transform(x)
+  let (_, xs) = @moonml.standard_scaler().fit_transform(x)
   let mlp = @linear.ShallowMLP::new(hidden=6, lr=0.05, epochs=400).fit(xs, y)
   assert_true(@spec.r2_score(y, mlp.predict(xs)) > 0.95)
 }
@@ -219,10 +219,9 @@ test "cluster_pca_scaler_and_automl" {
     (pca.explained_variance_ratio[0] - 0.9523809523809524).abs() < 1.0e-6,
   )
   let proj = pca.transform(x_reg)
-  assert_eq(proj.rows, 8)
-  assert_eq(proj.cols, 1)
+  assert_eq(proj.shape(), [8, 1])
 
-  let sc = @spec.StandardScaler::new().fit(x_reg)
+  let sc = @moonml.standard_scaler().fit(x_reg)
   assert_true((sc.mean[0] - 4.5).abs() < 1.0e-9)
   assert_true((sc.scale[0] - 2.29128784747792).abs() < 1.0e-9)
 
@@ -238,8 +237,7 @@ test "cluster_pca_scaler_and_automl" {
     @col.Series::from_f64("a", [1.0, 2.0]),
     @col.Series::from_f64("b", [3.0, 4.0]),
   ])
-  let m_df = @spec.Matrix::from_dataframe(df, ["a", "b"])
-  assert_eq(m_df.rows, 2)
-  assert_eq(m_df.cols, 2)
-  assert_true((m_df.get(1, 1) - 4.0).abs() < 1.0e-12)
+  let m_df = @spec.matrix_from_dataframe(df, ["a", "b"])
+  assert_eq(m_df.shape(), [2, 2])
+  assert_true((@spec.get2d(m_df, 1, 1) - 4.0).abs() < 1.0e-12)
 }

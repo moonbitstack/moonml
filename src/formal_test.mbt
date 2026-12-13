@@ -25,9 +25,9 @@ test "formal_logistic_simplex_and_pca_orthogonality" {
   let yc : Array[Int32] = [0, 0, 1, 1]
   let clf = @moonml.logistic(c=1.0).fit(xc, yc)
   let probs = clf.predict_proba(xc)
-  for i = 0; i < xc.rows; i = i + 1 {
-    let p0 = probs.get(i, 0)
-    let p1 = probs.get(i, 1)
+  for i = 0; i < 4; i = i + 1 {
+    let p0 = @spec.get2d(probs, i, 0)
+    let p1 = @spec.get2d(probs, i, 1)
     assert_true(p0 > 0.0 && p0 < 1.0)
     assert_true(p1 > 0.0 && p1 < 1.0)
     assert_true((p0 + p1 - 1.0).abs() < 1.0e-12)

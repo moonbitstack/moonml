@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonml/preprocess"
+
+import {
+  "moonbitstack/moonml/spec",
+  "moonbitstack/moonvec",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct StandardScaler {
+  mean : Array[Double]
+  scale : Array[Double]
+  fitted : Bool
+}
+pub fn StandardScaler::fit(Self, @moonvec.NDArray) -> Self raise @spec.Refused
+pub fn StandardScaler::fit_transform(Self, @moonvec.NDArray) -> (Self, @moonvec.NDArray) raise @spec.Refused
+pub fn StandardScaler::new() -> Self
+pub fn StandardScaler::transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
+pub impl @spec.Transformer for StandardScaler
+
+// Type aliases
+
+// Traits

@@ -1,4 +1,5 @@
 import {
+  "moonbitstack/moonvec",
   "moonbitstack/moonvec/index",
   "moonbitstack/moonml/spec",
 }

@@ -15,7 +15,8 @@ fn mean_of(y : Array[Double], idx : Array[Int32]) -> Double {
 
 ///|
 fn build_reg_tree(
-  x : @spec.Matrix,
+  cols : Int32,
+  data : Array[Double],
   y : Array[Double],
   idx : Array[Int32],
   depth : Int32,
@@ -45,10 +46,10 @@ fn build_reg_tree(
   let mut best_thresh = 0.0
   let best_left : Array[Int32] = []
   let best_right : Array[Int32] = []
-  for j = 0; j < x.cols; j = j + 1 {
+  for j = 0; j < cols; j = j + 1 {
     let vals : Array[Double] = []
     for i in idx {
-      vals.push(x.get(i, j))
+      vals.push(data[i * cols + j])
     }
     vals.sort()
     if vals[0] == vals[n - 1] {
@@ -73,7 +74,7 @@ fn build_reg_tree(
       let mut r_sum = 0.0
       let mut r_cnt = 0
       for i in idx {
-        if x.get(i, j) <= thr {
+        if data[i * cols + j] <= thr {
           l_sum += y[i]
           l_cnt += 1
         } else {
@@ -98,14 +99,15 @@ fn build_reg_tree(
     return RegNode::Leaf(y_sum / nf)
   }
   for i in idx {
-    if x.get(i, best_feat) <= best_thresh {
+    if data[i * cols + best_feat] <= best_thresh {
       best_left.push(i)
     } else {
       best_right.push(i)
     }
   }
   let left_node = build_reg_tree(
-    x,
+    cols,
+    data,
     y,
     best_left,
     depth + 1,
@@ -115,7 +117,8 @@ fn build_reg_tree(
     rng,
   )
   let right_node = build_reg_tree(
-    x,
+    cols,
+    data,
     y,
     best_right,
     depth + 1,
@@ -128,14 +131,19 @@ fn build_reg_tree(
 }
 
 ///|
-fn eval_reg_node(node : RegNode, x : @spec.Matrix, row : Int32) -> Double {
+fn eval_reg_node(
+  node : RegNode,
+  cols : Int32,
+  data : Array[Double],
+  row : Int32,
+) -> Double {
   match node {
     RegNode::Leaf(v) => v
     RegNode::Split(feat, thr, left, right) =>
-      if x.get(row, feat) <= thr {
-        eval_reg_node(left, x, row)
+      if data[row * cols + feat] <= thr {
+        eval_reg_node(left, cols, data, row)
       } else {
-        eval_reg_node(right, x, row)
+        eval_reg_node(right, cols, data, row)
       }
   }
 }
@@ -167,16 +175,18 @@ pub fn DecisionTreeRegressor::new(
 ///|
 pub fn DecisionTreeRegressor::fit(
   self : DecisionTreeRegressor,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
   y : Array[Double],
 ) -> DecisionTreeRegressor raise @spec.Refused {
-  if x.rows != y.length() {
+  let (rows, cols, data) = @spec.to_flat_2d(x)
+  if rows != y.length() {
     raise @spec.Refused::Shape("X rows must match y length")
   }
-  let idx = Array::makei(x.rows, fn(i) { i })
+  let idx = Array::makei(rows, fn(i) { i })
   let rng = @moonrand.seeded(b"dt")
   let root = build_reg_tree(
-    x,
+    cols,
+    data,
     y,
     idx,
     0,
@@ -189,23 +199,24 @@ pub fn DecisionTreeRegressor::fit(
     max_depth: self.max_depth,
     min_samples_split: self.min_samples_split,
     root: Some(root),
-    in_dim: x.cols,
+    in_dim: cols,
   }
 }
 
 ///|
 pub fn DecisionTreeRegressor::predict(
   self : DecisionTreeRegressor,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
 ) -> Array[Double] raise @spec.Refused {
   match self.root {
     None =>
       raise @spec.Refused::NotFitted("DecisionTreeRegressor is not fitted")
     Some(root) => {
-      if x.cols != self.in_dim {
+      let (rows, cols, data) = @spec.to_flat_2d(x)
+      if cols != self.in_dim {
         raise @spec.Refused::Shape("feature dimension mismatch")
       }
-      Array::makei(x.rows, fn(i) { eval_reg_node(root, x, i) })
+      Array::makei(rows, fn(i) { eval_reg_node(root, cols, data, i) })
     }
   }
 }
@@ -253,24 +264,25 @@ pub fn RandomForestRegressor::new(
 ///|
 pub fn RandomForestRegressor::fit(
   self : RandomForestRegressor,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
   y : Array[Double],
 ) -> RandomForestRegressor raise @spec.Refused {
-  if x.rows != y.length() {
+  let (n, cols, data) = @spec.to_flat_2d(x)
+  if n != y.length() {
     raise @spec.Refused::Shape("X rows must match y length")
   }
   let rng = @moonrand.seeded(
     Bytes::makei(4, fn(i) { ((self.seed >> (i * 8)) & 0xFF).to_byte() }),
   )
   let trees : Array[RegNode] = []
-  let n = x.rows
   for _t = 0; _t < self.n_estimators; _t = _t + 1 {
     let boot = Array::makei(n, fn(_) {
       @moonrand.randrange(rng, n.to_int64()).to_int()
     })
     trees.push(
       build_reg_tree(
-        x,
+        cols,
+        data,
         y,
         boot,
         0,
@@ -287,27 +299,28 @@ pub fn RandomForestRegressor::fit(
     min_samples_split: self.min_samples_split,
     seed: self.seed,
     trees,
-    in_dim: x.cols,
+    in_dim: cols,
   }
 }
 
 ///|
 pub fn RandomForestRegressor::predict(
   self : RandomForestRegressor,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
 ) -> Array[Double] raise @spec.Refused {
   if self.trees.is_empty() {
     raise @spec.Refused::NotFitted("RandomForestRegressor is not fitted")
   }
-  if x.cols != self.in_dim {
+  let (rows, cols, data) = @spec.to_flat_2d(x)
+  if cols != self.in_dim {
     raise @spec.Refused::Shape("feature dimension mismatch")
   }
   let m = self.trees.length().to_double()
-  let out = Array::make(x.rows, 0.0)
-  for i = 0; i < x.rows; i = i + 1 {
+  let out = Array::make(rows, 0.0)
+  for i = 0; i < rows; i = i + 1 {
     let mut s = 0.0
     for tree in self.trees {
-      s += eval_reg_node(tree, x, i)
+      s += eval_reg_node(tree, cols, data, i)
     }
     out[i] = s / m
   }
@@ -357,21 +370,23 @@ pub fn ExtraTreesRegressor::new(
 ///|
 pub fn ExtraTreesRegressor::fit(
   self : ExtraTreesRegressor,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
   y : Array[Double],
 ) -> ExtraTreesRegressor raise @spec.Refused {
-  if x.rows != y.length() {
+  let (rows, cols, data) = @spec.to_flat_2d(x)
+  if rows != y.length() {
     raise @spec.Refused::Shape("X rows must match y length")
   }
   let rng = @moonrand.seeded(
     Bytes::makei(4, fn(i) { ((self.seed >> (i * 8)) & 0xFF).to_byte() }),
   )
   let trees : Array[RegNode] = []
-  let idx = Array::makei(x.rows, fn(i) { i })
+  let idx = Array::makei(rows, fn(i) { i })
   for _t = 0; _t < self.n_estimators; _t = _t + 1 {
     trees.push(
       build_reg_tree(
-        x,
+        cols,
+        data,
         y,
         idx,
         0,
@@ -388,27 +403,28 @@ pub fn ExtraTreesRegressor::fit(
     min_samples_split: self.min_samples_split,
     seed: self.seed,
     trees,
-    in_dim: x.cols,
+    in_dim: cols,
   }
 }
 
 ///|
 pub fn ExtraTreesRegressor::predict(
   self : ExtraTreesRegressor,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
 ) -> Array[Double] raise @spec.Refused {
   if self.trees.is_empty() {
     raise @spec.Refused::NotFitted("ExtraTreesRegressor is not fitted")
   }
-  if x.cols != self.in_dim {
+  let (rows, cols, data) = @spec.to_flat_2d(x)
+  if cols != self.in_dim {
     raise @spec.Refused::Shape("feature dimension mismatch")
   }
   let m = self.trees.length().to_double()
-  let out = Array::make(x.rows, 0.0)
-  for i = 0; i < x.rows; i = i + 1 {
+  let out = Array::make(rows, 0.0)
+  for i = 0; i < rows; i = i + 1 {
     let mut s = 0.0
     for tree in self.trees {
-      s += eval_reg_node(tree, x, i)
+      s += eval_reg_node(tree, cols, data, i)
     }
     out[i] = s / m
   }
@@ -471,7 +487,8 @@ fn gini_impurity(counts : Array[Int32], total : Int32) -> Double {
 
 ///|
 fn build_clf_tree(
-  x : @spec.Matrix,
+  cols : Int32,
+  data : Array[Double],
   y : Array[Int32],
   idx : Array[Int32],
   n_classes : Int32,
@@ -496,10 +513,10 @@ fn build_clf_tree(
   let mut best_gain = 0.0
   let mut best_feat = -1
   let mut best_thr = 0.0
-  for j = 0; j < x.cols; j = j + 1 {
+  for j = 0; j < cols; j = j + 1 {
     let vals : Array[Double] = []
     for i in idx {
-      vals.push(x.get(i, j))
+      vals.push(data[i * cols + j])
     }
     vals.sort()
     if vals[0] == vals[n - 1] {
@@ -515,7 +532,7 @@ fn build_clf_tree(
       let mut l_cnt = 0
       let mut r_cnt = 0
       for i in idx {
-        if x.get(i, j) <= thr {
+        if data[i * cols + j] <= thr {
           l_counts[y[i]] += 1
           l_cnt += 1
         } else {
@@ -542,7 +559,7 @@ fn build_clf_tree(
   let left_idx : Array[Int32] = []
   let right_idx : Array[Int32] = []
   for i in idx {
-    if x.get(i, best_feat) <= best_thr {
+    if data[i * cols + best_feat] <= best_thr {
       left_idx.push(i)
     } else {
       right_idx.push(i)
@@ -552,7 +569,8 @@ fn build_clf_tree(
     best_feat,
     best_thr,
     build_clf_tree(
-      x,
+      cols,
+      data,
       y,
       left_idx,
       n_classes,
@@ -561,7 +579,8 @@ fn build_clf_tree(
       min_samples_split,
     ),
     build_clf_tree(
-      x,
+      cols,
+      data,
       y,
       right_idx,
       n_classes,
@@ -575,16 +594,17 @@ fn build_clf_tree(
 ///|
 fn eval_clf_node(
   node : ClfNode,
-  x : @spec.Matrix,
+  cols : Int32,
+  data : Array[Double],
   row : Int32,
 ) -> (Int32, Array[Double]) {
   match node {
     ClfNode::Leaf(c, probs) => (c, probs)
     ClfNode::Split(feat, thr, left, right) =>
-      if x.get(row, feat) <= thr {
-        eval_clf_node(left, x, row)
+      if data[row * cols + feat] <= thr {
+        eval_clf_node(left, cols, data, row)
       } else {
-        eval_clf_node(right, x, row)
+        eval_clf_node(right, cols, data, row)
       }
   }
 }
@@ -618,10 +638,11 @@ pub fn DecisionTreeClassifier::new(
 ///|
 pub fn DecisionTreeClassifier::fit(
   self : DecisionTreeClassifier,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
   y : Array[Int32],
 ) -> DecisionTreeClassifier raise @spec.Refused {
-  if x.rows != y.length() || y.is_empty() {
+  let (rows, cols, data) = @spec.to_flat_2d(x)
+  if rows != y.length() || y.is_empty() {
     raise @spec.Refused::Shape("X rows must match non-empty y length")
   }
   let mut max_c = 0
@@ -634,9 +655,10 @@ pub fn DecisionTreeClassifier::fit(
     }
   }
   let n_classes = max_c + 1
-  let idx = Array::makei(x.rows, fn(i) { i })
+  let idx = Array::makei(rows, fn(i) { i })
   let root = build_clf_tree(
-    x,
+    cols,
+    data,
     y,
     idx,
     n_classes,
@@ -649,23 +671,24 @@ pub fn DecisionTreeClassifier::fit(
     min_samples_split: self.min_samples_split,
     n_classes,
     root: Some(root),
-    in_dim: x.cols,
+    in_dim: cols,
   }
 }
 
 ///|
 pub fn DecisionTreeClassifier::predict(
   self : DecisionTreeClassifier,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
 ) -> Array[Int32] raise @spec.Refused {
   match self.root {
     None =>
       raise @spec.Refused::NotFitted("DecisionTreeClassifier is not fitted")
     Some(root) => {
-      if x.cols != self.in_dim {
+      let (rows, cols, data) = @spec.to_flat_2d(x)
+      if cols != self.in_dim {
         raise @spec.Refused::Shape("feature dimension mismatch")
       }
-      Array::makei(x.rows, fn(i) { eval_clf_node(root, x, i).0 })
+      Array::makei(rows, fn(i) { eval_clf_node(root, cols, data, i).0 })
     }
   }
 }
@@ -673,23 +696,24 @@ pub fn DecisionTreeClassifier::predict(
 ///|
 pub fn DecisionTreeClassifier::predict_proba(
   self : DecisionTreeClassifier,
-  x : @spec.Matrix,
-) -> @spec.Matrix raise @spec.Refused {
+  x : @moonvec.NDArray,
+) -> @moonvec.NDArray raise @spec.Refused {
   match self.root {
     None =>
       raise @spec.Refused::NotFitted("DecisionTreeClassifier is not fitted")
     Some(root) => {
-      if x.cols != self.in_dim {
+      let (rows, cols, data) = @spec.to_flat_2d(x)
+      if cols != self.in_dim {
         raise @spec.Refused::Shape("feature dimension mismatch")
       }
-      let out = @spec.Matrix::zeros(x.rows, self.n_classes)
-      for i = 0; i < x.rows; i = i + 1 {
-        let (_, probs) = eval_clf_node(root, x, i)
+      let out = Array::make(rows * self.n_classes, 0.0)
+      for i = 0; i < rows; i = i + 1 {
+        let (_, probs) = eval_clf_node(root, cols, data, i)
         for c = 0; c < self.n_classes; c = c + 1 {
-          out.set(i, c, probs[c])
+          out[i * self.n_classes + c] = probs[c]
         }
       }
-      out
+      @spec.from_flat_2d(rows, self.n_classes, out)
     }
   }
 }

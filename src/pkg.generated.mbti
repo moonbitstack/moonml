@@ -7,8 +7,10 @@ import {
   "moonbitstack/moonml/gbdt",
   "moonbitstack/moonml/linear",
   "moonbitstack/moonml/neighbors",
+  "moonbitstack/moonml/preprocess",
   "moonbitstack/moonml/spec",
   "moonbitstack/moonml/tree",
+  "moonbitstack/moonvec",
 }
 
 // Values
@@ -26,11 +28,13 @@ pub fn lasso(alpha? : Double) -> @linear.Lasso raise @spec.Refused
 
 pub fn logistic(c? : Double) -> @linear.LogisticRegression raise @spec.Refused
 
-pub fn matrix(Array[Array[Double]]) -> @spec.Matrix raise @spec.Refused
+pub fn matrix(Array[Array[Double]]) -> @moonvec.NDArray raise @spec.Refused
 
 pub fn pca(n_components? : Int32) -> @cluster.PCA raise @spec.Refused
 
 pub fn ridge(alpha? : Double) -> @linear.Ridge raise @spec.Refused
+
+pub fn standard_scaler() -> @preprocess.StandardScaler
 
 // Errors
 

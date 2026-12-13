@@ -40,16 +40,18 @@ pub fn AutoRegressor::new(
 
 ///|
 fn eval_cv(
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
   y : Array[Double],
   splits : Array[(Array[Int32], Array[Int32])],
-  fit_pred : (@spec.Matrix, Array[Double], @spec.Matrix) -> Array[Double] raise @spec.Refused,
+  fit_pred : (@moonvec.NDArray, Array[Double], @moonvec.NDArray) -> Array[
+    Double,
+  ] raise @spec.Refused,
 ) -> Double raise @spec.Refused {
   let mut total = 0.0
   for sp in splits {
-    let x_tr = x.subset_rows(sp.0)
+    let x_tr = @spec.subset_rows(x, sp.0)
     let y_tr = sp.0.map(fn(i) { y[i] })
-    let x_va = x.subset_rows(sp.1)
+    let x_va = @spec.subset_rows(x, sp.1)
     let y_va = sp.1.map(fn(i) { y[i] })
     let pred = fit_pred(x_tr, y_tr, x_va)
     total += @spec.mse(y_va, pred)
@@ -60,10 +62,11 @@ fn eval_cv(
 ///|
 pub fn AutoRegressor::fit(
   self : AutoRegressor,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
   y : Array[Double],
 ) -> AutoRegressor raise @spec.Refused {
-  let splits = @spec.kfold_split(x.rows, self.folds, seed=self.seed)
+  let (n_rows, _) = @spec.shape2d(x)
+  let splits = @spec.kfold_split(n_rows, self.folds, seed=self.seed)
   let reg = @moondask.Registry::new()
   let seed = self.seed
   reg.add("cv_ridge_0.1", _ => {
@@ -199,7 +202,7 @@ pub fn AutoRegressor::fit(
 ///|
 pub fn AutoRegressor::predict(
   self : AutoRegressor,
-  x : @spec.Matrix,
+  x : @moonvec.NDArray,
 ) -> Array[Double] raise @spec.Refused {
   match self.ridge_model {
     Some(m) => return m.predict(x)

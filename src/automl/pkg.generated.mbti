@@ -6,6 +6,7 @@ import {
   "moonbitstack/moonml/linear",
   "moonbitstack/moonml/spec",
   "moonbitstack/moonml/tree",
+  "moonbitstack/moonvec",
 }
 
 // Values
@@ -24,9 +25,9 @@ pub struct AutoRegressor {
   rf_model : @tree.RandomForestRegressor?
   gbdt_model : @gbdt.GBDT?
 }
-pub fn AutoRegressor::fit(Self, @spec.Matrix, Array[Double]) -> Self raise @spec.Refused
+pub fn AutoRegressor::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @spec.Refused
 pub fn AutoRegressor::new(folds? : Int32, seed? : Int32) -> Self raise @spec.Refused
-pub fn AutoRegressor::predict(Self, @spec.Matrix) -> Array[Double] raise @spec.Refused
+pub fn AutoRegressor::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
 
 pub(all) struct TrialResult {
   name : String
