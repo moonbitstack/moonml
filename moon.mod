@@ -1,6 +1,6 @@
 name = "moonbitstack/moonml"
 
-version = "0.0.1"
+version = "0.1.0"
 
 readme = "README.md"
 
@@ -26,10 +26,10 @@ description = "Classical machine learning, trees, GBDT, neighbors, clustering, a
 source = "src"
 
 import {
-  "moonbitstack/moonmath@0.3.0",
+  "moonbitstack/moonmath@0.4.0",
   "moonbitstack/moonrand@0.2.2",
-  "moonbitstack/moonvec@0.1.0",
-  "moonbitstack/moondata@0.0.1",
-  "moonbitstack/moondask@0.0.1",
-  "moonbitstack/moonstat@0.0.1",
+  "moonbitstack/moonvec@0.2.0",
+  "moonbitstack/moondata@0.1.0",
+  "moonbitstack/moondask@0.1.0",
+  "moonbitstack/moonstat@0.1.0",
 }

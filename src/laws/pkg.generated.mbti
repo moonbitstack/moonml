@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonml/laws"
+
+// Values
+pub fn kfold_bounds_valid(Int32, Int32) -> Int32
+
+pub fn ridge_alpha_strictly_positive(Int32, Int32) -> Int32
+
+pub fn train_test_partition_exact(Int32, Int32) -> Int32
+
+pub fn tree_depth_bounded(Int32, Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

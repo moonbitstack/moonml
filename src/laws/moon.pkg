@@ -1,0 +1,2 @@
+// Formal verification laws for moonml.
+proof_enabled = true
