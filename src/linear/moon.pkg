@@ -3,5 +3,7 @@ import {
   "moonbitstack/moonvec",
   "moonbitstack/moonvec/linalg",
   "moonbitstack/moonml/spec",
+  "moonbitstack/moonopt/nlp",
+  "moonbitstack/moonopt/spec" @optspec,
   "moonbitstack/moonrand",
 }

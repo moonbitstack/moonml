@@ -10,6 +10,7 @@ import {
 }
 
 // Values
+pub fn tune_ridge_pso(@moonvec.NDArray, Array[Double], alpha_min? : Double, alpha_max? : Double, folds? : Int32, n_particles? : Int32, max_iter? : Int32, seed? : UInt64) -> TuneResult raise @spec.Refused
 
 // Errors
 
@@ -32,6 +33,12 @@ pub fn AutoRegressor::predict(Self, @moonvec.NDArray) -> Array[Double] raise @sp
 pub(all) struct TrialResult {
   name : String
   cv_mse : Double
+}
+
+pub(all) struct TuneResult {
+  best_alpha : Double
+  best_cv_mse : Double
+  model : @linear.Ridge
 }
 
 // Type aliases
