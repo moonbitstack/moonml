@@ -35,3 +35,7 @@ test {
   assert_true(pred.length() == 1)
 }
 ```
+
+## Conformance
+
+`src/laws` is verified by `moon prove src/laws`, and `scripts/verify_formal.py` verifies Lasso KKT optimality, Ridge positive-definiteness, logistic NLL gradient/Hessian, and CART SSE split identities in Z3 and SymPy.

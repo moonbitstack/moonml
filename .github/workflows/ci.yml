@@ -83,3 +83,25 @@ jobs:
       - name: the code in the docs compiles
         if: runner.os == 'Linux'
         run: python3 scripts/check_snippets.py
+
+  conformance:
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: install moon
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> $GITHUB_PATH
+      - name: install z3
+        run: sudo apt-get update && sudo apt-get install -y z3
+      - name: formal proof (moon prove)
+        run: moon update && moon prove src/laws
+      - name: Z3 and SymPy formal checks
+        run: |
+          python3 -m venv "$RUNNER_TEMP/formal"
+          "$RUNNER_TEMP/formal/bin/python" -m pip install --quiet z3-solver sympy
+          "$RUNNER_TEMP/formal/bin/python" scripts/verify_formal.py
