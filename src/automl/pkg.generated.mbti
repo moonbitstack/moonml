@@ -15,6 +15,23 @@ pub fn tune_ridge_pso(@moonvec.NDArray, Array[Double], alpha_min? : Double, alph
 // Errors
 
 // Types and methods
+pub struct AutoClassifier {
+  folds : Int32
+  seed : Int32
+  best_name : String
+  best_cv_accuracy : Double
+  trials : Array[ClfTrialResult]
+  nb_model : @linear.GaussianNB?
+  logreg_model : @linear.LogisticRegression?
+  svc_model : @linear.SVC?
+  rf_model : @tree.RandomForestClassifier?
+  gbdt_model : @gbdt.GBDTClassifier?
+}
+pub fn AutoClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise @spec.Refused
+pub fn AutoClassifier::new(folds? : Int32, seed? : Int32) -> Self raise @spec.Refused
+pub fn AutoClassifier::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @spec.Refused
+pub fn AutoClassifier::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
+
 pub struct AutoRegressor {
   folds : Int32
   seed : Int32
@@ -29,6 +46,11 @@ pub struct AutoRegressor {
 pub fn AutoRegressor::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @spec.Refused
 pub fn AutoRegressor::new(folds? : Int32, seed? : Int32) -> Self raise @spec.Refused
 pub fn AutoRegressor::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
+
+pub(all) struct ClfTrialResult {
+  name : String
+  cv_accuracy : Double
+}
 
 pub(all) struct TrialResult {
   name : String

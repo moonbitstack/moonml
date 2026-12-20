@@ -2,6 +2,7 @@
 package "moonbitstack/moonml/linear"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonvec",
 }
 
@@ -39,6 +40,29 @@ pub fn ElasticNet::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @moo
 pub fn ElasticNet::new(alpha? : Double, l1_ratio? : Double, max_iter? : Int32, tol? : Double) -> Self raise @moonbitstack/moonml/spec.Refused
 pub fn ElasticNet::predict(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
 pub impl @moonbitstack/moonml/spec.Regressor for ElasticNet
+
+pub struct GaussianNB {
+  var_smoothing : Double
+  classes : Array[Int32]
+  priors : Array[Double]
+  means : Array[Array[Double]]
+  vars : Array[Array[Double]]
+  in_dim : Int32
+  fitted : Bool
+}
+pub fn GaussianNB::fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn GaussianNB::new(var_smoothing? : Double) -> Self
+pub fn GaussianNB::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @moonbitstack/moonml/spec.Refused
+pub fn GaussianNB::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.Classifier for GaussianNB
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Kernel {
+  Linear
+  Poly(Int32, Double, Double)
+  Rbf(Double)
+  Sigmoid(Double, Double)
+}
 
 pub struct Lasso {
   alpha : Double
@@ -88,6 +112,43 @@ pub fn Ridge::new(alpha? : Double) -> Self raise @moonbitstack/moonml/spec.Refus
 pub fn Ridge::predict(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
 pub impl @moonbitstack/moonml/spec.Regressor for Ridge
 
+pub struct SVC {
+  c : Double
+  kernel : Kernel
+  tol : Double
+  max_iter : Int32
+  alphas : Array[Double]
+  y_sv : Array[Double]
+  x_sv : Array[Double]
+  n_sv : Int32
+  in_dim : Int32
+  b : Double
+  fitted : Bool
+}
+pub fn SVC::decision_function(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
+pub fn SVC::fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn SVC::new(c? : Double, kernel? : Kernel, tol? : Double, max_iter? : Int32) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn SVC::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @moonbitstack/moonml/spec.Refused
+pub fn SVC::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.Classifier for SVC
+
+pub struct SVR {
+  c : Double
+  eps : Double
+  kernel : Kernel
+  max_iter : Int32
+  coef_dual : Array[Double]
+  x_train : Array[Double]
+  n_train : Int32
+  in_dim : Int32
+  b : Double
+  fitted : Bool
+}
+pub fn SVR::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn SVR::new(c? : Double, eps? : Double, kernel? : Kernel, max_iter? : Int32) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn SVR::predict(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.Regressor for SVR
+
 pub struct ShallowMLP {
   hidden : Int32
   lr : Double
@@ -104,6 +165,22 @@ pub fn ShallowMLP::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @moo
 pub fn ShallowMLP::new(hidden? : Int32, lr? : Double, epochs? : Int32, seed? : Int32) -> Self raise @moonbitstack/moonml/spec.Refused
 pub fn ShallowMLP::predict(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
 pub impl @moonbitstack/moonml/spec.Regressor for ShallowMLP
+
+pub struct SoftmaxRegression {
+  l2 : Double
+  max_iter : Int32
+  tol : Double
+  n_classes : Int32
+  in_dim : Int32
+  weights : Array[Double]
+  bias : Array[Double]
+  fitted : Bool
+}
+pub fn SoftmaxRegression::fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn SoftmaxRegression::new(l2? : Double, max_iter? : Int32, tol? : Double) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn SoftmaxRegression::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @moonbitstack/moonml/spec.Refused
+pub fn SoftmaxRegression::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.Classifier for SoftmaxRegression
 
 // Type aliases
 

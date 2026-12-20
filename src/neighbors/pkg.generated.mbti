@@ -32,6 +32,8 @@ pub struct KNeighborsClassifier {
 pub fn KNeighborsClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise @spec.Refused
 pub fn KNeighborsClassifier::new(k? : Int32, backend? : IndexBackend, metric? : @index.Metric) -> Self raise @spec.Refused
 pub fn KNeighborsClassifier::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @spec.Refused
+pub fn KNeighborsClassifier::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
+pub impl @spec.Classifier for KNeighborsClassifier
 
 pub struct KNeighborsRegressor {
   k : Int32

@@ -36,6 +36,25 @@ pub fn GBDT::new(n_estimators? : Int32, learning_rate? : Double, max_depth? : In
 pub fn GBDT::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
 pub impl @spec.Regressor for GBDT
 
+pub struct GBDTClassifier {
+  n_estimators : Int32
+  learning_rate : Double
+  max_depth : Int32
+  reg_lambda : Double
+  strategy : BoostStrategy
+  use_goss : Bool
+  goss_top_rate : Double
+  base_logit : Double
+  trees : Array[BoostTree]
+  in_dim : Int32
+  fitted : Bool
+}
+pub fn GBDTClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise @spec.Refused
+pub fn GBDTClassifier::new(n_estimators? : Int32, learning_rate? : Double, max_depth? : Int32, reg_lambda? : Double, strategy? : BoostStrategy, use_goss? : Bool, goss_top_rate? : Double) -> Self raise @spec.Refused
+pub fn GBDTClassifier::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @spec.Refused
+pub fn GBDTClassifier::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
+pub impl @spec.Classifier for GBDTClassifier
+
 // Type aliases
 
 // Traits

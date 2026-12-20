@@ -11,6 +11,41 @@ import {
 // Errors
 
 // Types and methods
+pub struct MinMaxScaler {
+  min_val : Double
+  max_val : Double
+  data_min : Array[Double]
+  data_max : Array[Double]
+  fitted : Bool
+}
+pub fn MinMaxScaler::fit(Self, @moonvec.NDArray) -> Self raise @spec.Refused
+pub fn MinMaxScaler::inverse_transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
+pub fn MinMaxScaler::new(min_val? : Double, max_val? : Double) -> Self raise @spec.Refused
+pub fn MinMaxScaler::transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
+pub impl @spec.Transformer for MinMaxScaler
+
+pub struct PolynomialFeatures {
+  degree : Int32
+  include_bias : Bool
+  in_dim : Int32
+  fitted : Bool
+}
+pub fn PolynomialFeatures::fit(Self, @moonvec.NDArray) -> Self raise @spec.Refused
+pub fn PolynomialFeatures::new(degree? : Int32, include_bias? : Bool) -> Self raise @spec.Refused
+pub fn PolynomialFeatures::transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
+pub impl @spec.Transformer for PolynomialFeatures
+
+pub struct RobustScaler {
+  center : Array[Double]
+  scale : Array[Double]
+  fitted : Bool
+}
+pub fn RobustScaler::fit(Self, @moonvec.NDArray) -> Self raise @spec.Refused
+pub fn RobustScaler::inverse_transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
+pub fn RobustScaler::new() -> Self
+pub fn RobustScaler::transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
+pub impl @spec.Transformer for RobustScaler
+
 pub struct StandardScaler {
   mean : Array[Double]
   scale : Array[Double]
@@ -18,6 +53,7 @@ pub struct StandardScaler {
 }
 pub fn StandardScaler::fit(Self, @moonvec.NDArray) -> Self raise @spec.Refused
 pub fn StandardScaler::fit_transform(Self, @moonvec.NDArray) -> (Self, @moonvec.NDArray) raise @spec.Refused
+pub fn StandardScaler::inverse_transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
 pub fn StandardScaler::new() -> Self
 pub fn StandardScaler::transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
 pub impl @spec.Transformer for StandardScaler

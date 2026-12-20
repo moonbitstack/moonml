@@ -1,4 +1,5 @@
 import {
+  "moonbitlang/core/math",
   "moonbitstack/moonml/spec",
   "moonbitstack/moonml/tree",
   "moonbitstack/moonvec",

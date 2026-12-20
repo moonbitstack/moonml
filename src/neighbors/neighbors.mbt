@@ -247,3 +247,65 @@ pub fn KNeighborsClassifier::predict(
     }
   }
 }
+
+///|
+pub fn KNeighborsClassifier::predict_proba(
+  self : KNeighborsClassifier,
+  x : @moonvec.NDArray,
+) -> @moonvec.NDArray raise @spec.Refused {
+  match self.index {
+    None => raise @spec.Refused::NotFitted("KNeighborsClassifier is not fitted")
+    Some(idx) => {
+      let (n_rows, n_cols, rows) = flat_rows(x)
+      if n_cols != self.in_dim {
+        raise @spec.Refused::Shape("feature dimension mismatch")
+      }
+      let cls_map : Map[Int32, Bool] = Map([])
+      for lbl in self.labels {
+        cls_map[lbl] = true
+      }
+      let classes : Array[Int32] = []
+      for c, _ in cls_map {
+        classes.push(c)
+      }
+      classes.sort()
+      let nc = classes.length()
+      let out = Array::make(n_rows * nc, 0.0)
+      for i = 0; i < n_rows; i = i + 1 {
+        let hits = search_index(idx, rows[i], self.k)
+        let denom = if hits.is_empty() {
+          1.0
+        } else {
+          hits.length().to_double()
+        }
+        for h in hits {
+          let lbl = self.labels[h.0]
+          for ci = 0; ci < nc; ci = ci + 1 {
+            if classes[ci] == lbl {
+              out[i * nc + ci] += 1.0 / denom
+            }
+          }
+        }
+      }
+      @spec.from_flat_2d(n_rows, nc, out)
+    }
+  }
+}
+
+///|
+pub impl @spec.Classifier for KNeighborsClassifier with fn fit(self, x, y) {
+  self.fit(x, y)
+}
+
+///|
+pub impl @spec.Classifier for KNeighborsClassifier with fn predict(self, x) {
+  self.predict(x)
+}
+
+///|
+pub impl @spec.Classifier for KNeighborsClassifier with fn predict_proba(
+  self,
+  x,
+) {
+  self.predict_proba(x)
+}

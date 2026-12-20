@@ -50,6 +50,26 @@ def verify_z3() -> None:
     s.pop()
     print("Z3-4 UNSAT: R2 <= 1.0 upper bound proved")
 
+    # 5. RBF kernel squared-distance non-negativity => kernel <= 1 and symmetric
+    x1, x2, y1, y2, gamma = z3.Reals("x1 x2 y1 y2 gamma")
+    s.push()
+    s.add(gamma > 0)
+    d2_xy = (x1 - y1) ** 2 + (x2 - y2) ** 2
+    d2_yx = (y1 - x1) ** 2 + (y2 - x2) ** 2
+    s.add(z3.Or(d2_xy < 0, d2_xy != d2_yx))
+    assert s.check() == z3.unsat, "RBF kernel distance property failed"
+    s.pop()
+    print("Z3-5 UNSAT: RBF kernel distance symmetry and non-negativity proved")
+
+    # 6. Binary hinge loss non-negativity and margin saturation
+    margin = z3.Real("margin")
+    s.push()
+    hinge = z3.If(1 - margin > 0, 1 - margin, 0)
+    s.add(z3.Or(hinge < 0, z3.And(margin >= 1, hinge != 0)))
+    assert s.check() == z3.unsat, "Hinge loss bound failed"
+    s.pop()
+    print("Z3-6 UNSAT: Hinge loss non-negativity and zero-on-margin proved")
+
 
 def verify_sympy() -> None:
     # 1. Ridge objective gradient = 0 at closed-form solution
@@ -83,6 +103,20 @@ def verify_sympy() -> None:
     expected = (n_r * s_l - n_l * s_r) ** 2 / (n_l * n_r * (n_l + n_r))
     assert sp.simplify(gain - expected) == 0
     print("SymPy-4 == 0: CART SSE split gain non-negative identity verified")
+
+    # 5. Softmax shift invariance: softmax(z - c) == softmax(z)
+    z0, z1, z2, c = sp.symbols("z0 z1 z2 c", real=True)
+    denom = sp.exp(z0) + sp.exp(z1) + sp.exp(z2)
+    denom_c = sp.exp(z0 - c) + sp.exp(z1 - c) + sp.exp(z2 - c)
+    assert sp.simplify(sp.exp(z0 - c) / denom_c - sp.exp(z0) / denom) == 0
+    print("SymPy-5 == 0: Softmax log-sum-exp shift invariance verified")
+
+    # 6. Binary Gaussian NB posterior sums to 1
+    p0, p1 = sp.symbols("p0 p1", positive=True)
+    post0 = p0 / (p0 + p1)
+    post1 = p1 / (p0 + p1)
+    assert sp.simplify(post0 + post1 - 1) == 0
+    print("SymPy-6 == 0: Gaussian NB posterior normalization verified")
 
 
 if __name__ == "__main__":

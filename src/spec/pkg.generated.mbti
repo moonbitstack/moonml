@@ -10,11 +10,15 @@ import {
 // Values
 pub fn accuracy_score(Array[Int32], Array[Int32]) -> Double raise Refused
 
+pub fn confusion_matrix(Array[Int32], Array[Int32], n_classes? : Int32) -> Array[Array[Int32]] raise Refused
+
 pub fn from_flat_2d(Int32, Int32, Array[Double]) -> @moonvec.NDArray raise Refused
 
 pub fn get2d(@moonvec.NDArray, Int32, Int32) -> Double raise Refused
 
 pub fn kfold_split(Int32, Int32, seed? : Int32) -> Array[(Array[Int32], Array[Int32])] raise Refused
+
+pub fn log_loss(Array[Int32], @moonvec.NDArray) -> Double raise Refused
 
 pub fn mae(Array[Double], Array[Double]) -> Double raise Refused
 
@@ -26,13 +30,21 @@ pub fn matrix_zeros(Int32, Int32) -> @moonvec.NDArray raise Refused
 
 pub fn mse(Array[Double], Array[Double]) -> Double raise Refused
 
+pub fn precision_recall_f1(Array[Int32], Array[Int32], pos_label? : Int32) -> (Double, Double, Double) raise Refused
+
 pub fn r2_score(Array[Double], Array[Double]) -> Double raise Refused
 
+pub fn roc_auc_score(Array[Int32], Array[Double]) -> Double raise Refused
+
 pub fn shape2d(@moonvec.NDArray) -> (Int32, Int32) raise Refused
+
+pub fn stratified_kfold_split(Array[Int32], Int32, seed? : Int32) -> Array[(Array[Int32], Array[Int32])] raise Refused
 
 pub fn subset_rows(@moonvec.NDArray, Array[Int32]) -> @moonvec.NDArray raise Refused
 
 pub fn to_flat_2d(@moonvec.NDArray) -> (Int32, Int32, Array[Double]) raise Refused
+
+pub fn train_test_split_idx(Int32, test_ratio? : Double, seed? : Int32) -> (Array[Int32], Array[Int32]) raise Refused
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -45,6 +57,15 @@ pub(all) suberror Refused {
 }
 
 // Types and methods
+pub struct ClassifierPipeline[T, C] {
+  transformer : T
+  classifier : C
+}
+pub fn[T : Transformer, C : Classifier] ClassifierPipeline::fit(Self[T, C], @moonvec.NDArray, Array[Int32]) -> Self[T, C] raise Refused
+pub fn[T, C] ClassifierPipeline::new(T, C) -> Self[T, C]
+pub fn[T : Transformer, C : Classifier] ClassifierPipeline::predict(Self[T, C], @moonvec.NDArray) -> Array[Int32] raise Refused
+pub fn[T : Transformer, C : Classifier] ClassifierPipeline::predict_proba(Self[T, C], @moonvec.NDArray) -> @moonvec.NDArray raise Refused
+
 pub struct Pipeline[T, R] {
   transformer : T
   regressor : R

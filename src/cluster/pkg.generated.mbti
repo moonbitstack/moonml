@@ -2,6 +2,7 @@
 package "moonbitstack/moonml/cluster"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonml/spec",
   "moonbitstack/moonvec",
 }
@@ -9,9 +10,18 @@ import {
 // Values
 pub fn ca_step_1d(Array[Int32], Int32) -> Array[Int32]
 
+pub fn silhouette_score(@moonvec.NDArray, Array[Int32]) -> Double raise @spec.Refused
+
 // Errors
 
 // Types and methods
+pub struct AgglomerativeClustering {
+  n_clusters : Int32
+  linkage : Linkage
+}
+pub fn AgglomerativeClustering::fit_predict(Self, @moonvec.NDArray) -> Array[Int32] raise @spec.Refused
+pub fn AgglomerativeClustering::new(n_clusters? : Int32, linkage? : Linkage) -> Self raise @spec.Refused
+
 pub struct DBSCAN {
   eps : Double
   min_samples : Int32
@@ -19,6 +29,27 @@ pub struct DBSCAN {
 }
 pub fn DBSCAN::fit_predict(Self, @moonvec.NDArray) -> Array[Int32]
 pub fn DBSCAN::new(eps? : Double, min_samples? : Int32) -> Self raise @spec.Refused
+
+pub struct GMM {
+  n_components : Int32
+  max_iter : Int32
+  tol : Double
+  reg_covar : Double
+  weights : Array[Double]
+  means : Array[Array[Double]]
+  vars : Array[Array[Double]]
+  in_dim : Int32
+  log_likelihood : Double
+  n_samples_fitted : Int32
+  fitted : Bool
+}
+pub fn GMM::aic(Self) -> Double
+pub fn GMM::bic(Self) -> Double
+pub fn GMM::fit(Self, @moonvec.NDArray) -> Self raise @spec.Refused
+pub fn GMM::n_params(Self) -> Int32
+pub fn GMM::new(n_components? : Int32, max_iter? : Int32, tol? : Double, reg_covar? : Double) -> Self raise @spec.Refused
+pub fn GMM::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @spec.Refused
+pub fn GMM::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
 
 pub struct KMeans {
   k : Int32
@@ -33,6 +64,14 @@ pub fn KMeans::fit(Self, @moonvec.NDArray) -> Self raise @spec.Refused
 pub fn KMeans::new(k? : Int32, max_iter? : Int32, seed? : Int32) -> Self raise @spec.Refused
 pub fn KMeans::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @spec.Refused
 
+#derive(Eq, @debug.Debug)
+pub(all) enum Linkage {
+  Single
+  Complete
+  Average
+  Ward
+}
+
 pub struct PCA {
   n_components : Int32
   mean : Array[Double]
@@ -41,6 +80,7 @@ pub struct PCA {
   fitted : Bool
 }
 pub fn PCA::fit(Self, @moonvec.NDArray) -> Self raise @spec.Refused
+pub fn PCA::inverse_transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
 pub fn PCA::new(n_components? : Int32) -> Self raise @spec.Refused
 pub fn PCA::transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
 pub impl @spec.Transformer for PCA
