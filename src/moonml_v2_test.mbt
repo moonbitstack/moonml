@@ -342,4 +342,9 @@ test "EFB coloring, HDBSCAN mutual-reachability MST, MlConfig merge, and typed m
   assert_true(rejected)
   let fallback = @spec.to_moonbit_source("score", "x[0] + x[1]")
   assert_true(fallback.contains("pub fn score"))
+  let commented = @spec.to_moonbit_source(
+    "dfs_score", "  // SUM(orders.total)\n  x[0]",
+  )
+  assert_true(commented.contains("pub fn dfs_score"))
+  assert_true(commented.contains("SUM(orders.total)"))
 }

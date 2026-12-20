@@ -30,9 +30,21 @@ pub fn emit_typed_moonbit_fn(
 ///|
 /// Wrap a generated inference expression or multi-statement block into a standalone pure MoonBit function.
 pub fn to_moonbit_source(fn_name : String, body : String) -> String {
-  emit_typed_moonbit_fn(fn_name, body) catch {
-    _ =>
-      "pub fn \{fn_name}(x : ArrayView[Double]) -> Double {\n" + body + "\n}\n"
+  if !body.contains("//") && !body.contains("\n") {
+    emit_typed_moonbit_fn(fn_name, body) catch {
+      _ =>
+        "pub fn \{fn_name}(x : ArrayView[Double]) -> Double {\n" +
+        body +
+        "\n}\n"
+    }
+  } else {
+    let safe_name = (@quote.ident(fn_name) catch {
+      _ =>
+        return "pub fn \{fn_name}(x : ArrayView[Double]) -> Double {\n" +
+          body +
+          "\n}\n"
+    }).to_string()
+    "pub fn \{safe_name}(x : ArrayView[Double]) -> Double {\n" + body + "\n}\n"
   }
 }
 
