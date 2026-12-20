@@ -175,3 +175,74 @@ pub fn GBDT::apply_leaves(
     })
   })
 }
+
+///|
+/// Exclusive Feature Bundle produced by greedy coloring over the sparse conflict graph.
+pub(all) struct EfbBundle {
+  features : Array[Int32]
+  offsets : Array[Double]
+}
+
+///|
+/// Group mutually exclusive sparse features via `@moongraph/color.greedy_coloring`
+/// so histogram building merges non-conflicting columns into disjoint ranges.
+pub fn efb_bundle_features(
+  x : @moonvec.NDArray,
+  max_conflict_rate~ : Double = 0.0,
+) -> Array[EfbBundle] raise @spec.Refused {
+  if max_conflict_rate < 0.0 || max_conflict_rate > 1.0 {
+    raise @spec.Refused::Param("max_conflict_rate must lie in [0, 1]")
+  }
+  let (n, d, data) = @spec.to_flat_2d(x)
+  if d == 0 {
+    return []
+  }
+  let g : @moongraph.Graph[Int32, Unit] = @moongraph.Graph::new(directed=false)
+  for j = 0; j < d; j = j + 1 {
+    let _ = g.add_node(j)
+  }
+  if n > 0 {
+    let denom = n.to_double()
+    for a = 0; a < d; a = a + 1 {
+      for b = a + 1; b < d; b = b + 1 {
+        let mut conflicts = 0
+        for i = 0; i < n; i = i + 1 {
+          let va = data[i * d + a]
+          let vb = data[i * d + b]
+          if va != 0.0 && vb != 0.0 {
+            conflicts += 1
+          }
+        }
+        if conflicts.to_double() / denom > max_conflict_rate {
+          let _ = g.add_edge(a, b, ())
+        }
+      }
+    }
+  }
+  let coloring = @color.greedy_coloring(
+    g,
+    order=@color.ColoringOrder::LargestFirst,
+  )
+  let groups : Array[Array[Int32]] = Array::makei(coloring.count, fn(_) { [] })
+  for j = 0; j < d; j = j + 1 {
+    groups[coloring.color[j]].push(j)
+  }
+  let bundles : Array[EfbBundle] = []
+  for grp in groups {
+    let offsets : Array[Double] = []
+    let mut cur = 0.0
+    for f in grp {
+      offsets.push(cur)
+      let mut max_v = 0.0
+      for i = 0; i < n; i = i + 1 {
+        let v = data[i * d + f].abs()
+        if v > max_v {
+          max_v = v
+        }
+      }
+      cur += max_v + 1.0
+    }
+    bundles.push({ features: grp, offsets, })
+  }
+  bundles
+}

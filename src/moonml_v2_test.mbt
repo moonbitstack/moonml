@@ -250,3 +250,96 @@ test "conformal coverage, survival Cox/KM, causal DoubleML, and auto Caruana/TPE
   )
   assert_true(best_a > 0.0 && imp.contains("alpha"))
 }
+
+///|
+test "EFB coloring, HDBSCAN mutual-reachability MST, MlConfig merge, and typed moonast emit" {
+  // Cols 0 & 1 are mutually exclusive (never both nonzero); col 2 conflicts with both
+  let ex = @spec.matrix_from_rows([
+    [1.0, 0.0, 2.0],
+    [2.0, 0.0, 1.0],
+    [0.0, 3.0, 1.0],
+    [0.0, 4.0, 2.0],
+  ])
+  let bundles = @gbdt.efb_bundle_features(ex, max_conflict_rate=0.0)
+  assert_eq(bundles.length(), 2)
+  let mut bundled_01 = false
+  for b in bundles {
+    if b.features.contains(0) && b.features.contains(1) {
+      bundled_01 = true
+      assert_true(b.offsets[1] > b.offsets[0])
+    }
+  }
+  assert_true(bundled_01)
+
+  // HDBSCAN mutual-reachability MST separates two tight 2D clusters
+  let hx = @spec.matrix_from_rows([
+    [0.0, 0.0],
+    [0.1, 0.0],
+    [0.0, 0.1],
+    [10.0, 10.0],
+    [10.1, 10.0],
+    [10.0, 10.1],
+  ])
+  let mst = @cluster.hdbscan_mst(hx, min_samples=2)
+  assert_eq(mst.edges.length(), 5)
+  assert_true(mst.total_weight > 10.0)
+  let labels = @cluster.hdbscan_cut_clusters(
+    mst,
+    6,
+    min_cluster_size=2,
+    max_edge_weight=2.0,
+  )
+  assert_eq(labels[0], labels[1])
+  assert_eq(labels[1], labels[2])
+  assert_eq(labels[3], labels[4])
+  assert_eq(labels[4], labels[5])
+  assert_true(labels[0] != labels[3])
+
+  // moonknob MlConfig schema and priority merging
+  let schema = @spec.MlConfig::schema()
+  assert_true(schema.contains("learning_rate"))
+  assert_eq(schema["learning_rate"].type_name, "Double")
+  let base = @spec.MlConfig::defaults()
+  let over : @spec.MlConfig = {
+    max_iter: 250,
+    tol: 1.0e-5,
+    learning_rate: 0.05,
+    reg_lambda: 2.0,
+    seed: 99,
+    extra: Map([("subsample", 0.8)]),
+  }
+  let m_extra = @spec.MlConfig::merge(base, over, wins=@moonknob.Wins::Extra)
+  assert_eq(m_extra.max_iter, 250)
+  assert_eq(m_extra.seed, 99)
+  assert_eq(m_extra.extra.get("subsample"), Some(0.8))
+  let m_base = @spec.MlConfig::merge(base, over, wins=@moonknob.Wins::Base)
+  assert_eq(m_base.max_iter, 100)
+  assert_eq(m_base.seed, 42)
+  let mut clash_seen = false
+  let _ = @spec.MlConfig::merge(
+    base,
+    over,
+    wins=@moonknob.Wins::Extra,
+    on_clash=@moonknob.OnClash::Handle(fn(c) {
+      clash_seen = c.names.contains("max_iter")
+      c.merged
+    }),
+  )
+  assert_true(clash_seen)
+
+  // moonast typed AOT codegen
+  let code = @spec.emit_typed_moonbit_fn("predict_lin", "x[0] * 2.0 + 1.0")
+  assert_true(code.contains("pub fn predict_lin"))
+  assert_true(code.contains("ArrayView[Double]"))
+  let mut rejected = false
+  let _ = @spec.emit_typed_moonbit_fn("123bad", "x[0]") catch {
+    @spec.Refused::Param(_) => {
+      rejected = true
+      ""
+    }
+    _ => ""
+  }
+  assert_true(rejected)
+  let fallback = @spec.to_moonbit_source("score", "x[0] + x[1]")
+  assert_true(fallback.contains("pub fn score"))
+}

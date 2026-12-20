@@ -12,6 +12,10 @@ pub fn ca_step_1d(Array[Int32], Int32) -> Array[Int32]
 
 pub fn ca_step_2d(Array[Array[Bool]], toroidal? : Bool) -> Array[Array[Bool]]
 
+pub fn hdbscan_cut_clusters(MutualReachMst, Int32, min_cluster_size? : Int32, max_edge_weight? : Double) -> Array[Int32]
+
+pub fn hdbscan_mst(@moonvec.NDArray, min_samples? : Int32) -> MutualReachMst raise @spec.Refused
+
 pub fn nmf_fit_transform(@moonvec.NDArray, n_components~ : Int32, max_iter? : Int32) -> (@moonvec.NDArray, @moonvec.NDArray) raise @spec.Refused
 
 pub fn silhouette_score(@moonvec.NDArray, Array[Int32]) -> Double raise @spec.Refused
@@ -76,6 +80,12 @@ pub(all) enum Linkage {
   Complete
   Average
   Ward
+}
+
+pub(all) struct MutualReachMst {
+  edges : Array[(Int32, Int32, Double)]
+  core_distances : Array[Double]
+  total_weight : Double
 }
 
 pub struct PCA {

@@ -1,6 +1,8 @@
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/math",
+  "moonbitstack/moongraph",
+  "moonbitstack/moongraph/tree",
   "moonbitstack/moonml/neighbors",
   "moonbitstack/moonml/spec",
   "moonbitstack/moonopt/cone",

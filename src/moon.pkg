@@ -16,5 +16,6 @@ import {
   "moonbitstack/moonml/causal",
   "moonbitstack/moonvec/index",
   "moonbitstack/moondata/col",
+  "moonbitstack/moonknob",
   "moonbitstack/moonopt/bo",
 } for "test"

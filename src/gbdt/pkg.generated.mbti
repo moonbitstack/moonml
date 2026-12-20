@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn efb_bundle_features(@moonvec.NDArray, max_conflict_rate? : Double) -> Array[EfbBundle] raise @spec.Refused
+
 pub fn l1_l2_leaf_weight(Double, Double, reg_alpha? : Double, reg_lambda? : Double) -> Double
 
 pub fn subtract_histogram(Array[HistBin], Array[HistBin]) -> Array[HistBin]
@@ -22,6 +24,11 @@ pub(all) enum BoostStrategy {
 }
 
 type BoostTree
+
+pub(all) struct EfbBundle {
+  features : Array[Int32]
+  offsets : Array[Double]
+}
 
 pub struct GBDT {
   n_estimators : Int32

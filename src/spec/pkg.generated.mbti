@@ -6,6 +6,7 @@ import {
   "moonbitstack/moondata/col",
   "moonbitstack/moondata/pipe",
   "moonbitstack/moondata/split",
+  "moonbitstack/moonknob",
   "moonbitstack/moonstat/metrics",
   "moonbitstack/moonvec",
 }
@@ -14,6 +15,8 @@ import {
 pub fn accuracy_score(Array[Int32], Array[Int32]) -> Double raise Refused
 
 pub fn confusion_matrix(Array[Int32], Array[Int32], n_classes? : Int32) -> Array[Array[Int32]] raise Refused
+
+pub fn emit_typed_moonbit_fn(String, String) -> String raise Refused
 
 pub fn f1(ArrayView[Int32], ArrayView[Int32], average? : @metrics.AverageKind) -> Double raise Refused
 
@@ -112,6 +115,19 @@ pub struct FittedRecipe {
 pub fn FittedRecipe::apply_frame(Self, @col.DataFrame) -> @col.DataFrame raise Refused
 pub impl @pipe.FrameTransform for FittedRecipe
 pub impl AotCompilable for FittedRecipe
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MlConfig {
+  max_iter : Int32
+  tol : Double
+  learning_rate : Double
+  reg_lambda : Double
+  seed : Int32
+  extra : Map[String, Double]
+}
+pub fn MlConfig::defaults() -> Self
+pub fn MlConfig::merge(Self, Self, wins? : @moonknob.Wins, on_clash? : @moonknob.OnClash[Self]) -> Self
+pub fn MlConfig::schema() -> @moonknob.KnobSchema
 
 pub struct PageHinkley {
   delta : Double
