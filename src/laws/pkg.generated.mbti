@@ -10,6 +10,12 @@ pub fn kfold_bounds_valid(Int32, Int32) -> Int32
 
 pub fn knn_k_bounded(Int32, Int32) -> Int32
 
+pub fn law_conformal_quantile_idx(Int32, Int32) -> Int32
+
+pub fn law_hist_subtraction_conserved(Int32, Int32) -> Int32
+
+pub fn law_knn_k_valid(Int32, Int32) -> Int32
+
 pub fn minmax_clip_bounds(Int32, Int32, Int32) -> Int32
 
 pub fn ridge_alpha_strictly_positive(Int32, Int32) -> Int32

@@ -16,7 +16,7 @@ fn main {
       @moonml.minmax_scaler(),
       @moonml.ridge(alpha=0.1),
     ).fit(x, y)
-    let tuned = @automl.tune_ridge_pso(x, y, folds=2)
+    let tuned = @auto.tune_ridge_pso(x, y, folds=2)
     let auto_reg = @moonml.auto_regressor(folds=2).fit(x, y)
     let yc : Array[Int32] = [0, 0, 0, 0, 1, 1, 1, 1]
     let auto_clf = @moonml.auto_classifier(folds=2).fit(x, yc)

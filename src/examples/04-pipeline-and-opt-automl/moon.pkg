@@ -3,5 +3,5 @@ pkgtype(kind: "executable")
 import {
   "moonbitstack/moonml",
   "moonbitstack/moonml/spec",
-  "moonbitstack/moonml/automl",
+  "moonbitstack/moonml/auto",
 }

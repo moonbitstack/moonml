@@ -63,8 +63,8 @@ pub fn pca(n_components~ : Int32 = 2) -> @cluster.PCA raise @spec.Refused {
 ///|
 pub fn auto_regressor(
   folds~ : Int32 = 3,
-) -> @automl.AutoRegressor raise @spec.Refused {
-  @automl.AutoRegressor::new(folds~)
+) -> @auto.AutoRegressor raise @spec.Refused {
+  @auto.AutoRegressor::new(folds~)
 }
 
 ///|
@@ -165,6 +165,6 @@ pub fn agglomerative(
 ///|
 pub fn auto_classifier(
   folds~ : Int32 = 3,
-) -> @automl.AutoClassifier raise @spec.Refused {
-  @automl.AutoClassifier::new(folds~)
+) -> @auto.AutoClassifier raise @spec.Refused {
+  @auto.AutoClassifier::new(folds~)
 }

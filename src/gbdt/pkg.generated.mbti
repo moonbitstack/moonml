@@ -7,6 +7,9 @@ import {
 }
 
 // Values
+pub fn l1_l2_leaf_weight(Double, Double, reg_alpha? : Double, reg_lambda? : Double) -> Double
+
+pub fn subtract_histogram(Array[HistBin], Array[HistBin]) -> Array[HistBin]
 
 // Errors
 
@@ -31,9 +34,11 @@ pub struct GBDT {
   in_dim : Int32
   fitted : Bool
 }
+pub fn GBDT::apply_leaves(Self, @moonvec.NDArray) -> Array[Array[Int32]] raise @spec.Refused
 pub fn GBDT::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @spec.Refused
 pub fn GBDT::new(n_estimators? : Int32, learning_rate? : Double, max_depth? : Int32, reg_lambda? : Double, strategy? : BoostStrategy) -> Self raise @spec.Refused
 pub fn GBDT::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
+pub fn GBDT::predict_contrib(Self, @moonvec.NDArray) -> (Array[Double], Array[Array[Double]]) raise @spec.Refused
 pub impl @spec.Regressor for GBDT
 
 pub struct GBDTClassifier {
@@ -54,6 +59,12 @@ pub fn GBDTClassifier::new(n_estimators? : Int32, learning_rate? : Double, max_d
 pub fn GBDTClassifier::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @spec.Refused
 pub fn GBDTClassifier::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
 pub impl @spec.Classifier for GBDTClassifier
+
+pub(all) struct HistBin {
+  mut grad : Double
+  mut hess : Double
+  mut count : Int32
+}
 
 // Type aliases
 

@@ -1,7 +1,8 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbitstack/moonml/automl"
+package "moonbitstack/moonml/auto"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonml/gbdt",
   "moonbitstack/moonml/linear",
   "moonbitstack/moonml/spec",
@@ -10,7 +11,13 @@ import {
 }
 
 // Values
+pub fn caruana_ensemble_weights(Array[Array[Double]], Array[Double], n_steps? : Int32) -> Array[Double] raise @spec.Refused
+
+pub fn extract_meta_features(@moonvec.NDArray, ArrayView[Double]) -> MetaFeatures raise @spec.Refused
+
 pub fn tune_ridge_pso(@moonvec.NDArray, Array[Double], alpha_min? : Double, alpha_max? : Double, folds? : Int32, n_particles? : Int32, max_iter? : Int32, seed? : UInt64) -> TuneResult raise @spec.Refused
+
+pub fn tune_ridge_tpe(@moonvec.NDArray, Array[Double], folds? : Int32, n_trials? : Int32, seed? : UInt64) -> (Double, Double, Map[String, Double]) raise @spec.Refused
 
 // Errors
 
@@ -50,6 +57,15 @@ pub fn AutoRegressor::predict(Self, @moonvec.NDArray) -> Array[Double] raise @sp
 pub(all) struct ClfTrialResult {
   name : String
   cv_accuracy : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MetaFeatures {
+  n_rows : Int32
+  n_cols : Int32
+  log_ratio : Double
+  target_mean : Double
+  target_std : Double
 }
 
 pub(all) struct TrialResult {

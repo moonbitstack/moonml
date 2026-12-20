@@ -9,7 +9,7 @@ test "tune_ridge_pso finds low-MSE Ridge alpha via moonopt/bo" {
     [6.0, 12.0],
   ])
   let y = [5.0, 10.0, 15.0, 20.0, 25.0, 30.0]
-  let tuned = @automl.tune_ridge_pso(
+  let tuned = @auto.tune_ridge_pso(
     x,
     y,
     alpha_max=10.0,

@@ -3,11 +3,12 @@ package "moonbitstack/moonml/tree"
 
 import {
   "moonbitlang/core/debug",
-  "moonbitstack/moonml/spec",
+  "moonbitstack/moonopt/bo",
   "moonbitstack/moonvec",
 }
 
 // Values
+pub fn oof_stack_mean(@moonvec.NDArray, Array[Double], n_splits? : Int32, seed? : UInt64) -> (Array[Double], Double) raise @moonbitstack/moonml/spec.Refused
 
 // Errors
 
@@ -21,11 +22,11 @@ pub struct DecisionTreeClassifier {
   root : ClfNode?
   in_dim : Int32
 }
-pub fn DecisionTreeClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise @spec.Refused
-pub fn DecisionTreeClassifier::new(max_depth? : Int32, min_samples_split? : Int32) -> Self raise @spec.Refused
-pub fn DecisionTreeClassifier::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @spec.Refused
-pub fn DecisionTreeClassifier::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
-pub impl @spec.Classifier for DecisionTreeClassifier
+pub fn DecisionTreeClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn DecisionTreeClassifier::new(max_depth? : Int32, min_samples_split? : Int32) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn DecisionTreeClassifier::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @moonbitstack/moonml/spec.Refused
+pub fn DecisionTreeClassifier::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.Classifier for DecisionTreeClassifier
 
 pub struct DecisionTreeRegressor {
   max_depth : Int32
@@ -33,10 +34,10 @@ pub struct DecisionTreeRegressor {
   root : RegNode?
   in_dim : Int32
 }
-pub fn DecisionTreeRegressor::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @spec.Refused
-pub fn DecisionTreeRegressor::new(max_depth? : Int32, min_samples_split? : Int32) -> Self raise @spec.Refused
-pub fn DecisionTreeRegressor::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
-pub impl @spec.Regressor for DecisionTreeRegressor
+pub fn DecisionTreeRegressor::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn DecisionTreeRegressor::new(max_depth? : Int32, min_samples_split? : Int32) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn DecisionTreeRegressor::predict(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.Regressor for DecisionTreeRegressor
 
 pub struct ExtraTreesClassifier {
   n_estimators : Int32
@@ -48,11 +49,11 @@ pub struct ExtraTreesClassifier {
   in_dim : Int32
   fitted : Bool
 }
-pub fn ExtraTreesClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise @spec.Refused
-pub fn ExtraTreesClassifier::new(n_estimators? : Int32, max_depth? : Int32, criterion? : SplitCriterion, seed? : Int32) -> Self raise @spec.Refused
-pub fn ExtraTreesClassifier::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @spec.Refused
-pub fn ExtraTreesClassifier::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
-pub impl @spec.Classifier for ExtraTreesClassifier
+pub fn ExtraTreesClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn ExtraTreesClassifier::new(n_estimators? : Int32, max_depth? : Int32, criterion? : SplitCriterion, seed? : Int32) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn ExtraTreesClassifier::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @moonbitstack/moonml/spec.Refused
+pub fn ExtraTreesClassifier::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.Classifier for ExtraTreesClassifier
 
 pub struct ExtraTreesRegressor {
   n_estimators : Int32
@@ -62,12 +63,23 @@ pub struct ExtraTreesRegressor {
   trees : Array[RegNode]
   in_dim : Int32
 }
-pub fn ExtraTreesRegressor::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @spec.Refused
-pub fn ExtraTreesRegressor::new(n_estimators? : Int32, max_depth? : Int32, min_samples_split? : Int32, seed? : Int32) -> Self raise @spec.Refused
-pub fn ExtraTreesRegressor::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
-pub impl @spec.Regressor for ExtraTreesRegressor
+pub fn ExtraTreesRegressor::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn ExtraTreesRegressor::new(n_estimators? : Int32, max_depth? : Int32, min_samples_split? : Int32, seed? : Int32) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn ExtraTreesRegressor::predict(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.Regressor for ExtraTreesRegressor
 
 type ForestClfNode
+
+pub struct IsolationForest {
+  n_trees : Int32
+  max_depth : Int32
+  seed : UInt64
+  splits : Array[Array[(Int32, Double)]]
+  n_samples : Int32
+}
+pub fn IsolationForest::anomaly_scores(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
+pub fn IsolationForest::fit(Self, @moonvec.NDArray) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn IsolationForest::new(n_trees? : Int32, max_depth? : Int32, seed? : UInt64) -> Self
 
 pub struct RandomForestClassifier {
   n_estimators : Int32
@@ -79,24 +91,25 @@ pub struct RandomForestClassifier {
   in_dim : Int32
   fitted : Bool
 }
-pub fn RandomForestClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise @spec.Refused
-pub fn RandomForestClassifier::new(n_estimators? : Int32, max_depth? : Int32, criterion? : SplitCriterion, seed? : Int32) -> Self raise @spec.Refused
-pub fn RandomForestClassifier::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @spec.Refused
-pub fn RandomForestClassifier::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
-pub impl @spec.Classifier for RandomForestClassifier
+pub fn RandomForestClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn RandomForestClassifier::new(n_estimators? : Int32, max_depth? : Int32, criterion? : SplitCriterion, seed? : Int32) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn RandomForestClassifier::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @moonbitstack/moonml/spec.Refused
+pub fn RandomForestClassifier::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.Classifier for RandomForestClassifier
 
 pub struct RandomForestRegressor {
   n_estimators : Int32
   max_depth : Int32
   min_samples_split : Int32
   seed : Int32
-  trees : Array[RegNode]
-  in_dim : Int32
+  mut trees : Array[RegNode]
+  mut in_dim : Int32
 }
-pub fn RandomForestRegressor::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @spec.Refused
-pub fn RandomForestRegressor::new(n_estimators? : Int32, max_depth? : Int32, min_samples_split? : Int32, seed? : Int32) -> Self raise @spec.Refused
-pub fn RandomForestRegressor::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
-pub impl @spec.Regressor for RandomForestRegressor
+pub fn RandomForestRegressor::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn RandomForestRegressor::new(n_estimators? : Int32, max_depth? : Int32, min_samples_split? : Int32, seed? : Int32) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn RandomForestRegressor::predict(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.Regressor for RandomForestRegressor
+pub impl @bo.Surrogate for RandomForestRegressor
 
 type RegNode
 

@@ -2,7 +2,7 @@
 package "moonbitstack/moonml"
 
 import {
-  "moonbitstack/moonml/automl",
+  "moonbitstack/moonml/auto",
   "moonbitstack/moonml/cluster",
   "moonbitstack/moonml/gbdt",
   "moonbitstack/moonml/linear",
@@ -16,9 +16,9 @@ import {
 // Values
 pub fn agglomerative(n_clusters? : Int32, linkage? : @cluster.Linkage) -> @cluster.AgglomerativeClustering raise @spec.Refused
 
-pub fn auto_classifier(folds? : Int32) -> @automl.AutoClassifier raise @spec.Refused
+pub fn auto_classifier(folds? : Int32) -> @auto.AutoClassifier raise @spec.Refused
 
-pub fn auto_regressor(folds? : Int32) -> @automl.AutoRegressor raise @spec.Refused
+pub fn auto_regressor(folds? : Int32) -> @auto.AutoRegressor raise @spec.Refused
 
 pub fn decision_tree(max_depth? : Int32) -> @tree.DecisionTreeRegressor raise @spec.Refused
 

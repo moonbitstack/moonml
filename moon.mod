@@ -1,6 +1,6 @@
 name = "moonbitstack/moonml"
 
-version = "0.1.3"
+version = "0.2.0"
 
 readme = "README.md"
 
@@ -14,14 +14,14 @@ keywords = [
   "decision-trees",
   "gradient-boosting",
   "gbdt",
-  "knn",
-  "clustering",
-  "pca",
-  "automl",
+  "conformal",
+  "survival",
+  "causal",
+  "auto",
   "ai",
 ]
 
-description = "Classical machine learning, trees, GBDT, neighbors, clustering, and AutoML for MoonBit."
+description = "Classical machine learning, GBDT, conformal prediction, survival, causal inference, explainability, and AutoML for MoonBit."
 
 source = "src"
 
@@ -29,8 +29,8 @@ import {
   "moonbitstack/moonmath@0.4.1",
   "moonbitstack/moonrand@0.2.3",
   "moonbitstack/moonvec@0.2.3",
-  "moonbitstack/moondata@0.2.2",
+  "moonbitstack/moondata@0.3.0",
   "moonbitstack/moondask@0.1.3",
-  "moonbitstack/moonstat@0.1.2",
-  "moonbitstack/moonopt@0.1.2",
+  "moonbitstack/moonstat@0.2.0",
+  "moonbitstack/moonopt@0.2.0",
 }

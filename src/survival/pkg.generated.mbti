@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonml/survival"
+
+import {
+  "moonbitstack/moonml/spec",
+  "moonbitstack/moonstat/glm",
+  "moonbitstack/moonvec",
+}
+
+// Values
+pub fn c_index(ArrayView[Double], ArrayView[Bool], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn fit_cox(@moonvec.NDArray, ArrayView[Double], ArrayView[Bool]) -> @glm.CoxPhFit raise @spec.Refused
+
+pub fn fit_kaplan_meier(ArrayView[Double], ArrayView[Bool]) -> @glm.KaplanMeierFit raise @spec.Refused
+
+pub fn fit_nelson_aalen(ArrayView[Double], ArrayView[Bool]) -> @glm.NelsonAalenFit raise @spec.Refused
+
+pub fn fit_weibull_aft(@moonvec.NDArray, ArrayView[Double], ArrayView[Bool]) -> @glm.WeibullAftFit raise @spec.Refused
+
+pub fn log_rank(ArrayView[Double], ArrayView[Bool], ArrayView[Double], ArrayView[Bool]) -> Double raise @spec.Refused
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -4,6 +4,9 @@ package "moonbitstack/moonml/spec"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moondata/col",
+  "moonbitstack/moondata/pipe",
+  "moonbitstack/moondata/split",
+  "moonbitstack/moonstat/metrics",
   "moonbitstack/moonvec",
 }
 
@@ -12,11 +15,19 @@ pub fn accuracy_score(Array[Int32], Array[Int32]) -> Double raise Refused
 
 pub fn confusion_matrix(Array[Int32], Array[Int32], n_classes? : Int32) -> Array[Array[Int32]] raise Refused
 
+pub fn f1(ArrayView[Int32], ArrayView[Int32], average? : @metrics.AverageKind) -> Double raise Refused
+
+pub fn find_counterfactual_linear(ArrayView[Double], Double, ArrayView[Double], ArrayView[Double], ArrayView[Double], target? : Double) -> Array[Double]? raise Refused
+
 pub fn from_flat_2d(Int32, Int32, Array[Double]) -> @moonvec.NDArray raise Refused
 
 pub fn get2d(@moonvec.NDArray, Int32, Int32) -> Double raise Refused
 
+pub fn group_kfold_split(ArrayView[Int32], n_splits~ : Int32) -> Array[@split.FoldSplit] raise Refused
+
 pub fn kfold_split(Int32, Int32, seed? : Int32) -> Array[(Array[Int32], Array[Int32])] raise Refused
+
+pub fn linear_shap(ArrayView[Double], ArrayView[Double], ArrayView[Double]) -> Array[Double] raise Refused
 
 pub fn log_loss(Array[Int32], @moonvec.NDArray) -> Double raise Refused
 
@@ -30,9 +41,13 @@ pub fn matrix_zeros(Int32, Int32) -> @moonvec.NDArray raise Refused
 
 pub fn mse(Array[Double], Array[Double]) -> Double raise Refused
 
+pub fn permutation_importance((@moonvec.NDArray) -> Array[Double] raise Refused, @moonvec.NDArray, Array[Double], seed? : UInt64) -> Array[Double] raise Refused
+
 pub fn precision_recall_f1(Array[Int32], Array[Int32], pos_label? : Int32) -> (Double, Double, Double) raise Refused
 
 pub fn r2_score(Array[Double], Array[Double]) -> Double raise Refused
+
+pub fn roc_auc(ArrayView[Int32], ArrayView[Double]) -> Double raise Refused
 
 pub fn roc_auc_score(Array[Int32], Array[Double]) -> Double raise Refused
 
@@ -42,9 +57,19 @@ pub fn stratified_kfold_split(Array[Int32], Int32, seed? : Int32) -> Array[(Arra
 
 pub fn subset_rows(@moonvec.NDArray, Array[Int32]) -> @moonvec.NDArray raise Refused
 
+pub fn time_series_kfold_split(Int32, n_splits~ : Int32, gap? : Int32) -> Array[@split.FoldSplit] raise Refused
+
 pub fn to_flat_2d(@moonvec.NDArray) -> (Int32, Int32, Array[Double]) raise Refused
 
+pub fn to_moonbit_source(String, String) -> String
+
 pub fn train_test_split_idx(Int32, test_ratio? : Double, seed? : Int32) -> (Array[Int32], Array[Int32]) raise Refused
+
+pub fn tune_binary_threshold(ArrayView[Int32], ArrayView[Double], n_grid? : Int32) -> (Double, Double) raise Refused
+
+pub fn verify_linear_robustness(ArrayView[Double], Double, ArrayView[Double], Double, margin? : Double) -> Bool
+
+pub fn verify_monotone_1d((Double) -> Double, ArrayView[Double], increasing? : Bool, tol? : Double) -> Bool
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -55,8 +80,17 @@ pub(all) suberror Refused {
   Convergence(String)
   Data(String)
 }
+pub fn Refused::message(Self) -> String
 
 // Types and methods
+pub struct Adwin {
+  delta : Double
+  window : Array[Double]
+  mut drift_detected : Bool
+}
+pub fn Adwin::new(delta? : Double) -> Self
+pub fn Adwin::update(Self, Double) -> Bool
+
 pub struct ClassifierPipeline[T, C] {
   transformer : T
   classifier : C
@@ -66,6 +100,30 @@ pub fn[T, C] ClassifierPipeline::new(T, C) -> Self[T, C]
 pub fn[T : Transformer, C : Classifier] ClassifierPipeline::predict(Self[T, C], @moonvec.NDArray) -> Array[Int32] raise Refused
 pub fn[T : Transformer, C : Classifier] ClassifierPipeline::predict_proba(Self[T, C], @moonvec.NDArray) -> @moonvec.NDArray raise Refused
 
+#derive(Eq, @debug.Debug)
+pub struct FittedRecipe {
+  feature_cols : Array[String]
+  medians : Array[Double]
+  means : Array[Double]
+  stds : Array[Double]
+  standardize : Bool
+  impute_median : Bool
+}
+pub fn FittedRecipe::apply_frame(Self, @col.DataFrame) -> @col.DataFrame raise Refused
+pub impl @pipe.FrameTransform for FittedRecipe
+pub impl AotCompilable for FittedRecipe
+
+pub struct PageHinkley {
+  delta : Double
+  threshold : Double
+  mut count : Int32
+  mut mean : Double
+  mut cum_sum : Double
+  mut min_sum : Double
+}
+pub fn PageHinkley::new(delta? : Double, threshold? : Double) -> Self
+pub fn PageHinkley::update(Self, Double) -> Bool
+
 pub struct Pipeline[T, R] {
   transformer : T
   regressor : R
@@ -74,9 +132,22 @@ pub fn[T : Transformer, R : Regressor] Pipeline::fit(Self[T, R], @moonvec.NDArra
 pub fn[T, R] Pipeline::new(T, R) -> Self[T, R]
 pub fn[T : Transformer, R : Regressor] Pipeline::predict(Self[T, R], @moonvec.NDArray) -> Array[Double] raise Refused
 
+pub struct Recipe {
+  target : String
+  feature_cols : Array[String]
+  standardize : Bool
+  impute_median : Bool
+}
+pub fn Recipe::fit_frame(Self, @col.DataFrame) -> FittedRecipe raise Refused
+pub fn Recipe::new(target~ : String, Array[String], standardize? : Bool, impute_median? : Bool) -> Self
+
 // Type aliases
 
 // Traits
+pub(open) trait AotCompilable {
+  fn emit_mbt_predict(Self, String) -> String raise Refused
+}
+
 pub(open) trait Classifier {
   fn fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise Refused
   fn predict(Self, @moonvec.NDArray) -> Array[Int32] raise Refused

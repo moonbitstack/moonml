@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonml/conformal"
+
+import {
+  "moonbitstack/moonml/spec",
+}
+
+// Values
+pub fn empirical_coverage(ArrayView[Double], Array[(Double, Double)]) -> Double
+
+// Errors
+
+// Types and methods
+pub struct AdaptiveConformalInference {
+  target_alpha : Double
+  gamma : Double
+  mut current_alpha : Double
+}
+pub fn AdaptiveConformalInference::new(target_alpha? : Double, gamma? : Double) -> Self
+pub fn AdaptiveConformalInference::update(Self, Bool) -> Double
+
+pub struct AdaptivePredictionSets {
+  alpha : Double
+  q_hat : Double
+}
+pub fn AdaptivePredictionSets::calibrate(Self, ArrayView[Int32], Array[Array[Double]]) -> Self raise @spec.Refused
+pub fn AdaptivePredictionSets::new(alpha? : Double) -> Self raise @spec.Refused
+pub fn AdaptivePredictionSets::predict_set(Self, Array[Double]) -> Array[Int32]
+
+pub struct ConformalizedQuantileRegressor {
+  alpha : Double
+  q_hat : Double
+}
+pub fn ConformalizedQuantileRegressor::calibrate(Self, ArrayView[Double], ArrayView[Double], ArrayView[Double]) -> Self raise @spec.Refused
+pub fn ConformalizedQuantileRegressor::new(alpha? : Double) -> Self raise @spec.Refused
+pub fn ConformalizedQuantileRegressor::predict_interval(Self, ArrayView[Double], ArrayView[Double]) -> Array[(Double, Double)]
+
+pub struct SplitConformalRegressor {
+  alpha : Double
+  q_hat : Double
+}
+pub fn SplitConformalRegressor::calibrate(Self, ArrayView[Double], ArrayView[Double]) -> Self raise @spec.Refused
+pub fn SplitConformalRegressor::new(alpha? : Double) -> Self raise @spec.Refused
+pub fn SplitConformalRegressor::predict_interval(Self, ArrayView[Double]) -> Array[(Double, Double)]
+
+// Type aliases
+
+// Traits

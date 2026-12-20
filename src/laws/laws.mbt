@@ -129,3 +129,54 @@ pub fn knn_k_bounded(
     k
   }
 }
+
+///|
+/// Conformal finite-sample quantile rank `ceil((n + 1) * (1 - alpha))` clamped into `[1, n]`.
+pub fn law_conformal_quantile_idx(
+  n : Int32,
+  raw_idx : Int32,
+) -> Int32 where {
+  proof_require: n >= 1 && n <= 1000000 && raw_idx >= 0 && raw_idx <= 2000000,
+  proof_ensure: res => res >= 1 && res <= n,
+} {
+  if raw_idx < 1 {
+    1
+  } else if raw_idx > n {
+    n
+  } else {
+    raw_idx
+  }
+}
+
+///|
+/// Parent-minus-child histogram subtraction conserves exact sample count.
+pub fn law_hist_subtraction_conserved(
+  parent_cnt : Int32,
+  left_cnt : Int32,
+) -> Int32 where {
+  proof_require: parent_cnt >= 0 &&
+  left_cnt >= 0 &&
+  left_cnt <= parent_cnt &&
+  parent_cnt <= 1000000,
+  proof_ensure: right_cnt => {
+    right_cnt >= 0 && left_cnt + right_cnt == parent_cnt
+  },
+} {
+  parent_cnt - left_cnt
+}
+
+///|
+/// k-NN graph neighborhood count is strictly less than sample count for `n >= 2`.
+pub fn law_knn_k_valid(
+  k : Int32,
+  n : Int32,
+) -> Int32 where {
+  proof_require: n >= 2 && k >= 1 && n <= 1000000,
+  proof_ensure: eff_k => eff_k >= 1 && eff_k < n,
+} {
+  if k >= n {
+    n - 1
+  } else {
+    k
+  }
+}

@@ -7,10 +7,19 @@ import {
 }
 
 // Values
+pub fn knn_impute(@moonvec.NDArray, k? : Int32) -> @moonvec.NDArray raise @spec.Refused
+
+pub fn smote(@moonvec.NDArray, Array[Int32], minority_class? : Int32, n_synthetic? : Int32, k? : Int32, seed? : UInt64) -> (@moonvec.NDArray, Array[Int32]) raise @spec.Refused
 
 // Errors
 
 // Types and methods
+pub struct MaxAbsScaler {
+  max_abs : Array[Double]
+}
+pub fn MaxAbsScaler::new() -> Self
+pub impl @spec.Transformer for MaxAbsScaler
+
 pub struct MinMaxScaler {
   min_val : Double
   max_val : Double
@@ -24,6 +33,15 @@ pub fn MinMaxScaler::new(min_val? : Double, max_val? : Double) -> Self raise @sp
 pub fn MinMaxScaler::transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
 pub impl @spec.Transformer for MinMaxScaler
 
+pub struct OrderedTargetStats {
+  prior : Double
+  smoothing : Double
+  sums : Map[Int32, Double]
+  counts : Map[Int32, Int32]
+}
+pub fn OrderedTargetStats::fit_transform_ordered(Self, ArrayView[Int32], ArrayView[Double]) -> Array[Double] raise @spec.Refused
+pub fn OrderedTargetStats::new(prior~ : Double, smoothing? : Double) -> Self
+
 pub struct PolynomialFeatures {
   degree : Int32
   include_bias : Bool
@@ -34,6 +52,12 @@ pub fn PolynomialFeatures::fit(Self, @moonvec.NDArray) -> Self raise @spec.Refus
 pub fn PolynomialFeatures::new(degree? : Int32, include_bias? : Bool) -> Self raise @spec.Refused
 pub fn PolynomialFeatures::transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
 pub impl @spec.Transformer for PolynomialFeatures
+
+pub struct PowerTransformer {
+  lambdas : Array[Double]
+}
+pub fn PowerTransformer::new(Array[Double]) -> Self
+pub fn PowerTransformer::transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
 
 pub struct RobustScaler {
   center : Array[Double]

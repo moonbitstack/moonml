@@ -1,6 +1,6 @@
 # moonml
 
-Classical machine learning, kernel SVM, decision trees, gradient boosting, nearest neighbors, clustering, dimensionality reduction, metrics, and AutoML for MoonBit (`wasm`, `wasm-gc`, `js`, and `native`).
+Classical machine learning, kernel SVM, decision trees, gradient boosting, nearest neighbors, clustering, conformal prediction, survival analysis, causal inference, explainability, and AutoML for MoonBit (`wasm`, `wasm-gc`, `js`, and `native`).
 
 ## Installation
 
@@ -13,14 +13,17 @@ moon add moonbitstack/moonml
 | Package | Role |
 | :---: | :--- |
 | `moonbitstack/moonml` | Root facade re-exporting core ML estimators and constructors |
-| `moonbitstack/moonml/spec` | `Refused` errors, `moonvec.NDArray` 2D helpers, `Regressor`/`Classifier`/`Transformer`, `Pipeline`/`ClassifierPipeline`, `train_test_split_idx`, `kfold_split`, `stratified_kfold_split`, `mse`/`mae`/`r2_score`/`accuracy_score`/`confusion_matrix`/`precision_recall_f1`/`log_loss`/`roc_auc_score` |
-| `moonbitstack/moonml/preprocess` | `StandardScaler`, `MinMaxScaler`, `RobustScaler` (`fit`/`transform`/`inverse_transform`), and `PolynomialFeatures` |
-| `moonbitstack/moonml/linear` | `OLS`, `Ridge`, `Lasso`, `ElasticNet`, `BoxConstrainedLinear` (`moonopt/nlp`), `LogisticRegression`, `SoftmaxRegression`, `GaussianNB`, `SVC`, `SVR` (`Linear`/`Poly`/`Rbf`/`Sigmoid` kernels), and `ShallowMLP` |
-| `moonbitstack/moonml/tree` | `SplitCriterion` (`Gini`/`Entropy`), `DecisionTreeRegressor`, `DecisionTreeClassifier`, `RandomForestRegressor`, `ExtraTreesRegressor`, `RandomForestClassifier`, `ExtraTreesClassifier` |
-| `moonbitstack/moonml/gbdt` | Unified `GBDT` regressor and `GBDTClassifier` with `Exact`, `Histogram`, `SecondOrder`, and `Symmetric` strategies plus optional GOSS sampling |
-| `moonbitstack/moonml/neighbors` | `KNeighborsRegressor` and `KNeighborsClassifier` (`predict`/`predict_proba`) backed by `moonvec/index` (`Flat`/`KdTree`/`Hnsw`/`IvfPq`) |
-| `moonbitstack/moonml/cluster` | `KMeans`, `DBSCAN`, `GMM` (EM, `predict_proba`, `bic`/`aic`), `AgglomerativeClustering` (`Single`/`Complete`/`Average`/`Ward`), `silhouette_score`, `PCA` (`transform`/`inverse_transform`), and `ca_step_1d` |
-| `moonbitstack/moonml/automl` | `AutoRegressor` and `AutoClassifier` with `@moondask.Graph` DAG CV orchestration and `tune_ridge_pso` (`moonopt/bo`) |
+| `moonbitstack/moonml/spec` | `Refused` errors, `moonvec.NDArray` 2D helpers, `Regressor`/`Classifier`/`Transformer`/`AotCompilable`, `Pipeline`/`ClassifierPipeline`, `Recipe`/`FittedRecipe` (`@moondata/pipe.FrameTransform`), delegated splits (`@moondata/split`) and metrics (`@moonstat/metrics`), drift detectors (`Adwin`, `PageHinkley`), XAI (`linear_shap`, `permutation_importance`, `find_counterfactual_linear`), and verification (`verify_linear_robustness`, `verify_monotone_1d`) |
+| `moonbitstack/moonml/preprocess` | `StandardScaler`, `MinMaxScaler`, `RobustScaler`, `MaxAbsScaler`, `PowerTransformer`, `OrderedTargetStats`, `knn_impute`, `smote`, and `PolynomialFeatures` |
+| `moonbitstack/moonml/linear` | `OLS`, `Ridge`, `Lasso`, `ElasticNet`, `BoxConstrainedLinear` (`moonopt/nlp`), `IsotonicRegression`, `QuantileRegressor`, `TweedieRegressor`, `GaussianProcessRegressor` (`moonopt/bo`), `label_spreading`, `LogisticRegression`, `SoftmaxRegression`, `GaussianNB`, `SVC`, `SVR` (`Linear`/`Poly`/`Rbf`/`Sigmoid` kernels), and `ShallowMLP` |
+| `moonbitstack/moonml/tree` | `SplitCriterion` (`Gini`/`Entropy`), `DecisionTreeRegressor`, `DecisionTreeClassifier`, `RandomForestRegressor` (`@moonopt/bo.Surrogate`), `ExtraTreesRegressor`, `RandomForestClassifier`, `ExtraTreesClassifier`, `IsolationForest`, and `oof_stack_mean` |
+| `moonbitstack/moonml/gbdt` | Unified `GBDT` regressor and `GBDTClassifier` with `Exact`, `Histogram`, `SecondOrder`, and `Symmetric` strategies, optional GOSS sampling, `HistBin`/`subtract_histogram`, `l1_l2_leaf_weight`, `predict_contrib`, and `apply_leaves` |
+| `moonbitstack/moonml/neighbors` | `KNeighborsRegressor`, `KNeighborsClassifier` (`predict`/`predict_proba`), `KnnGraph`/`knn_graph`, `local_outlier_factor`, and `KernelDensity` backed by `moonvec/index` (`Flat`/`KdTree`/`Hnsw`/`IvfPq`) |
+| `moonbitstack/moonml/cluster` | `KMeans`, `DBSCAN`, `GMM` (EM, `predict_proba`, `bic`/`aic`), `AgglomerativeClustering` (`Single`/`Complete`/`Average`/`Ward`), `silhouette_score`, `PCA` (`transform`/`inverse_transform`), `nmf_fit_transform`, `spectral_clustering`, and `ca_step_1d`/`ca_step_2d` |
+| `moonbitstack/moonml/conformal` | Distribution-free prediction sets and intervals: `SplitConformalRegressor`, `ConformalizedQuantileRegressor`, `AdaptivePredictionSets`, `AdaptiveConformalInference`, and `empirical_coverage` |
+| `moonbitstack/moonml/survival` | Survival analysis delegating to `@moonstat`: `fit_kaplan_meier`, `fit_nelson_aalen`, `fit_cox`, `fit_weibull_aft`, `c_index`, and `log_rank` |
+| `moonbitstack/moonml/causal` | Causal inference estimators: `double_ml_plr`, `t_learner_cate`, and `qini_coefficient` |
+| `moonbitstack/moonml/auto` | `AutoRegressor` and `AutoClassifier` with `@moondask.Graph` DAG CV orchestration, `MetaFeatures`/`extract_meta_features`, `caruana_ensemble_weights`, `tune_ridge_pso`, and `tune_ridge_tpe` (`moonopt/bo`) |
 
 ## Quick Start
 

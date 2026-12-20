@@ -1,7 +1,13 @@
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/math",
-  "moonbitstack/moonvec",
   "moonbitstack/moondata/col",
+  "moonbitstack/moondata/pipe",
+  "moonbitstack/moondata/split",
+  "moonbitstack/moonopt/form",
+  "moonbitstack/moonopt/simplex",
+  "moonbitstack/moonopt/spec" @optspec,
   "moonbitstack/moonrand",
+  "moonbitstack/moonstat/metrics",
+  "moonbitstack/moonvec",
 }

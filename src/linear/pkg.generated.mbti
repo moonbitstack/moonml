@@ -3,10 +3,12 @@ package "moonbitstack/moonml/linear"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonopt/bo",
   "moonbitstack/moonvec",
 }
 
 // Values
+pub fn label_spreading(@moonvec.NDArray, ArrayView[Int32], n_classes~ : Int32, k? : Int32, alpha? : Double, max_iter? : Int32) -> Array[Int32] raise @moonbitstack/moonml/spec.Refused
 
 // Errors
 
@@ -56,6 +58,23 @@ pub fn GaussianNB::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @moonbi
 pub fn GaussianNB::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused
 pub impl @moonbitstack/moonml/spec.Classifier for GaussianNB
 
+pub struct GaussianProcessRegressor {
+  length_scale : Double
+  noise : Double
+  gp : @bo.ExactGp?
+}
+pub fn GaussianProcessRegressor::new(length_scale? : Double, noise? : Double) -> Self
+pub fn GaussianProcessRegressor::predict_with_std(Self, @moonvec.NDArray) -> (Array[Double], Array[Double]) raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.Regressor for GaussianProcessRegressor
+
+pub struct IsotonicRegression {
+  xs_knots : Array[Double]
+  ys_knots : Array[Double]
+}
+pub fn IsotonicRegression::fit(Self, ArrayView[Double], ArrayView[Double]) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn IsotonicRegression::new() -> Self
+pub fn IsotonicRegression::predict(Self, ArrayView[Double]) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
+
 #derive(Eq, @debug.Debug)
 pub(all) enum Kernel {
   Linear
@@ -100,6 +119,14 @@ pub fn OLS::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @moonbitsta
 pub fn OLS::new() -> Self
 pub fn OLS::predict(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
 pub impl @moonbitstack/moonml/spec.Regressor for OLS
+
+pub struct QuantileRegressor {
+  quantile : Double
+  weights : Array[Double]
+  bias : Double
+}
+pub fn QuantileRegressor::new(quantile? : Double) -> Self raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.Regressor for QuantileRegressor
 
 pub struct Ridge {
   alpha : Double
@@ -181,6 +208,13 @@ pub fn SoftmaxRegression::new(l2? : Double, max_iter? : Int32, tol? : Double) ->
 pub fn SoftmaxRegression::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @moonbitstack/moonml/spec.Refused
 pub fn SoftmaxRegression::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused
 pub impl @moonbitstack/moonml/spec.Classifier for SoftmaxRegression
+
+pub struct TweedieRegressor {
+  var_power : Double
+  params : Array[Double]
+}
+pub fn TweedieRegressor::new(var_power? : Double) -> Self raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.Regressor for TweedieRegressor
 
 // Type aliases
 

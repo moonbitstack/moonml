@@ -3,6 +3,7 @@ import {
   "moonbitlang/core/math",
   "moonbitstack/moondask",
   "moonbitstack/moonopt/bo",
+  "moonbitstack/moonopt/spec" @optspec,
   "moonbitstack/moonvec",
   "moonbitstack/moonml/spec",
   "moonbitstack/moonml/linear",

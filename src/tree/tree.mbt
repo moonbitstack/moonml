@@ -237,8 +237,8 @@ pub struct RandomForestRegressor {
   max_depth : Int32
   min_samples_split : Int32
   seed : Int32
-  trees : Array[RegNode]
-  in_dim : Int32
+  mut trees : Array[RegNode]
+  mut in_dim : Int32
 }
 
 ///|

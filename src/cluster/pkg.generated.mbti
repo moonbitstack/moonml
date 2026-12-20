@@ -10,7 +10,13 @@ import {
 // Values
 pub fn ca_step_1d(Array[Int32], Int32) -> Array[Int32]
 
+pub fn ca_step_2d(Array[Array[Bool]], toroidal? : Bool) -> Array[Array[Bool]]
+
+pub fn nmf_fit_transform(@moonvec.NDArray, n_components~ : Int32, max_iter? : Int32) -> (@moonvec.NDArray, @moonvec.NDArray) raise @spec.Refused
+
 pub fn silhouette_score(@moonvec.NDArray, Array[Int32]) -> Double raise @spec.Refused
+
+pub fn spectral_clustering(@moonvec.NDArray, n_clusters~ : Int32, k? : Int32) -> Array[Int32] raise @spec.Refused
 
 // Errors
 

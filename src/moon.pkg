@@ -6,11 +6,15 @@ import {
   "moonbitstack/moonml/gbdt",
   "moonbitstack/moonml/neighbors",
   "moonbitstack/moonml/cluster",
-  "moonbitstack/moonml/automl",
+  "moonbitstack/moonml/auto",
   "moonbitstack/moonvec",
 }
 
 import {
+  "moonbitstack/moonml/conformal",
+  "moonbitstack/moonml/survival",
+  "moonbitstack/moonml/causal",
   "moonbitstack/moonvec/index",
   "moonbitstack/moondata/col",
+  "moonbitstack/moonopt/bo",
 } for "test"
