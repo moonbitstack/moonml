@@ -7,9 +7,15 @@ import {
 }
 
 // Values
+pub fn adasyn_weights(@moonvec.NDArray, ArrayView[Int32], minority_label? : Int32, k? : Int32) -> Array[Double] raise @spec.Refused
+
+pub fn border_smote(@moonvec.NDArray, ArrayView[Int32], minority_label? : Int32, k? : Int32, n_synthetic? : Int32, seed? : UInt64) -> (@moonvec.NDArray, Array[Int32]) raise @spec.Refused
+
 pub fn knn_impute(@moonvec.NDArray, k? : Int32) -> @moonvec.NDArray raise @spec.Refused
 
 pub fn smote(@moonvec.NDArray, Array[Int32], minority_class? : Int32, n_synthetic? : Int32, k? : Int32, seed? : UInt64) -> (@moonvec.NDArray, Array[Int32]) raise @spec.Refused
+
+pub fn tomek_links(@moonvec.NDArray, ArrayView[Int32]) -> Array[Int32] raise @spec.Refused
 
 // Errors
 

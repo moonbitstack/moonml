@@ -18,11 +18,18 @@ pub fn fit_nelson_aalen(ArrayView[Double], ArrayView[Bool]) -> @glm.NelsonAalenF
 
 pub fn fit_weibull_aft(@moonvec.NDArray, ArrayView[Double], ArrayView[Bool]) -> @glm.WeibullAftFit raise @spec.Refused
 
+pub fn ibs_score(ArrayView[Double], ArrayView[Bool], Array[Array[Double]], ArrayView[Double]) -> Double raise @spec.Refused
+
 pub fn log_rank(ArrayView[Double], ArrayView[Bool], ArrayView[Double], ArrayView[Bool]) -> Double raise @spec.Refused
 
 // Errors
 
 // Types and methods
+pub struct SurvForest {
+  trees : Array[(Int32, Double, Double, Double)]
+}
+pub fn SurvForest::fit(@moonvec.NDArray, ArrayView[Double], ArrayView[Bool], n_trees? : Int32, seed? : UInt64) -> Self raise @spec.Refused
+pub fn SurvForest::predict_risk(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
 
 // Type aliases
 

@@ -69,7 +69,7 @@ pub fn tune_ridge_pso(
     }
     sum_mse / fold_data.length().to_double()
   }
-  let res = @bo.solve_pso(
+  let res = @swarm.solve_pso(
     cv_obj,
     [log_min],
     [log_max],

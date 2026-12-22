@@ -180,3 +180,56 @@ pub fn law_knn_k_valid(
     k
   }
 }
+
+///|
+/// Monotone-constrained left/right leaf pair always satisfies `left <= right` for `+1` direction.
+pub fn law_monotone_leaf_bounds_disjoint(
+  left_v : Int32,
+  right_v : Int32,
+) -> Int32 where {
+  proof_require: left_v >= -100000 &&
+  left_v <= 100000 &&
+  right_v >= -100000 &&
+  right_v <= 100000,
+  proof_ensure: adj_r => adj_r >= left_v,
+} {
+  if right_v < left_v {
+    left_v
+  } else {
+    right_v
+  }
+}
+
+///|
+/// ObliviousTree bitmask index after shifting one split bit lies strictly inside `[0, 2^d)`.
+pub fn law_oblivious_bitmask_in_bounds(
+  prev_idx : Int32,
+  bit : Int32,
+  prev_cap : Int32,
+) -> Int32 where {
+  proof_require: prev_cap >= 1 &&
+  prev_cap <= 32768 &&
+  prev_idx >= 0 &&
+  prev_idx < prev_cap &&
+  (bit == 0 || bit == 1),
+  proof_ensure: next_idx => next_idx >= 0 && next_idx < prev_cap * 2,
+} {
+  prev_idx * 2 + bit
+}
+
+///|
+/// Successive halving keeps at least 1 and at most `active` candidates per rung.
+pub fn law_halving_budget_bounded(
+  active : Int32,
+  eta : Int32,
+) -> Int32 where {
+  proof_require: active >= 1 && active <= 1000000 && eta >= 2 && eta <= 16,
+  proof_ensure: keep => keep >= 1 && keep <= active,
+} {
+  let k = active / eta
+  if k < 1 {
+    1
+  } else {
+    k
+  }
+}

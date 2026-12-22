@@ -8,6 +8,8 @@ import {
 }
 
 // Values
+pub fn hoeffding_bound(Double, Int32, delta? : Double) -> Double
+
 pub fn oof_stack_mean(@moonvec.NDArray, Array[Double], n_splits? : Int32, seed? : UInt64) -> (Array[Double], Double) raise @moonbitstack/moonml/spec.Refused
 
 // Errors
@@ -69,6 +71,18 @@ pub fn ExtraTreesRegressor::predict(Self, @moonvec.NDArray) -> Array[Double] rai
 pub impl @moonbitstack/moonml/spec.Regressor for ExtraTreesRegressor
 
 type ForestClfNode
+
+pub struct HoeffdingStump {
+  feature : Int32
+  threshold : Double
+  mut left_sum : Double
+  mut left_cnt : Int32
+  mut right_sum : Double
+  mut right_cnt : Int32
+}
+pub fn HoeffdingStump::new(Int32, Double) -> Self
+pub fn HoeffdingStump::partial_fit(Self, ArrayView[Double], Double) -> Unit
+pub fn HoeffdingStump::predict_one(Self, ArrayView[Double]) -> Double
 
 pub struct IsolationForest {
   n_trees : Int32

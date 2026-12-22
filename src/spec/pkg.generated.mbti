@@ -22,13 +22,23 @@ pub fn f1(ArrayView[Int32], ArrayView[Int32], average? : @metrics.AverageKind) -
 
 pub fn find_counterfactual_linear(ArrayView[Double], Double, ArrayView[Double], ArrayView[Double], ArrayView[Double], target? : Double) -> Array[Double]? raise Refused
 
+pub fn forecast_direct(ArrayView[Double], Array[(ArrayView[Double]) -> Double]) -> Array[Double]
+
+pub fn forecast_recursive(ArrayView[Double], Int32, Int32, (ArrayView[Double]) -> Double) -> Array[Double] raise Refused
+
 pub fn from_flat_2d(Int32, Int32, Array[Double]) -> @moonvec.NDArray raise Refused
 
 pub fn get2d(@moonvec.NDArray, Int32, Int32) -> Double raise Refused
 
 pub fn group_kfold_split(ArrayView[Int32], n_splits~ : Int32) -> Array[@split.FoldSplit] raise Refused
 
+pub fn ice_curves(@moonvec.NDArray, Int32, ArrayView[Double], (@moonvec.NDArray) -> Array[Double] raise Refused) -> Array[Array[Double]] raise Refused
+
+pub fn kernel_shap(ArrayView[Double], ArrayView[Double], (ArrayView[Double]) -> Double, n_samples? : Int32, seed? : UInt64) -> (Double, Array[Double]) raise Refused
+
 pub fn kfold_split(Int32, Int32, seed? : Int32) -> Array[(Array[Int32], Array[Int32])] raise Refused
+
+pub fn lag_features(ArrayView[Double], Int32, horizon? : Int32) -> (@moonvec.NDArray, Array[Double]) raise Refused
 
 pub fn linear_shap(ArrayView[Double], ArrayView[Double], ArrayView[Double]) -> Array[Double] raise Refused
 
@@ -43,6 +53,8 @@ pub fn matrix_from_rows(Array[Array[Double]]) -> @moonvec.NDArray raise Refused
 pub fn matrix_zeros(Int32, Int32) -> @moonvec.NDArray raise Refused
 
 pub fn mse(Array[Double], Array[Double]) -> Double raise Refused
+
+pub fn pdp_1d(@moonvec.NDArray, Int32, ArrayView[Double], (@moonvec.NDArray) -> Array[Double] raise Refused) -> Array[Double] raise Refused
 
 pub fn permutation_importance((@moonvec.NDArray) -> Array[Double] raise Refused, @moonvec.NDArray, Array[Double], seed? : UInt64) -> Array[Double] raise Refused
 
@@ -115,6 +127,13 @@ pub struct FittedRecipe {
 pub fn FittedRecipe::apply_frame(Self, @col.DataFrame) -> @col.DataFrame raise Refused
 pub impl @pipe.FrameTransform for FittedRecipe
 pub impl AotCompilable for FittedRecipe
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ForecastMode {
+  Recursive
+  Direct
+  DirRec
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) struct MlConfig {

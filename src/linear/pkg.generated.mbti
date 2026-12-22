@@ -13,6 +13,13 @@ pub fn label_spreading(@moonvec.NDArray, ArrayView[Int32], n_classes~ : Int32, k
 // Errors
 
 // Types and methods
+pub struct Als {
+  user_factors : Array[Array[Double]]
+  item_factors : Array[Array[Double]]
+}
+pub fn Als::fit(@moonvec.NDArray, rank? : Int32, reg? : Double, iters? : Int32) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn Als::score(Self, Int32, Int32) -> Double
+
 pub struct BoxConstrainedLinear {
   lb : Double
   ub : Double
@@ -29,6 +36,20 @@ pub fn BoxConstrainedLinear::new(lb? : Double, ub? : Double, l2? : Double, max_i
 pub fn BoxConstrainedLinear::predict(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
 pub impl @moonbitstack/moonml/spec.Regressor for BoxConstrainedLinear
 
+pub struct Bpr {
+  user_factors : Array[Array[Double]]
+  item_factors : Array[Array[Double]]
+}
+pub fn Bpr::fit(Int32, Int32, ArrayView[(Int32, Int32)], rank? : Int32, lr? : Double, reg? : Double, epochs? : Int32, seed? : UInt64) -> Self
+pub fn Bpr::score(Self, Int32, Int32) -> Double
+
+pub struct Calibrator {
+  scale : Double
+  bias : Double
+}
+pub fn Calibrator::fit_platt(ArrayView[Double], ArrayView[Int32], lr? : Double, iters? : Int32) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn Calibrator::predict_proba(Self, ArrayView[Double]) -> Array[Double]
+
 pub struct ElasticNet {
   alpha : Double
   l1_ratio : Double
@@ -42,6 +63,15 @@ pub fn ElasticNet::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @moo
 pub fn ElasticNet::new(alpha? : Double, l1_ratio? : Double, max_iter? : Int32, tol? : Double) -> Self raise @moonbitstack/moonml/spec.Refused
 pub fn ElasticNet::predict(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
 pub impl @moonbitstack/moonml/spec.Regressor for ElasticNet
+
+pub struct Fm {
+  w0 : Double
+  w : Array[Double]
+  v : Array[Array[Double]]
+  k : Int32
+}
+pub fn Fm::fit(@moonvec.NDArray, ArrayView[Double], k? : Int32, lr? : Double, reg? : Double, epochs? : Int32, seed? : UInt64) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn Fm::predict(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
 
 pub struct GaussianNB {
   var_smoothing : Double
@@ -110,6 +140,12 @@ pub fn LogisticRegression::predict(Self, @moonvec.NDArray) -> Array[Int32] raise
 pub fn LogisticRegression::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused
 pub impl @moonbitstack/moonml/spec.Classifier for LogisticRegression
 
+pub struct MultiOutReg {
+  models : Array[Ridge]
+}
+pub fn MultiOutReg::fit(@moonvec.NDArray, @moonvec.NDArray, alpha? : Double) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn MultiOutReg::predict(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused
+
 pub struct OLS {
   coef : Array[Double]
   intercept : Double
@@ -127,6 +163,12 @@ pub struct QuantileRegressor {
 }
 pub fn QuantileRegressor::new(quantile? : Double) -> Self raise @moonbitstack/moonml/spec.Refused
 pub impl @moonbitstack/moonml/spec.Regressor for QuantileRegressor
+
+pub struct RegressorChain {
+  models : Array[Ridge]
+}
+pub fn RegressorChain::fit(@moonvec.NDArray, @moonvec.NDArray, alpha? : Double) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn RegressorChain::predict(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused
 
 pub struct Ridge {
   alpha : Double

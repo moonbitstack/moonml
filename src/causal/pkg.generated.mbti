@@ -8,9 +8,13 @@ import {
 }
 
 // Values
+pub fn auuc_score(ArrayView[Double], ArrayView[Int32], ArrayView[Double]) -> Double raise @spec.Refused
+
 pub fn double_ml_plr(@moonvec.NDArray, Array[Double], Array[Double], n_splits? : Int32, alpha? : Double, seed? : UInt64) -> DmlResult raise @spec.Refused
 
 pub fn qini_coefficient(ArrayView[Double], ArrayView[Int32], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn qini_curve(ArrayView[Double], ArrayView[Int32], ArrayView[Double]) -> Array[Double] raise @spec.Refused
 
 pub fn t_learner_cate(@moonvec.NDArray, Array[Int32], Array[Double], @moonvec.NDArray, alpha? : Double) -> Array[Double] raise @spec.Refused
 
@@ -24,6 +28,15 @@ pub(all) struct DmlResult {
   ci_low : Double
   ci_high : Double
 }
+
+pub struct UpliftTree {
+  feature : Int32
+  threshold : Double
+  left_uplift : Double
+  right_uplift : Double
+}
+pub fn UpliftTree::fit(@moonvec.NDArray, ArrayView[Int32], ArrayView[Double]) -> Self raise @spec.Refused
+pub fn UpliftTree::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
 
 // Type aliases
 

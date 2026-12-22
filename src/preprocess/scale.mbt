@@ -1,4 +1,85 @@
 ///|
+pub struct StandardScaler {
+  mean : Array[Double]
+  scale : Array[Double]
+  fitted : Bool
+}
+
+///|
+pub fn StandardScaler::new() -> StandardScaler {
+  StandardScaler::{ mean: [], scale: [], fitted: false, }
+}
+
+///|
+pub fn StandardScaler::fit(
+  _self : StandardScaler,
+  x : @moonvec.NDArray,
+) -> StandardScaler raise @spec.Refused {
+  let (rows, cols, data) = @spec.to_flat_2d(x)
+  let n = rows.to_double()
+  let mean = Array::make(cols, 0.0)
+  let scale = Array::make(cols, 1.0)
+  for j = 0; j < cols; j = j + 1 {
+    let mut s = 0.0
+    for i = 0; i < rows; i = i + 1 {
+      s += data[i * cols + j]
+    }
+    let m = s / n
+    mean[j] = m
+    let mut v = 0.0
+    for i = 0; i < rows; i = i + 1 {
+      let d = data[i * cols + j] - m
+      v += d * d
+    }
+    let sd = (v / n).sqrt()
+    scale[j] = if sd < 1.0e-12 { 1.0 } else { sd }
+  }
+  StandardScaler::{ mean, scale, fitted: true, }
+}
+
+///|
+pub fn StandardScaler::transform(
+  self : StandardScaler,
+  x : @moonvec.NDArray,
+) -> @moonvec.NDArray raise @spec.Refused {
+  if !self.fitted {
+    raise @spec.Refused::NotFitted("StandardScaler is not fitted")
+  }
+  let (rows, cols, data) = @spec.to_flat_2d(x)
+  if cols != self.mean.length() {
+    raise @spec.Refused::Shape("feature dimension mismatch")
+  }
+  let out = Array::make(rows * cols, 0.0)
+  for i = 0; i < rows; i = i + 1 {
+    for j = 0; j < cols; j = j + 1 {
+      let idx = i * cols + j
+      out[idx] = (data[idx] - self.mean[j]) / self.scale[j]
+    }
+  }
+  @spec.from_flat_2d(rows, cols, out)
+}
+
+///|
+pub fn StandardScaler::fit_transform(
+  self : StandardScaler,
+  x : @moonvec.NDArray,
+) -> (StandardScaler, @moonvec.NDArray) raise @spec.Refused {
+  let f = self.fit(x)
+  let tx = f.transform(x)
+  (f, tx)
+}
+
+///|
+pub impl @spec.Transformer for StandardScaler with fn fit(self, x) {
+  self.fit(x)
+}
+
+///|
+pub impl @spec.Transformer for StandardScaler with fn transform(self, x) {
+  self.transform(x)
+}
+
+///|
 pub fn StandardScaler::inverse_transform(
   self : StandardScaler,
   x : @moonvec.NDArray,
@@ -315,4 +396,84 @@ pub impl @spec.Transformer for PolynomialFeatures with fn fit(self, x) {
 ///|
 pub impl @spec.Transformer for PolynomialFeatures with fn transform(self, x) {
   self.transform(x)
+}
+
+///|
+/// Scale each feature by its maximum absolute value (`[-1, 1]` without shifting sparsity).
+pub struct MaxAbsScaler {
+  max_abs : Array[Double]
+}
+
+///|
+pub fn MaxAbsScaler::new() -> MaxAbsScaler {
+  { max_abs: [], }
+}
+
+///|
+pub impl @spec.Transformer for MaxAbsScaler with fn fit(_self, x) {
+  let (n, d, data) = @spec.to_flat_2d(x)
+  let ma = Array::make(d, 0.0)
+  for i = 0; i < n; i = i + 1 {
+    for j = 0; j < d; j = j + 1 {
+      let v = data[i * d + j].abs()
+      if v > ma[j] {
+        ma[j] = v
+      }
+    }
+  }
+  for j = 0; j < d; j = j + 1 {
+    if ma[j] == 0.0 {
+      ma[j] = 1.0
+    }
+  }
+  { max_abs: ma, }
+}
+
+///|
+pub impl @spec.Transformer for MaxAbsScaler with fn transform(self, x) {
+  let (n, d, data) = @spec.to_flat_2d(x)
+  let out = Array::makei(n * d, fn(idx) { data[idx] / self.max_abs[idx % d] })
+  @spec.from_flat_2d(n, d, out)
+}
+
+///|
+/// Yeo-Johnson monotonic power transformation (sole full-stack owner reused by `moonft`).
+pub struct PowerTransformer {
+  lambdas : Array[Double]
+}
+
+///|
+fn yj_forward(x : Double, lam : Double) -> Double {
+  if x >= 0.0 {
+    if lam.abs() < 1.0e-8 {
+      @math.ln(x + 1.0)
+    } else {
+      (@math.pow(x + 1.0, lam) - 1.0) / lam
+    }
+  } else if (2.0 - lam).abs() < 1.0e-8 {
+    -@math.ln(-x + 1.0)
+  } else {
+    -(@math.pow(-x + 1.0, 2.0 - lam) - 1.0) / (2.0 - lam)
+  }
+}
+
+///|
+/// Construct a `PowerTransformer` with fixed per-column exponent `lambda`.
+pub fn PowerTransformer::new(lambdas : Array[Double]) -> PowerTransformer {
+  { lambdas, }
+}
+
+///|
+/// Apply Yeo-Johnson transformation column-wise across `x`.
+pub fn PowerTransformer::transform(
+  self : PowerTransformer,
+  x : @moonvec.NDArray,
+) -> @moonvec.NDArray raise @spec.Refused {
+  let (n, d, data) = @spec.to_flat_2d(x)
+  let out = Array::makei(n * d, fn(idx) {
+    let j = idx % d
+    let lam = if j < self.lambdas.length() { self.lambdas[j] } else { 0.5 }
+    yj_forward(data[idx], lam)
+  })
+  @spec.from_flat_2d(n, d, out)
 }

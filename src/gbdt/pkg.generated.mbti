@@ -7,11 +7,17 @@ import {
 }
 
 // Values
+pub fn dart_drop_indices(Int32, drop_rate? : Double, seed? : UInt64) -> Array[Bool]
+
 pub fn efb_bundle_features(@moonvec.NDArray, max_conflict_rate? : Double) -> Array[EfbBundle] raise @spec.Refused
+
+pub fn enforce_monotone_pair(Double, Double, Int32) -> (Double, Double)
 
 pub fn l1_l2_leaf_weight(Double, Double, reg_alpha? : Double, reg_lambda? : Double) -> Double
 
 pub fn subtract_histogram(Array[HistBin], Array[HistBin]) -> Array[HistBin]
+
+pub fn weighted_sketch(ArrayView[Double], ArrayView[Double], max_bins? : Int32) -> Array[Double] raise @spec.Refused
 
 // Errors
 
@@ -72,6 +78,26 @@ pub(all) struct HistBin {
   mut hess : Double
   mut count : Int32
 }
+
+pub struct MonotoneStump {
+  feature : Int32
+  threshold : Double
+  left_val : Double
+  right_val : Double
+  mono : Int32
+}
+pub fn MonotoneStump::fit(@moonvec.NDArray, ArrayView[Double], ArrayView[Double], feature~ : Int32, mono? : Int32, reg_lambda? : Double) -> Self raise @spec.Refused
+pub fn MonotoneStump::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
+
+pub struct ObliviousTree {
+  features : Array[Int32]
+  thresholds : Array[Double]
+  leaves : Array[Double]
+}
+pub fn ObliviousTree::fit(@moonvec.NDArray, ArrayView[Double], depth? : Int32, reg_lambda? : Double) -> Self raise @spec.Refused
+pub fn ObliviousTree::new(Array[Int32], Array[Double], Array[Double]) -> Self raise @spec.Refused
+pub fn ObliviousTree::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
+pub fn ObliviousTree::predict_row(Self, ArrayView[Double]) -> Double
 
 // Type aliases
 

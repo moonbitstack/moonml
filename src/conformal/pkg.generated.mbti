@@ -8,6 +8,12 @@ import {
 // Values
 pub fn empirical_coverage(ArrayView[Double], Array[(Double, Double)]) -> Double
 
+pub fn lac_calibrate(Array[Array[Double]], ArrayView[Int32], alpha? : Double) -> Double raise @spec.Refused
+
+pub fn lac_predict_sets(ArrayView[Double], Double) -> Array[Int32]
+
+pub fn raps_predict_sets(ArrayView[Double], Double, k_reg? : Int32, lam_reg? : Double) -> Array[Int32]
+
 // Errors
 
 // Types and methods

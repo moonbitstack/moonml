@@ -13,7 +13,15 @@ import {
 // Values
 pub fn caruana_ensemble_weights(Array[Array[Double]], Array[Double], n_steps? : Int32) -> Array[Double] raise @spec.Refused
 
+pub fn cfo_search(Array[Double], step_init? : Double, max_evals? : Int32, (Array[Double]) -> Double) -> (Array[Double], Double)
+
 pub fn extract_meta_features(@moonvec.NDArray, ArrayView[Double]) -> MetaFeatures raise @spec.Refused
+
+pub fn grid_search(Int32, Int32, (Int32, Int32) -> Double raise @spec.Refused) -> SearchResult raise @spec.Refused
+
+pub fn halving_search(Int32, Int32, Int32, eta? : Int32, (Int32, Int32) -> Double raise @spec.Refused) -> SearchResult raise @spec.Refused
+
+pub fn random_search(Int32, Int32, Int32, (Int32, Int32) -> Double raise @spec.Refused, seed? : UInt64) -> SearchResult raise @spec.Refused
 
 pub fn tune_ridge_pso(@moonvec.NDArray, Array[Double], alpha_min? : Double, alpha_max? : Double, folds? : Int32, n_particles? : Int32, max_iter? : Int32, seed? : UInt64) -> TuneResult raise @spec.Refused
 
@@ -66,6 +74,13 @@ pub(all) struct MetaFeatures {
   log_ratio : Double
   target_mean : Double
   target_std : Double
+}
+
+pub(all) struct SearchResult {
+  best_idx : Int32
+  best_score : Double
+  scores : Array[Double]
+  evaluated_budget : Int32
 }
 
 pub(all) struct TrialResult {

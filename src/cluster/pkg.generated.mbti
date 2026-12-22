@@ -8,9 +8,15 @@ import {
 }
 
 // Values
+pub fn ari(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
+
 pub fn ca_step_1d(Array[Int32], Int32) -> Array[Int32]
 
 pub fn ca_step_2d(Array[Array[Bool]], toroidal? : Bool) -> Array[Array[Bool]]
+
+pub fn calinski_harabasz(@moonvec.NDArray, ArrayView[Int32]) -> Double raise @spec.Refused
+
+pub fn davies_bouldin(@moonvec.NDArray, ArrayView[Int32]) -> Double raise @spec.Refused
 
 pub fn hdbscan_cut_clusters(MutualReachMst, Int32, min_cluster_size? : Int32, max_edge_weight? : Double) -> Array[Int32]
 
@@ -18,9 +24,13 @@ pub fn hdbscan_mst(@moonvec.NDArray, min_samples? : Int32) -> MutualReachMst rai
 
 pub fn nmf_fit_transform(@moonvec.NDArray, n_components~ : Int32, max_iter? : Int32) -> (@moonvec.NDArray, @moonvec.NDArray) raise @spec.Refused
 
+pub fn nmi(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
+
 pub fn silhouette_score(@moonvec.NDArray, Array[Int32]) -> Double raise @spec.Refused
 
 pub fn spectral_clustering(@moonvec.NDArray, n_clusters~ : Int32, k? : Int32) -> Array[Int32] raise @spec.Refused
+
+pub fn v_measure(ArrayView[Int32], ArrayView[Int32], beta? : Double) -> Double raise @spec.Refused
 
 // Errors
 
@@ -32,6 +42,12 @@ pub struct AgglomerativeClustering {
 pub fn AgglomerativeClustering::fit_predict(Self, @moonvec.NDArray) -> Array[Int32] raise @spec.Refused
 pub fn AgglomerativeClustering::new(n_clusters? : Int32, linkage? : Linkage) -> Self raise @spec.Refused
 
+pub struct Copod {
+  ecod : Ecod
+}
+pub fn Copod::fit(@moonvec.NDArray) -> Self raise @spec.Refused
+pub fn Copod::score_samples(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
+
 pub struct DBSCAN {
   eps : Double
   min_samples : Int32
@@ -39,6 +55,20 @@ pub struct DBSCAN {
 }
 pub fn DBSCAN::fit_predict(Self, @moonvec.NDArray) -> Array[Int32]
 pub fn DBSCAN::new(eps? : Double, min_samples? : Int32) -> Self raise @spec.Refused
+
+pub struct Ecod {
+  sorted_cols : Array[Array[Double]]
+  skews : Array[Double]
+}
+pub fn Ecod::fit(@moonvec.NDArray) -> Self raise @spec.Refused
+pub fn Ecod::score_samples(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
+
+pub struct EllipticEnv {
+  medians : Array[Double]
+  scales : Array[Double]
+}
+pub fn EllipticEnv::fit(@moonvec.NDArray) -> Self raise @spec.Refused
+pub fn EllipticEnv::score_samples(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
 
 pub struct GMM {
   n_components : Int32
