@@ -1,6 +1,6 @@
 name = "moonbitstack/moonml"
 
-version = "0.3.0"
+version = "0.3.1"
 
 readme = "README.md"
 
@@ -34,14 +34,14 @@ description = "Zero-AD classical machine learning, LightGBM/XGBoost/CatBoost GBD
 source = "src"
 
 import {
-  "moonbitstack/moonmath@0.4.3",
-  "moonbitstack/moonrand@0.2.3",
-  "moonbitstack/moonvec@0.2.5",
-  "moonbitstack/moondata@0.3.2",
-  "moonbitstack/moondask@0.1.6",
-  "moonbitstack/moonstat@0.2.2",
-  "moonbitstack/moonopt@0.2.2",
-  "moonbitstack/moongraph@0.3.6",
-  "moonbitstack/moonknob@0.3.1",
-  "moonbitstack/moonast@0.3.3",
+  "moonbitstack/moonmath@0.5.0",
+  "moonbitstack/moonrand@0.3.1",
+  "moonbitstack/moonvec@0.2.6",
+  "moonbitstack/moondata@0.3.3",
+  "moonbitstack/moondask@0.1.7",
+  "moonbitstack/moonstat@0.2.3",
+  "moonbitstack/moonopt@0.2.3",
+  "moonbitstack/moongraph@0.4.1",
+  "moonbitstack/moonknob@0.4.0",
+  "moonbitstack/moonast@0.4.0",
 }
