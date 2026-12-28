@@ -1,0 +1,15 @@
+pkgtype(kind: "foreign_library")
+
+import {
+  "moonbitlang/core/json",
+  "moonbitstack/moonml",
+  "moonbitstack/moonml/neighbors",
+  "moonbitstack/moonml/spec",
+  "moonbitstack/moonml/tree",
+  "moonbitstack/moonvec",
+  "moonbitstack/moonvec/index",
+}
+
+options(
+  link: { "js": { "format": "esm" } },
+)

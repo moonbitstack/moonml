@@ -1,6 +1,9 @@
 .*
 !.git*
+!.moonignore
 _*
 *.lock
 _build/
 target/
+
+docs/engine/

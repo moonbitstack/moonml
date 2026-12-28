@@ -1,0 +1,15 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonml/examples/browser"
+
+// Values
+pub fn dataset(String) -> String
+
+pub fn train(String) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
