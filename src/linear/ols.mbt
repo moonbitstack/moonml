@@ -107,6 +107,7 @@ fn linear_predict(
 }
 
 ///|
+/// Ordinary least squares linear regression with an intercept.
 pub struct OLS {
   coef : Array[Double]
   intercept : Double
@@ -114,6 +115,7 @@ pub struct OLS {
 }
 
 ///|
+/// Creates an unfitted OLS regressor.
 pub fn OLS::new() -> OLS {
   OLS::{ coef: [], intercept: 0.0, fitted: false, }
 }
@@ -150,6 +152,7 @@ pub impl @spec.Regressor for OLS with fn predict(self, x) {
 }
 
 ///|
+/// Ridge regression with an L2 penalty `alpha` and an unpenalised intercept.
 pub struct Ridge {
   alpha : Double
   coef : Array[Double]
@@ -158,6 +161,7 @@ pub struct Ridge {
 }
 
 ///|
+/// Creates an unfitted Ridge regressor; `alpha` must be non-negative (default `1.0`).
 pub fn Ridge::new(alpha~ : Double = 1.0) -> Ridge raise @spec.Refused {
   if alpha < 0.0 {
     raise @spec.Refused::Param("Ridge alpha must be >= 0")
@@ -269,6 +273,7 @@ fn coord_descent_enet(
 }
 
 ///|
+/// Lasso regression with an L1 penalty `alpha`, fitted by coordinate descent.
 pub struct Lasso {
   alpha : Double
   max_iter : Int32
@@ -279,6 +284,7 @@ pub struct Lasso {
 }
 
 ///|
+/// Creates an unfitted Lasso regressor with `alpha` (default `1.0`), `max_iter` (default `5000`) and `tol` (default `1e-10`).
 pub fn Lasso::new(
   alpha~ : Double = 1.0,
   max_iter~ : Int32 = 5000,
@@ -336,6 +342,7 @@ pub impl @spec.Regressor for Lasso with fn predict(self, x) {
 }
 
 ///|
+/// Elastic-net regression combining L1 and L2 penalties.
 pub struct ElasticNet {
   alpha : Double
   l1_ratio : Double
@@ -347,6 +354,7 @@ pub struct ElasticNet {
 }
 
 ///|
+/// Creates an unfitted elastic-net regressor; `l1_ratio` in `[0, 1]` blends L1 and L2 (default `0.5`).
 pub fn ElasticNet::new(
   alpha~ : Double = 1.0,
   l1_ratio~ : Double = 0.5,
@@ -424,6 +432,7 @@ fn sigmoid(z : Double) -> Double {
 }
 
 ///|
+/// Binary logistic regression trained by Newton-Raphson with L2 regularisation strength `1 / c`.
 pub struct LogisticRegression {
   c : Double
   max_iter : Int32
@@ -434,6 +443,7 @@ pub struct LogisticRegression {
 }
 
 ///|
+/// Creates an unfitted logistic classifier; `c` must be positive (default `1.0`).
 pub fn LogisticRegression::new(
   c~ : Double = 1.0,
   max_iter~ : Int32 = 200,
@@ -597,6 +607,7 @@ pub impl @spec.Classifier for LogisticRegression with fn predict_proba(self, x) 
 }
 
 ///|
+/// Two-layer perceptron regressor with one hidden layer trained by backpropagation and a seeded initialisation.
 pub struct ShallowMLP {
   hidden : Int32
   lr : Double
@@ -611,6 +622,7 @@ pub struct ShallowMLP {
 }
 
 ///|
+/// Creates an unfitted shallow perceptron with `hidden` units (default `8`), learning rate `lr` (default `0.05`), `epochs` (default `300`) and `seed` (default `42`).
 pub fn ShallowMLP::new(
   hidden~ : Int32 = 8,
   lr~ : Double = 0.05,

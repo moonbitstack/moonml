@@ -1,6 +1,7 @@
 ///|
 #derive(Eq, @debug.Debug)
 pub(all) enum Kernel {
+  /// Kernel function used by the kernel SVM estimators.
   Linear
   Poly(Int32, Double, Double)
   Rbf(Double)
@@ -66,6 +67,7 @@ pub struct SVC {
 }
 
 ///|
+/// Creates an unfitted kernel SVM classifier with penalty `c`, `kernel`, tolerance and iteration cap.
 pub fn SVC::new(
   c~ : Double = 1.0,
   kernel~ : Kernel = Kernel::Rbf(0.5),
@@ -211,6 +213,7 @@ pub fn SVC::fit(
 }
 
 ///|
+/// Returns signed decision scores for each row of `x`.
 pub fn SVC::decision_function(
   self : SVC,
   x : @moonvec.NDArray,
@@ -290,6 +293,7 @@ pub struct SVR {
 }
 
 ///|
+/// Creates an unfitted kernel SVM regressor with penalty `c`, epsilon tube `eps`, `kernel` and iteration cap.
 pub fn SVR::new(
   c~ : Double = 1.0,
   eps~ : Double = 0.1,

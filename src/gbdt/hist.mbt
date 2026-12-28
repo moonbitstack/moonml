@@ -1,4 +1,5 @@
 ///|
+/// Strategy used to choose splits and leaf values in each boosting round.
 pub(all) enum BoostStrategy {
   Exact
   Histogram
@@ -281,6 +282,7 @@ fn build_symmetric_tree(
 }
 
 ///|
+/// Gradient-boosted regression tree ensemble with a configurable boosting strategy and L2 leaf regularisation.
 pub struct GBDT {
   n_estimators : Int32
   learning_rate : Double
@@ -294,6 +296,7 @@ pub struct GBDT {
 }
 
 ///|
+/// Creates an unfitted GBDT with `n_estimators` trees (default `20`), `learning_rate` (default `0.1`), `max_depth` (default `2`), `reg_lambda` (default `1.0`) and `strategy` (default `Exact`).
 pub fn GBDT::new(
   n_estimators~ : Int32 = 20,
   learning_rate~ : Double = 0.1,

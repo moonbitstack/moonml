@@ -1,4 +1,5 @@
 ///|
+/// Maps projected rows back into the original feature space.
 pub fn PCA::inverse_transform(
   self : PCA,
   z : @moonvec.NDArray,
@@ -41,6 +42,7 @@ pub struct GMM {
 }
 
 ///|
+/// Creates an unfitted Gaussian mixture model with `n_components`, `max_iter`, `tol` and covariance regularisation `reg_covar`.
 pub fn GMM::new(
   n_components~ : Int32 = 2,
   max_iter~ : Int32 = 100,
@@ -240,6 +242,7 @@ pub fn GMM::predict(
 }
 
 ///|
+/// Returns the number of free parameters in the Gaussian mixture.
 pub fn GMM::n_params(self : GMM) -> Int32 {
   let k = self.n_components
   let d = self.in_dim
@@ -247,12 +250,14 @@ pub fn GMM::n_params(self : GMM) -> Int32 {
 }
 
 ///|
+/// Returns the Bayesian information criterion of the fitted Gaussian mixture.
 pub fn GMM::bic(self : GMM) -> Double {
   -2.0 * self.log_likelihood +
   self.n_params().to_double() * @math.ln(self.n_samples_fitted.to_double())
 }
 
 ///|
+/// Returns the Akaike information criterion of the fitted Gaussian mixture.
 pub fn GMM::aic(self : GMM) -> Double {
   -2.0 * self.log_likelihood + 2.0 * self.n_params().to_double()
 }
@@ -260,6 +265,7 @@ pub fn GMM::aic(self : GMM) -> Double {
 ///|
 #derive(Eq, @debug.Debug)
 pub(all) enum Linkage {
+  /// Linkage criterion for agglomerative clustering.
   Single
   Complete
   Average
@@ -274,6 +280,7 @@ pub struct AgglomerativeClustering {
 }
 
 ///|
+/// Creates an agglomerative clustering model with `n_clusters` clusters and `linkage` criterion.
 pub fn AgglomerativeClustering::new(
   n_clusters~ : Int32 = 2,
   linkage~ : Linkage = Linkage::Average,
@@ -352,6 +359,7 @@ fn cluster_dist(
 }
 
 ///|
+/// Fits the linkage tree on `x` and returns a cluster label for each row.
 pub fn AgglomerativeClustering::fit_predict(
   self : AgglomerativeClustering,
   x : @moonvec.NDArray,

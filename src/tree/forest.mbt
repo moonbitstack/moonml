@@ -1,6 +1,7 @@
 ///|
 #derive(Eq, @debug.Debug)
 pub(all) enum SplitCriterion {
+  /// Split quality criterion used by classification trees.
   Gini
   Entropy
 }
@@ -187,6 +188,7 @@ pub struct RandomForestClassifier {
 }
 
 ///|
+/// Creates an unfitted random forest classifier with `n_estimators` trees, `max_depth`, split `criterion` and `seed`.
 pub fn RandomForestClassifier::new(
   n_estimators~ : Int32 = 15,
   max_depth~ : Int32 = 6,
@@ -342,6 +344,7 @@ pub struct ExtraTreesClassifier {
 }
 
 ///|
+/// Creates an unfitted extra-trees classifier with `n_estimators` trees, `max_depth`, split `criterion` and `seed`.
 pub fn ExtraTreesClassifier::new(
   n_estimators~ : Int32 = 15,
   max_depth~ : Int32 = 6,

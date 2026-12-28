@@ -233,6 +233,7 @@ pub struct ClassifierPipeline[T, C] {
 }
 
 ///|
+/// Creates a classifier pipeline from an unfitted transformer and classifier.
 pub fn[T, C] ClassifierPipeline::new(
   transformer : T,
   classifier : C,

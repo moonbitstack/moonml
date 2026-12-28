@@ -1,6 +1,7 @@
 ///|
 #derive(Eq, @debug.Debug)
 pub(all) suberror Refused {
+  /// Errors raised by moonml when inputs violate a precondition or an estimator is used before fitting.
   Shape(String)
   NotFitted(String)
   Param(String)
@@ -9,6 +10,7 @@ pub(all) suberror Refused {
 }
 
 ///|
+/// Checks that `x` is a non-empty 2-D array and returns `(rows, cols)`.
 pub fn shape2d(x : @moonvec.NDArray) -> (Int32, Int32) raise Refused {
   let sh = x.shape()
   if sh.length() != 2 || sh[0] <= 0 || sh[1] <= 0 {
@@ -18,6 +20,7 @@ pub fn shape2d(x : @moonvec.NDArray) -> (Int32, Int32) raise Refused {
 }
 
 ///|
+/// Flattens a 2-D array into `(rows, cols, data)` with row-major storage.
 pub fn to_flat_2d(
   x : @moonvec.NDArray,
 ) -> (Int32, Int32, Array[Double]) raise Refused {
@@ -29,6 +32,7 @@ pub fn to_flat_2d(
 }
 
 ///|
+/// Builds a 2-D array of shape `rows × cols` from row-major `data`.
 pub fn from_flat_2d(
   rows : Int32,
   cols : Int32,
@@ -49,6 +53,7 @@ pub fn from_flat_2d(
 }
 
 ///|
+/// Creates a `rows × cols` matrix filled with `0.0`.
 pub fn matrix_zeros(
   rows : Int32,
   cols : Int32,
@@ -60,6 +65,7 @@ pub fn matrix_zeros(
 }
 
 ///|
+/// Builds a 2-D array from an array of equal-length rows.
 pub fn matrix_from_rows(
   rows : Array[Array[Double]],
 ) -> @moonvec.NDArray raise Refused {
@@ -84,6 +90,7 @@ pub fn matrix_from_rows(
 }
 
 ///|
+/// Reads element `(r, c)` from a 2-D array.
 pub fn get2d(
   x : @moonvec.NDArray,
   r : Int32,
@@ -94,6 +101,7 @@ pub fn get2d(
 }
 
 ///|
+/// Selects the given row indices from `x`, preserving their order.
 pub fn subset_rows(
   x : @moonvec.NDArray,
   indices : Array[Int32],
@@ -110,6 +118,7 @@ pub fn subset_rows(
 }
 
 ///|
+/// Extracts numeric columns named by `cols` from a `DataFrame` into a 2-D array.
 pub fn matrix_from_dataframe(
   df : @col.DataFrame,
   cols : Array[String],
@@ -144,12 +153,14 @@ pub fn matrix_from_dataframe(
 }
 
 ///|
+/// Open trait for regression estimators that learn from `NDArray` features and `Array[Double]` targets.
 pub(open) trait Regressor {
   fn fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise Refused
   fn predict(Self, @moonvec.NDArray) -> Array[Double] raise Refused
 }
 
 ///|
+/// Open trait for classifiers exposing hard labels and class probabilities.
 pub(open) trait Classifier {
   fn fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise Refused
   fn predict(Self, @moonvec.NDArray) -> Array[Int32] raise Refused
@@ -157,12 +168,14 @@ pub(open) trait Classifier {
 }
 
 ///|
+/// Open trait for feature transformers fitted without a target.
 pub(open) trait Transformer {
   fn fit(Self, @moonvec.NDArray) -> Self raise Refused
   fn transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise Refused
 }
 
 ///|
+/// Computes mean squared error between equal-length `y_true` and `y_pred`.
 pub fn mse(
   y_true : Array[Double],
   y_pred : Array[Double],
@@ -179,6 +192,7 @@ pub fn mse(
 }
 
 ///|
+/// Computes mean absolute error between equal-length `y_true` and `y_pred`.
 pub fn mae(
   y_true : Array[Double],
   y_pred : Array[Double],
@@ -194,6 +208,7 @@ pub fn mae(
 }
 
 ///|
+/// Computes the coefficient of determination `R²`; returns `1.0` for perfect predictions on a constant target.
 pub fn r2_score(
   y_true : Array[Double],
   y_pred : Array[Double],
@@ -227,6 +242,7 @@ pub fn r2_score(
 }
 
 ///|
+/// Computes the fraction of matching labels between `y_true` and `y_pred`.
 pub fn accuracy_score(
   y_true : Array[Int32],
   y_pred : Array[Int32],
@@ -244,6 +260,7 @@ pub fn accuracy_score(
 }
 
 ///|
+/// Splits `n` indices into `k` shuffled train/validation folds with a seeded generator (default seed `42`).
 pub fn kfold_split(
   n : Int32,
   k : Int32,
@@ -275,12 +292,14 @@ pub fn kfold_split(
 }
 
 ///|
+/// Chains a transformer with a regressor: the transformer is fitted first and its output feeds the regressor.
 pub struct Pipeline[T, R] {
   transformer : T
   regressor : R
 }
 
 ///|
+/// Creates a pipeline from an unfitted transformer and regressor.
 pub fn[T, R] Pipeline::new(transformer : T, regressor : R) -> Pipeline[T, R] {
   Pipeline::{ transformer, regressor, }
 }

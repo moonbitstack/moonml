@@ -1,10 +1,12 @@
 ///|
+/// Cross-validation result of one candidate model in an AutoRegressor run.
 pub(all) struct TrialResult {
   name : String
   cv_mse : Double
 }
 
 ///|
+/// Tabular AutoML regressor that evaluates several candidate regressors with k-fold CV and keeps the best.
 pub struct AutoRegressor {
   folds : Int32
   seed : Int32
@@ -18,6 +20,7 @@ pub struct AutoRegressor {
 }
 
 ///|
+/// Creates an AutoRegressor with `folds` folds (default `3`) and shuffle `seed` (default `42`).
 pub fn AutoRegressor::new(
   folds~ : Int32 = 3,
   seed~ : Int32 = 42,
@@ -224,6 +227,7 @@ pub fn AutoRegressor::predict(
 }
 
 ///|
+/// Cross-validation result of one candidate classifier in an AutoClassifier run.
 pub(all) struct ClfTrialResult {
   name : String
   cv_accuracy : Double
@@ -246,6 +250,7 @@ pub struct AutoClassifier {
 }
 
 ///|
+/// Creates an AutoClassifier with `folds` folds (default `3`) and shuffle `seed` (default `42`).
 pub fn AutoClassifier::new(
   folds~ : Int32 = 3,
   seed~ : Int32 = 42,

@@ -33,6 +33,7 @@ pub struct SoftmaxRegression {
 }
 
 ///|
+/// Creates an unfitted multinomial logistic classifier with L2 penalty `l2`, iteration cap and tolerance.
 pub fn SoftmaxRegression::new(
   l2~ : Double = 0.1,
   max_iter~ : Int32 = 200,
@@ -228,6 +229,7 @@ pub struct GaussianNB {
 }
 
 ///|
+/// Creates an unfitted Gaussian naive Bayes classifier with variance smoothing `var_smoothing`.
 pub fn GaussianNB::new(var_smoothing~ : Double = 1.0e-9) -> GaussianNB {
   {
     var_smoothing,

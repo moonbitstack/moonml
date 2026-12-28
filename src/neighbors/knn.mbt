@@ -1,4 +1,5 @@
 ///|
+/// Nearest-neighbour index used by k-NN estimators.
 pub(all) enum IndexBackend {
   Flat
   KdTree
@@ -76,6 +77,7 @@ fn search_index(
 }
 
 ///|
+/// K-nearest-neighbour regression backed by a `moonvec/index` structure.
 pub struct KNeighborsRegressor {
   k : Int32
   backend : IndexBackend
@@ -86,6 +88,7 @@ pub struct KNeighborsRegressor {
 }
 
 ///|
+/// Creates a k-NN regressor with `k` neighbours (default `3`), index `backend` (default `Flat`) and distance `metric` (default `L2`).
 pub fn KNeighborsRegressor::new(
   k~ : Int32 = 3,
   backend~ : IndexBackend = IndexBackend::Flat,
@@ -165,6 +168,7 @@ pub impl @spec.Regressor for KNeighborsRegressor with fn predict(self, x) {
 }
 
 ///|
+/// K-nearest-neighbour classifier using majority vote over the nearest indexed samples.
 pub struct KNeighborsClassifier {
   k : Int32
   backend : IndexBackend
@@ -175,6 +179,7 @@ pub struct KNeighborsClassifier {
 }
 
 ///|
+/// Creates a k-NN classifier with `k` neighbours (default `3`), index `backend` (default `Flat`) and distance `metric` (default `L2`).
 pub fn KNeighborsClassifier::new(
   k~ : Int32 = 3,
   backend~ : IndexBackend = IndexBackend::Flat,

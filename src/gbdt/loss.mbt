@@ -26,6 +26,7 @@ pub struct GBDTClassifier {
 }
 
 ///|
+/// Creates an unfitted gradient-boosted classifier with `n_estimators` trees, `learning_rate`, `max_depth`, `reg_lambda` and `strategy`.
 pub fn GBDTClassifier::new(
   n_estimators~ : Int32 = 20,
   learning_rate~ : Double = 0.2,

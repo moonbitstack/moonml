@@ -14,6 +14,7 @@ pub struct BoxConstrainedLinear {
 }
 
 ///|
+/// Creates an unfitted box-constrained regressor with coefficient bounds `[lb, ub]`, L2 penalty `l2`, iteration cap `max_iter` and tolerance `tol`.
 pub fn BoxConstrainedLinear::new(
   lb~ : Double = -1.0e9,
   ub~ : Double = 1.0e9,

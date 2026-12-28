@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 ///|
+/// Formal law: a train/test partition assigns each index to exactly one side.
 pub fn train_test_partition_exact(
   total : Int32,
   train_len : Int32,
@@ -16,6 +17,7 @@ pub fn train_test_partition_exact(
 }
 
 ///|
+/// Formal law: k-fold splits produce disjoint train/validation indices that cover every sample once.
 pub fn kfold_bounds_valid(
   n_samples : Int32,
   k : Int32,
@@ -27,6 +29,7 @@ pub fn kfold_bounds_valid(
 }
 
 ///|
+/// Formal law: a decision tree's depth is bounded by its configured maximum depth.
 pub fn tree_depth_bounded(
   depth : Int32,
   max_depth : Int32,
@@ -42,6 +45,7 @@ pub fn tree_depth_bounded(
 }
 
 ///|
+/// Formal law: a strictly positive ridge penalty yields a strictly positive regularised system.
 pub fn ridge_alpha_strictly_positive(
   diag : Int32,
   alpha_bps : Int32,
@@ -56,6 +60,7 @@ pub fn ridge_alpha_strictly_positive(
 }
 
 ///|
+/// Formal law: confusion-matrix cells sum to the total sample count.
 pub fn confusion_matrix_sum_exact(
   tp : Int32,
   tn : Int32,
@@ -76,6 +81,7 @@ pub fn confusion_matrix_sum_exact(
 }
 
 ///|
+/// Formal law: a stratified fold returns a non-empty fold count.
 pub fn stratified_fold_nonempty(
   n_samples : Int32,
   k : Int32,
@@ -87,6 +93,7 @@ pub fn stratified_fold_nonempty(
 }
 
 ///|
+/// Formal law: a clipped min-max feature stays inside its configured range.
 pub fn minmax_clip_bounds(
   val_milli : Int32,
   lo_milli : Int32,
@@ -105,6 +112,7 @@ pub fn minmax_clip_bounds(
 }
 
 ///|
+/// Formal law: a class index lies inside `[0, n_classes)`.
 pub fn class_index_valid(
   cls : Int32,
   n_classes : Int32,
@@ -116,6 +124,7 @@ pub fn class_index_valid(
 }
 
 ///|
+/// Formal law: a k-NN neighbourhood size lies in `[1, n_samples]`.
 pub fn knn_k_bounded(
   k : Int32,
   n_samples : Int32,

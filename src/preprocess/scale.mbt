@@ -1,4 +1,5 @@
 ///|
+/// Standardises each feature column to zero mean and unit population standard deviation; constant columns keep scale `1.0`.
 pub struct StandardScaler {
   mean : Array[Double]
   scale : Array[Double]
@@ -6,6 +7,7 @@ pub struct StandardScaler {
 }
 
 ///|
+/// Creates an unfitted standard scaler.
 pub fn StandardScaler::new() -> StandardScaler {
   StandardScaler::{ mean: [], scale: [], fitted: false, }
 }
@@ -60,6 +62,7 @@ pub fn StandardScaler::transform(
 }
 
 ///|
+/// Fits the scaler and returns both the fitted scaler and the transformed matrix.
 pub fn StandardScaler::fit_transform(
   self : StandardScaler,
   x : @moonvec.NDArray,
@@ -80,6 +83,7 @@ pub impl @spec.Transformer for StandardScaler with fn transform(self, x) {
 }
 
 ///|
+/// Maps standardised rows back to the original feature space.
 pub fn StandardScaler::inverse_transform(
   self : StandardScaler,
   x : @moonvec.NDArray,
@@ -112,6 +116,7 @@ pub struct MinMaxScaler {
 }
 
 ///|
+/// Creates an unfitted min-max scaler targeting `[min_val, max_val]`.
 pub fn MinMaxScaler::new(
   min_val~ : Double = 0.0,
   max_val~ : Double = 1.0,
@@ -184,6 +189,7 @@ pub fn MinMaxScaler::transform(
 }
 
 ///|
+/// Maps scaled rows back to the original feature range.
 pub fn MinMaxScaler::inverse_transform(
   self : MinMaxScaler,
   x : @moonvec.NDArray,
@@ -243,6 +249,7 @@ pub struct RobustScaler {
 }
 
 ///|
+/// Creates an unfitted robust scaler.
 pub fn RobustScaler::new() -> RobustScaler {
   { center: [], scale: [], fitted: false, }
 }
@@ -288,6 +295,7 @@ pub fn RobustScaler::transform(
 }
 
 ///|
+/// Maps scaled rows back using the learned median and scale.
 pub fn RobustScaler::inverse_transform(
   self : RobustScaler,
   x : @moonvec.NDArray,
@@ -329,6 +337,7 @@ pub struct PolynomialFeatures {
 }
 
 ///|
+/// Creates a polynomial feature transformer of degree `degree` with optional bias column.
 pub fn PolynomialFeatures::new(
   degree~ : Int32 = 2,
   include_bias~ : Bool = false,
@@ -405,6 +414,7 @@ pub struct MaxAbsScaler {
 }
 
 ///|
+/// Creates an unfitted max-absolute scaler.
 pub fn MaxAbsScaler::new() -> MaxAbsScaler {
   { max_abs: [], }
 }

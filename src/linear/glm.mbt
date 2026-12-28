@@ -6,6 +6,7 @@ pub struct IsotonicRegression {
 }
 
 ///|
+/// Creates an unfitted isotonic regression model.
 pub fn IsotonicRegression::new() -> IsotonicRegression {
   { xs_knots: [], ys_knots: [], }
 }
@@ -94,6 +95,7 @@ pub struct QuantileRegressor {
 }
 
 ///|
+/// Creates an unfitted quantile regressor targeting the given `quantile` level.
 pub fn QuantileRegressor::new(
   quantile~ : Double = 0.5,
 ) -> QuantileRegressor raise @spec.Refused {
@@ -162,6 +164,7 @@ pub struct TweedieRegressor {
 }
 
 ///|
+/// Creates an unfitted Tweedie GLM regressor with variance power `var_power`.
 pub fn TweedieRegressor::new(
   var_power~ : Double = 1.5,
 ) -> TweedieRegressor raise @spec.Refused {
@@ -212,6 +215,7 @@ pub struct GaussianProcessRegressor {
 }
 
 ///|
+/// Creates an unfitted Gaussian process regressor with RBF `length_scale` and observation `noise`.
 pub fn GaussianProcessRegressor::new(
   length_scale~ : Double = 1.0,
   noise~ : Double = 1.0e-5,

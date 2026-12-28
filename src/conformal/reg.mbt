@@ -59,6 +59,7 @@ pub struct ConformalizedQuantileRegressor {
 }
 
 ///|
+/// Creates a conformalized quantile regressor with miscoverage rate `alpha`.
 pub fn ConformalizedQuantileRegressor::new(
   alpha~ : Double = 0.1,
 ) -> ConformalizedQuantileRegressor raise @spec.Refused {
@@ -121,6 +122,7 @@ pub struct AdaptivePredictionSets {
 }
 
 ///|
+/// Creates an adaptive prediction-set calibrator with miscoverage rate `alpha`.
 pub fn AdaptivePredictionSets::new(
   alpha~ : Double = 0.1,
 ) -> AdaptivePredictionSets raise @spec.Refused {
@@ -212,6 +214,7 @@ pub struct AdaptiveConformalInference {
 }
 
 ///|
+/// Creates an adaptive conformal tracker with `target_alpha` and step size `gamma`.
 pub fn AdaptiveConformalInference::new(
   target_alpha~ : Double = 0.1,
   gamma~ : Double = 0.05,

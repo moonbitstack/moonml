@@ -9,6 +9,7 @@ fn sq_dist(a : Array[Double], b : Array[Double]) -> Double {
 }
 
 ///|
+/// K-means clustering with seeded k-means++ initialisation and Lloyd iterations.
 pub struct KMeans {
   k : Int32
   max_iter : Int32
@@ -20,6 +21,7 @@ pub struct KMeans {
 }
 
 ///|
+/// Creates an unfitted k-means model with `k` clusters (default `2`), `max_iter` (default `100`) and `seed` (default `42`).
 pub fn KMeans::new(
   k~ : Int32 = 2,
   max_iter~ : Int32 = 100,
@@ -161,6 +163,7 @@ pub fn KMeans::predict(
 }
 
 ///|
+/// Density-based spatial clustering of applications with noise.
 pub struct DBSCAN {
   eps : Double
   min_samples : Int32
@@ -168,6 +171,7 @@ pub struct DBSCAN {
 }
 
 ///|
+/// Creates a DBSCAN configurator with neighbourhood radius `eps` (default `0.5`) and `min_samples` (default `5`).
 pub fn DBSCAN::new(
   eps~ : Double = 0.5,
   min_samples~ : Int32 = 5,
@@ -197,6 +201,7 @@ fn region_query(
 }
 
 ///|
+/// Clusters `x` and returns labels where `-1` marks noise points.
 pub fn DBSCAN::fit_predict(self : DBSCAN, x : @moonvec.NDArray) -> Array[Int32] {
   let (n, cols, data) = @spec.to_flat_2d(x) catch { _ => return [] }
   let eps2 = self.eps * self.eps
@@ -237,6 +242,7 @@ pub fn DBSCAN::fit_predict(self : DBSCAN, x : @moonvec.NDArray) -> Array[Int32] 
 }
 
 ///|
+/// Principal component analysis fitted by covariance eigendecomposition; stores mean, components and explained variance ratios.
 pub struct PCA {
   n_components : Int32
   mean : Array[Double]
@@ -246,6 +252,7 @@ pub struct PCA {
 }
 
 ///|
+/// Creates an unfitted PCA transformer with `n_components` components (default `2`).
 pub fn PCA::new(n_components~ : Int32 = 2) -> PCA raise @spec.Refused {
   if n_components <= 0 {
     raise @spec.Refused::Param("n_components must be > 0")

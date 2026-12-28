@@ -149,6 +149,7 @@ fn eval_reg_node(
 }
 
 ///|
+/// CART regression tree with axis-aligned splits that minimise squared error.
 pub struct DecisionTreeRegressor {
   max_depth : Int32
   min_samples_split : Int32
@@ -157,6 +158,7 @@ pub struct DecisionTreeRegressor {
 }
 
 ///|
+/// Creates an unfitted regression tree with `max_depth` (default `6`) and `min_samples_split` (default `2`).
 pub fn DecisionTreeRegressor::new(
   max_depth~ : Int32 = 6,
   min_samples_split~ : Int32 = 2,
@@ -232,6 +234,7 @@ pub impl @spec.Regressor for DecisionTreeRegressor with fn predict(self, x) {
 }
 
 ///|
+/// Random forest of CART regression trees, each fitted on a bootstrap resample; predictions average the trees.
 pub struct RandomForestRegressor {
   n_estimators : Int32
   max_depth : Int32
@@ -242,6 +245,7 @@ pub struct RandomForestRegressor {
 }
 
 ///|
+/// Creates an unfitted random forest with `n_estimators` trees (default `10`), `max_depth` (default `6`) and `seed` (default `42`).
 pub fn RandomForestRegressor::new(
   n_estimators~ : Int32 = 10,
   max_depth~ : Int32 = 6,
@@ -338,6 +342,7 @@ pub impl @spec.Regressor for RandomForestRegressor with fn predict(self, x) {
 }
 
 ///|
+/// Extreme-random-trees regressor whose splits choose random thresholds among candidate feature values.
 pub struct ExtraTreesRegressor {
   n_estimators : Int32
   max_depth : Int32
@@ -348,6 +353,7 @@ pub struct ExtraTreesRegressor {
 }
 
 ///|
+/// Creates an unfitted extra-trees regressor with `n_estimators` trees (default `10`), `max_depth` (default `6`) and `seed` (default `42`).
 pub fn ExtraTreesRegressor::new(
   n_estimators~ : Int32 = 10,
   max_depth~ : Int32 = 6,
@@ -610,6 +616,7 @@ fn eval_clf_node(
 }
 
 ///|
+/// CART classification tree with axis-aligned splits and majority-vote leaf predictions.
 pub struct DecisionTreeClassifier {
   max_depth : Int32
   min_samples_split : Int32
@@ -619,6 +626,7 @@ pub struct DecisionTreeClassifier {
 }
 
 ///|
+/// Creates an unfitted classification tree with `max_depth` (default `6`) and `min_samples_split` (default `2`).
 pub fn DecisionTreeClassifier::new(
   max_depth~ : Int32 = 6,
   min_samples_split~ : Int32 = 2,
