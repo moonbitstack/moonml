@@ -1,0 +1,74 @@
+name: Docs
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: install moonbit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+
+      - name: update registry
+        run: moon update
+
+      - name: build browser engine
+        run: |
+          moon build --target js --release src/examples/browser
+          mkdir -p docs/engine
+          cp _build/js/release/build/examples/browser/browser.js docs/engine/moonml.js
+
+      - name: generate API reference and verify it is current
+        run: |
+          python3 scripts/gen_api.py
+          git diff --exit-code -- docs
+
+      - name: the code in the docs compiles
+        run: python3 scripts/check_snippets.py
+
+      - name: check the site and compiled engine
+        run: python3 scripts/check_site.py --engine docs/engine/moonml.js
+
+      - name: configure Pages
+        uses: actions/configure-pages@v6
+        with:
+          enablement: true
+
+      - name: upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-26.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
