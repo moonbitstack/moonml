@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" role="img" aria-label="moonml">
+  <defs>
+    <linearGradient id="ml-g" x1="5" y1="34" x2="35" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3f6bf5"/>
+      <stop offset="0.55" stop-color="#2f8fdc"/>
+      <stop offset="1" stop-color="#25b3a0"/>
+    </linearGradient>
+  </defs>
+  <path d="M5 28.5 H15 C20 28.5 20 11.5 25 11.5 H35" stroke="url(#ml-g)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="10.4" cy="21.3" r="2.35" stroke="url(#ml-g)" stroke-width="2" fill="none"/>
+  <circle cx="29.6" cy="21" r="2.45" fill="url(#ml-g)"/>
+</svg>

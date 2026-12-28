@@ -82,8 +82,18 @@ def check_logo():
     check(svg.lstrip().startswith("<?xml") or svg.lstrip().startswith("<svg"), "logo.svg: unexpected root")
     check('xmlns="http://www.w3.org/2000/svg"' in svg, "logo.svg: missing SVG namespace")
     check("<rect" not in svg, "logo.svg: logo should not sit inside a rectangle container")
-    check(svg.count("C") >= 3, "logo.svg: expected smooth cubic curves")
-    check("linearGradient" in svg and "circle" in svg, "logo.svg: expected gradient curve and sample-dot accents")
+    check(svg.count("C") >= 2, "logo.svg: expected smooth curved links")
+    check(svg.count("<circle") == 4, "logo.svg: expected four ring nodes")
+    check("linearGradient" in svg, "logo.svg: expected the blue-to-teal gradient")
+    for name, label in (("logo-boundary.svg", "boundary easter egg"), ("logo-graph.svg", "graph easter egg")):
+        extra = DOCS / "assets" / name
+        check(extra.exists(), f"docs/assets/{name} missing ({label})")
+        if extra.exists():
+            text = read(extra)
+            check('xmlns="http://www.w3.org/2000/svg"' in text, f"{name}: missing SVG namespace")
+            check("<rect" not in text, f"{name}: logo should not sit inside a rectangle container")
+            check("linearGradient" in text and "<circle" in text, f"{name}: expected gradient and node circles")
+            check(text != svg, f"{name}: easter egg must differ from the main mark")
 
 
 def check_common_page(name):
@@ -101,7 +111,9 @@ def check_common_page(name):
         href = icon.group(1)
         check("xmlns='http://www.w3.org/2000/svg'" in href, f"{name}: favicon data URI must carry single-quoted xmlns")
         check('"' not in href, f"{name}: favicon data URI must use single quotes internally")
+        check("url(%23ml-g)" in href, f"{name}: favicon must use the main mark")
     check("assets/logo.svg" in text, f"{name}: header logo is not wired to assets/logo.svg")
+    check(text.count("data-logo") >= 2, f"{name}: expected header and footer logos marked with data-logo")
     check(text.count('href="https://github.com/moonbitstack/moonml"') >= 2, f"{name}: expected GitHub entry links at top and bottom")
     for href in ("index.html", "guide.html", "api.html", "playground.html"):
         check(href in text, f"{name}: missing navigation target {href}")
@@ -136,6 +148,9 @@ def check_assets_js():
     check('prefers-color-scheme: dark' in js, "site.js: initial theme must follow the system preference")
     check('querySelector(".cp")' in js, "site.js: install copy feedback must target the copy label without rebuilding the button")
     check("withinPre(selection.anchorNode)" in js, "site.js: select-all inside a code block must select that block")
+    for token in ("logo-boundary.svg", "logo-graph.svg", "img[data-logo]", "dataset.logo", "FAVICON_BOUNDARY", "FAVICON_GRAPH"):
+        check(token in js, f"site.js: missing logo roll token {token}")
+    check("roll < 0.01 ? \"graph\" : roll < 0.11 ? \"boundary\" : \"main\"" in js, "site.js: logo roll must give 1% graph, 10% boundary and 89% main")
 
     api_js = read(DOCS / "assets" / "api.js")
     check("api-search" in api_js and "dataset.search" in api_js or "data-search" in api_js, "api.js: missing search filter")

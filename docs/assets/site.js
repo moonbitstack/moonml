@@ -153,6 +153,21 @@
   if (media && media.addListener) media.addListener(() => { if (!manual) applyTheme(); });
   applyTheme();
 
+  /* ---------- logo roll: one roll per page load, 1 percent graph, 10 percent boundary, 89 percent main ---------- */
+  const LOGO_BOUNDARY = "assets/logo-boundary.svg";
+  const LOGO_GRAPH = "assets/logo-graph.svg";
+  const FAVICON_BOUNDARY = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='ml-g' x1='5' y1='34' x2='35' y2='6' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%233f6bf5'/%3E%3Cstop offset='.55' stop-color='%232f8fdc'/%3E%3Cstop offset='1' stop-color='%2325b3a0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 28.5 H15 C20 28.5 20 11.5 25 11.5 H35' stroke='url(%23ml-g)' stroke-width='4.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='10.4' cy='21.3' r='2.35' stroke='url(%23ml-g)' stroke-width='2' fill='none'/%3E%3Ccircle cx='29.6' cy='21' r='2.45' fill='url(%23ml-g)'/%3E%3C/svg%3E";
+  const FAVICON_GRAPH = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='ml-g' x1='6' y1='34' x2='34' y2='6' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%233f6bf5'/%3E%3Cstop offset='.55' stop-color='%232f8fdc'/%3E%3Cstop offset='1' stop-color='%2325b3a0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M14.2 9.6 H25.2 M9.37 13.35 L8.47 18.66 M28.7 13.44 L27.9 17.8 M11.48 24.16 L27.53 30.96 M18.77 19.26 L23.37 20.68' stroke='url(%23ml-g)' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='9.6' r='4.2' fill='url(%23ml-g)'/%3E%3Ccircle cx='29.2' cy='9.6' r='4' fill='url(%23ml-g)'/%3E%3Ccircle cx='7.8' cy='22.6' r='4.4' fill='url(%23ml-g)'/%3E%3Ccircle cx='27' cy='21.8' r='4' fill='url(%23ml-g)'/%3E%3Ccircle cx='31.4' cy='32.6' r='4.4' fill='url(%23ml-g)'/%3E%3Ccircle cx='16' cy='18.4' r='2.3' stroke='url(%23ml-g)' stroke-width='2' fill='none'/%3E%3C/svg%3E";
+  const roll = Math.random();
+  const logoVariant = roll < 0.01 ? "graph" : roll < 0.11 ? "boundary" : "main";
+  root.dataset.logo = logoVariant;
+  if (logoVariant !== "main") {
+    const mark = logoVariant === "graph" ? LOGO_GRAPH : LOGO_BOUNDARY;
+    document.querySelectorAll("img[data-logo]").forEach((img) => { img.src = mark; });
+    const icon = document.querySelector('link[rel="icon"]');
+    if (icon) icon.href = logoVariant === "graph" ? FAVICON_GRAPH : FAVICON_BOUNDARY;
+  }
+
   /* ---------- in-page anchor links scroll smoothly; cross-page hashes land instantly ---------- */
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.addEventListener("click", (event) => {
