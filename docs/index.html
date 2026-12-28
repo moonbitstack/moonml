@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moonml &mdash; Classical machine learning for MoonBit</title>
+<meta name="description" content="moonml is a classical machine-learning library for MoonBit: linear and kernel models, trees, gradient boosting, nearest neighbors, clustering, conformal prediction, survival, causal inference, explainability and AutoML.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 29.5C10.5 29.5 12.5 10.5 20 10.5C27.5 10.5 29.5 29.5 36 29.5' fill='none' stroke='%232f6bf0' stroke-width='4.4' stroke-linecap='round'/%3E%3Ccircle cx='27.4' cy='15.2' r='3.1' fill='%232f6bf0'/%3E%3Ccircle cx='12.6' cy='24.8' r='2.4' fill='%2338b2ac'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/site.js" defer></script>
+<script type="module" src="assets/demo.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html" aria-label="moonml overview">
+      <img src="assets/logo.svg" alt="" width="24" height="24">
+      <span>moonml</span>
+    </a>
+    <nav class="mainnav" aria-label="Primary">
+      <a href="index.html" aria-current="page"><span>Overview</span></a>
+      <a href="guide.html"><span>Guide</span></a>
+      <a href="api.html"><span>Reference</span></a>
+      <a href="playground.html"><span>Playground</span></a>
+    </nav>
+    <div class="tools">
+      <button class="toolbtn" id="theme-button" type="button" aria-label="Toggle light or dark theme">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor" stroke="none"/></svg>
+        <span class="toolbtn__label" data-theme-label>Light</span>
+      </button>
+      <a class="repo-link" href="https://github.com/moonbitstack/moonml" target="_blank" rel="noopener" aria-label="GitHub repository">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.1-.9-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4a3.1 3.1 0 0 1 .8-2.1c-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.6v2.3c0 .2.1.5.5.4A8 8 0 0 0 8 .2z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="kicker"><i>&mdash;</i><span>Classical ML &middot; MoonBit</span></p>
+        <h1>Small models,<br><span class="soft">clearly drawn.</span></h1>
+        <p class="lead">
+          <b>moonml</b> fits linear and kernel models, CART trees, boosted ensembles, nearest neighbors, clustering, conformal prediction, survival and causal models, explainability and tabular AutoML without autodiff. Thirteen packages, four backends, one estimator contract.
+        </p>
+        <div class="cta">
+          <a class="pill" href="guide.html"><span>Read the guide</span> <span aria-hidden="true">&rarr;</span></a>
+          <a class="textlink" href="api.html">API reference</a>
+        </div>
+        <button class="install" type="button" data-copy-text="moon add moonbitstack/moonml">
+          <span class="d">$</span><span>moon add moonbitstack/moonml</span><span class="cp">Copy</span>
+        </button>
+      </div>
+
+      <figure class="demo" data-demo data-initial-algo="logistic" data-initial-dataset="clusters">
+        <div class="dhead">
+          <span>Decision surface &middot; 2 features</span>
+          <span class="m" data-demo-metric>&mdash;</span>
+        </div>
+        <div class="plot"><canvas data-demo-canvas aria-label="Decision surface; click to add samples"></canvas></div>
+        <div class="dbar">
+          <div class="algos" role="group" aria-label="Algorithm">
+            <button type="button" data-algo="ridge">Ridge</button>
+            <button type="button" data-algo="logistic">Logistic</button>
+            <button type="button" data-algo="forest">Forest</button>
+            <button type="button" data-algo="gbdt">GBDT</button>
+            <button type="button" data-algo="knn">KNN</button>
+            <button type="button" data-algo="kmeans">KMeans</button>
+          </div>
+          <div class="classes">
+            <span class="lbl">Add</span>
+            <button type="button" data-class="0"><span class="sym ring"></span><span>class 0</span></button>
+            <button type="button" data-class="1"><span class="sym cross"></span><span>class 1</span></button>
+            <button type="button" class="aux push" data-demo-reset>Reset</button>
+            <button type="button" class="aux" data-demo-clear>Clear</button>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><b><!--gen:packages-->13<!--/gen--></b><span>packages</span></div>
+      <div class="stat"><b><!--gen:api_items-->442<!--/gen--></b><span>public declarations</span></div>
+      <div class="stat"><b><!--gen:strategies-->4<!--/gen--></b><span>GBDT strategies</span></div>
+      <div class="stat"><b><!--gen:targets-->4<!--/gen--></b><span>compile targets</span></div>
+    </div>
+
+    <section class="section" id="packages">
+      <div class="sec">
+        <div class="sec-head">
+          <div class="sec-kicker" style="margin-bottom:14px">01 &mdash; Packages</div>
+          <h2>A single estimator contract, thirteen quiet packages.</h2>
+          <p>Every model implements Regressor, Classifier or Transformer, so pipelines compose from plain values.</p>
+        </div>
+        <div class="pkg-list">
+          <a class="pkg" href="api.html#pkg-moonml"><span class="n">01</span><div><h3>moonml</h3><p>Root facade: matrix, scalers, linear and kernel models, trees, GBDT, kNN, clustering, AutoML and conformal estimators.</p></div></a>
+          <a class="pkg" href="api.html#pkg-spec"><span class="n">02</span><div><h3>moonml/spec</h3><p>Refused error, NDArray helpers, estimator traits, pipelines and recipes, metrics, drift detectors, XAI and verification.</p></div></a>
+          <a class="pkg" href="api.html#pkg-preprocess"><span class="n">03</span><div><h3>moonml/preprocess</h3><p>Standard, min-max, robust, max-abs and power scalers, kNN imputation, SMOTE, target statistics and polynomial features.</p></div></a>
+          <a class="pkg" href="api.html#pkg-linear"><span class="n">04</span><div><h3>moonml/linear</h3><p>OLS, Ridge, Lasso, ElasticNet, box-constrained and GLM regressors, logistic and softmax models, naive Bayes, SVC, SVR, MLP.</p></div></a>
+          <a class="pkg" href="api.html#pkg-tree"><span class="n">05</span><div><h3>moonml/tree</h3><p>CART trees, random forests and extra trees for regression and classification, isolation forest and stacking utilities.</p></div></a>
+          <a class="pkg" href="api.html#pkg-gbdt"><span class="n">06</span><div><h3>moonml/gbdt</h3><p>GBDT regressor and classifier with Exact, Histogram, SecondOrder and Symmetric strategies, GOSS and SHAP contributions.</p></div></a>
+          <a class="pkg" href="api.html#pkg-neighbors"><span class="n">07</span><div><h3>moonml/neighbors</h3><p>KNN regression and classification, kNN graph, local outlier factor and kernel density on moonvec/index backends.</p></div></a>
+          <a class="pkg" href="api.html#pkg-cluster"><span class="n">08</span><div><h3>moonml/cluster</h3><p>KMeans, DBSCAN, GMM, agglomerative clustering, PCA, NMF, spectral clustering, silhouette and cellular automata.</p></div></a>
+          <a class="pkg" href="api.html#pkg-conformal"><span class="n">09</span><div><h3>moonml/conformal</h3><p>Split conformal regressors, conformalized quantile regression, adaptive prediction sets and empirical coverage.</p></div></a>
+          <a class="pkg" href="api.html#pkg-survival"><span class="n">10</span><div><h3>moonml/survival</h3><p>Kaplan-Meier, Nelson-Aalen, Cox, Weibull AFT, concordance index and log-rank tests.</p></div></a>
+          <a class="pkg" href="api.html#pkg-causal"><span class="n">11</span><div><h3>moonml/causal</h3><p>Double machine learning partially linear regression, T-learner CATE and the Qini coefficient.</p></div></a>
+          <a class="pkg" href="api.html#pkg-auto"><span class="n">12</span><div><h3>moonml/auto</h3><p>AutoRegressor and AutoClassifier over k-fold CV, meta-features, ensemble weights, PSO and TPE tuning.</p></div></a>
+          <a class="pkg" href="api.html#pkg-laws"><span class="n">13</span><div><h3>moonml/laws</h3><p>Machine-checked laws for k-fold bounds, ridge positivity, partitions and tree depth.</p></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="strategies">
+      <div class="sec">
+        <div class="sec-head">
+          <div class="sec-kicker" style="margin-bottom:14px">02 &mdash; Gradient boosting</div>
+          <h2>Four strategies, one ensemble.</h2>
+          <p>Regressor and classifier share one kernel; the model interface does not change.</p>
+        </div>
+        <div class="strats">
+          <div class="strat">
+            <svg viewBox="0 0 220 84" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+              <path d="M10 74 H210 M40 74 V14 M40 40 H112 M112 40 V74" opacity="0.9"/>
+              <path d="M112 40 L150 22" stroke="var(--accent)" stroke-dasharray="2 3"/>
+              <circle cx="150" cy="22" r="2.2" fill="var(--accent)" stroke="none"/>
+              <circle cx="72" cy="58" r="1.8" fill="currentColor" stroke="none"/>
+            </svg>
+            <h3>Exact</h3>
+            <p>Every candidate split is evaluated; exact gradients on small tables.</p>
+          </div>
+          <div class="strat">
+            <svg viewBox="0 0 220 84" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+              <path d="M10 74 H210" opacity="0.9"/>
+              <path d="M22 74 V44 M40 74 V26 M58 74 V54 M76 74 V18 M94 74 V40 M112 74 V30 M130 74 V58 M148 74 V24 M166 74 V46 M184 74 V34 M200 74 V62"/>
+              <path d="M130 12 V74" stroke="var(--accent)" stroke-dasharray="2 3"/>
+            </svg>
+            <h3>Histogram</h3>
+            <p>Features are binned once; splits come from histogram differences.</p>
+          </div>
+          <div class="strat">
+            <svg viewBox="0 0 220 84" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+              <path d="M14 70 H206 M110 70 V12" opacity="0.9"/>
+              <path d="M28 66 C 62 64, 76 18, 110 18 C 144 18, 158 64, 192 66"/>
+              <path d="M78 68 C 92 46, 116 36, 154 26" stroke="var(--accent)" stroke-dasharray="2 3"/>
+              <circle cx="110" cy="18" r="2.4" fill="var(--accent)" stroke="none"/>
+            </svg>
+            <h3>Second order</h3>
+            <p>Gradient and diagonal Hessian give Newton-style leaf values.</p>
+          </div>
+          <div class="strat">
+            <svg viewBox="0 0 220 84" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+              <path d="M110 14 V34 M110 34 L64 52 M110 34 L156 52 M64 52 L42 70 M64 52 L86 70 M156 52 L134 70 M156 52 L178 70" opacity="0.9"/>
+              <circle cx="110" cy="14" r="2.4" fill="var(--accent)" stroke="none"/>
+              <circle cx="42" cy="70" r="1.8" fill="currentColor" stroke="none"/><circle cx="86" cy="70" r="1.8" fill="currentColor" stroke="none"/>
+              <circle cx="134" cy="70" r="1.8" fill="currentColor" stroke="none"/><circle cx="178" cy="70" r="1.8" fill="currentColor" stroke="none"/>
+            </svg>
+            <h3>Symmetric</h3>
+            <p>One split per level, identical structure across every tree.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="listing">
+      <div class="sec">
+        <div class="sec-head">
+          <div class="sec-kicker" style="margin-bottom:14px">03 &mdash; Listing</div>
+          <h2>Build, fit, predict.</h2>
+          <p>Inputs are NDArray matrices; invalid shapes and unfitted models raise one Refused error.</p>
+        </div>
+        <div class="code-wrap">
+          <div class="code-copy">
+            <p>
+              <b>Every estimator follows the same two verbs.</b> The root package exports the common ones as short functions, so the first model fits in ten lines.
+            </p>
+            <div class="kv">
+              <div><span>errors</span><b>Refused</b></div>
+              <div><span>matrix</span><b>@moonml.matrix</b></div>
+              <div><span>target</span><b>Array[Double]</b></div>
+              <div><span>backends</span><b>wasm &middot; wasm-gc &middot; js &middot; native</b></div>
+            </div>
+          </div>
+          <div class="code">
+            <div class="code-head"><span class="file">listing.mbt</span><button type="button" data-copy-code>Copy</button></div>
+<pre class="code" data-lang="mbt">// Fit a ridge regression on four points.
+test {
+  let x = @moonml.matrix([
+    [1.0, 2.0], [2.0, 1.0], [3.0, 4.0], [4.0, 3.0],
+  ])
+  let y : Array[Double] = [5.2, 4.9, 11.1, 10.8]
+  let model = @moonml.ridge(alpha=1.0).fit(x, y)
+  let pred = model.predict(@moonml.matrix([[2.5, 3.5]]))
+  assert_true(pred.length() == 1)
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="foot">
+    <div>
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="24" height="24"><span>moonml</span></a>
+      <p>Classical machine learning for MoonBit. Linear models, trees, boosting, neighbors, clustering and AutoML.</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <a href="index.html">Overview</a>
+      <a href="guide.html">Progressive guide</a>
+      <a href="api.html">API reference</a>
+      <a href="playground.html">Playground</a>
+    </div>
+    <div>
+      <h4>Package</h4>
+      <a href="https://github.com/moonbitstack/moonml" target="_blank" rel="noopener">github.com/moonbitstack/moonml</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/moonml" target="_blank" rel="noopener">mooncakes.io package</a>
+    </div>
+  </div>
+  <div class="end">
+    <span>moonml &middot; <!--gen:version-->0.3.2<!--/gen--></span>
+    <span>wasm &middot; wasm-gc &middot; js &middot; native</span>
+  </div>
+</footer>
+</body>
+</html>

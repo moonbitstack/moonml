@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moonml &mdash; Guide</title>
+<meta name="description" content="A progressive guide to moonml: linear models, trees, GBDT, neighbors, clustering, pipelines, AutoML, conformal, survival, causal and refused errors.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 29.5C10.5 29.5 12.5 10.5 20 10.5C27.5 10.5 29.5 29.5 36 29.5' fill='none' stroke='%232f6bf0' stroke-width='4.4' stroke-linecap='round'/%3E%3Ccircle cx='27.4' cy='15.2' r='3.1' fill='%232f6bf0'/%3E%3Ccircle cx='12.6' cy='24.8' r='2.4' fill='%2338b2ac'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html" aria-label="moonml overview">
+      <img src="assets/logo.svg" alt="" width="24" height="24">
+      <span>moonml</span>
+    </a>
+    <nav class="mainnav" aria-label="Primary">
+      <a href="index.html">Overview</a>
+      <a href="guide.html" aria-current="page">Guide</a>
+      <a href="api.html">Reference</a>
+      <a href="playground.html">Playground</a>
+    </nav>
+    <div class="tools">
+      <button class="toolbtn" id="theme-button" type="button" aria-label="Toggle light or dark theme">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor" stroke="none"/></svg>
+        <span class="toolbtn__label" data-theme-label>Light</span>
+      </button>
+      <a class="repo-link" href="https://github.com/moonbitstack/moonml" target="_blank" rel="noopener" aria-label="GitHub repository">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.1-.9-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4a3.1 3.1 0 0 1 .8-2.1c-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.6v2.3c0 .2.1.5.5.4A8 8 0 0 0 8 .2z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="kicker"><i>&mdash;</i>Guide</p>
+      <h1>From a first line to model selection.</h1>
+      <p>Thirteen progressive steps, each compiled against this library with its real output. Start with one ridge fit, then walk through linear models, trees, boosting, neighbors, clustering, pipelines, AutoML, conformal intervals, survival, causal effects and refused errors.</p>
+    </header>
+    <div class="guide-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">Contents</p>
+      <a href="#first-fit">01 — Setup</a>
+      <a href="#metrics">02 — Metrics</a>
+      <a href="#linear">03 — Linear family</a>
+      <a href="#trees">04 — Trees</a>
+      <a href="#gbdt">05 — Gradient boosting</a>
+      <a href="#classify">06 — Classification</a>
+      <a href="#neighbors">07 — Neighbors</a>
+      <a href="#cluster">08 — Clustering</a>
+      <a href="#pipeline">09 — Pipeline</a>
+      <a href="#automl">10 — AutoML</a>
+      <a href="#conformal">11 — Conformal</a>
+      <a href="#survival">12 — Survival & causal</a>
+      <a href="#errors">13 — Errors</a>
+      </aside>
+      <div class="guide-body">
+      <section class="step" id="first-fit">
+        <p class="step-kicker">01 — Setup</p>
+        <h2>Install and fit a line</h2>
+        <p>Add the package, build a feature matrix with <code>@moonml.matrix</code>, then call <code>fit</code> and <code>predict</code>. Every estimator in the library follows this same two-verb shape.</p>
+        <div class="code">
+          <div class="code-head"><span class="file">guide-01.mbt</span><button type="button" data-copy-code>Copy</button></div>
+<pre class="code" data-lang="mbt">let gx = @moonml.matrix([
+  [1.0, 2.0], [2.0, 1.0], [3.0, 4.0], [4.0, 3.0],
+  [5.0, 6.0], [6.0, 5.0], [7.0, 8.0], [8.0, 7.0],
+])
+let gy : Array[Double] = [5.2, 4.9, 11.1, 10.8, 17.3, 16.9, 23.0, 22.8]
+let gxq = @moonml.matrix([[2.5, 3.5], [7.5, 6.5]])
+let gmodel = @moonml.ridge(alpha=1.0).fit(gx, gy)
+let gpred = gmodel.predict(gxq)
+println(&quot;predictions: &quot; + gpred[0].to_string() + &quot;, &quot; + gpred[1].to_string())
+println(&quot;train r2: &quot; + @spec.r2_score(gy, gmodel.predict(gx)).to_string())</pre>
+          <div class="output"><span class="olabel">Output</span>predictions: 9.69777777777778, 21.250370370370366
+train r2: 0.9996844931600594</div>
+        </div>
+      </section>
+      <section class="step" id="metrics">
+        <p class="step-kicker">02 — Metrics</p>
+        <h2>Read the error</h2>
+        <p>Metrics live in <code>moonml/spec</code> and take plain arrays: <code>mse</code>, <code>mae</code> and <code>r2_score</code> for regression, <code>accuracy_score</code> for labels.</p>
+        <div class="code">
+          <div class="code-head"><span class="file">guide-02.mbt</span><button type="button" data-copy-code>Copy</button></div>
+<pre class="code" data-lang="mbt">let gtrain = gmodel.predict(gx)
+println(&quot;mse: &quot; + @spec.mse(gy, gtrain).to_string())
+println(&quot;mae: &quot; + @spec.mae(gy, gtrain).to_string())
+println(&quot;r2:  &quot; + @spec.r2_score(gy, gtrain).to_string())</pre>
+          <div class="output"><span class="olabel">Output</span>mse: 0.014065294924554137
+mae: 0.10370370370370363
+r2:  0.9996844931600594</div>
+        </div>
+      </section>
+      <section class="step" id="linear">
+        <p class="step-kicker">03 — Linear family</p>
+        <h2>Regularised linear models</h2>
+        <p><code>Ridge</code> is the L2 baseline. <code>Lasso</code> and <code>ElasticNet</code> add an L1 sparsity penalty, while <code>BoxConstrainedLinear</code> bounds each coefficient with <code>[lb, ub]</code> and solves with L-BFGS.</p>
+        <div class="code">
+          <div class="code-head"><span class="file">guide-03.mbt</span><button type="button" data-copy-code>Copy</button></div>
+<pre class="code" data-lang="mbt">let lasso_model = @moonml.lasso(alpha=0.1).fit(gx, gy)
+let enet_model = @linear.ElasticNet::new(alpha=0.1, l1_ratio=0.5).fit(gx, gy)
+let box_model = @linear.BoxConstrainedLinear::new(lb=0.0, ub=10.0, l2=0.01).fit(gx, gy)
+println(&quot;lasso coef: &quot; + lasso_model.coef[0].to_string() + &quot;, &quot; + lasso_model.coef[1].to_string())
+println(&quot;elastic net coef: &quot; + enet_model.coef[0].to_string() + &quot;, &quot; + enet_model.coef[1].to_string())
+println(&quot;box coef: &quot; + box_model.coef[0].to_string() + &quot;, &quot; + box_model.coef[1].to_string())</pre>
+          <div class="output"><span class="olabel">Output</span>lasso coef: 1.332500000404515, 1.63249999963401
+elastic net coef: 1.343735866478223, 1.616463138533668
+box coef: 1.3439501674808423, 1.638067814541688</div>
+        </div>
+      </section>
+      <section class="step" id="trees">
+        <p class="step-kicker">04 — Trees</p>
+        <h2>CART trees and forests</h2>
+        <p><code>DecisionTreeRegressor</code> is the single CART tree; <code>RandomForestRegressor</code> averages bootstrap trees and <code>ExtraTreesRegressor</code> randomises split thresholds.</p>
+        <div class="code">
+          <div class="code-head"><span class="file">guide-04.mbt</span><button type="button" data-copy-code>Copy</button></div>
+<pre class="code" data-lang="mbt">let tree_model = @moonml.decision_tree(max_depth=3).fit(gx, gy)
+let forest_model = @tree.RandomForestRegressor::new(n_estimators=16, max_depth=3, seed=42).fit(gx, gy)
+let extra_model = @tree.ExtraTreesRegressor::new(n_estimators=16, max_depth=3, seed=7).fit(gx, gy)
+println(&quot;tree r2: &quot; + @spec.r2_score(gy, tree_model.predict(gx)).to_string())
+println(&quot;forest r2: &quot; + @spec.r2_score(gy, forest_model.predict(gx)).to_string())
+println(&quot;extra trees r2: &quot; + @spec.r2_score(gy, extra_model.predict(gx)).to_string())</pre>
+          <div class="output"><span class="olabel">Output</span>tree r2: 1
+forest r2: 0.9684259030464895
+extra trees r2: 0.9975974401123449</div>
+        </div>
+      </section>
+      <section class="step" id="gbdt">
+        <p class="step-kicker">05 — Gradient boosting</p>
+        <h2>Four boosting strategies</h2>
+        <p><code>GBDT</code> shares one boosting kernel; <code>BoostStrategy</code> selects how splits and leaf values are computed: <code>Exact</code>, <code>Histogram</code>, <code>SecondOrder</code> or <code>Symmetric</code>.</p>
+        <div class="code">
+          <div class="code-head"><span class="file">guide-05.mbt</span><button type="button" data-copy-code>Copy</button></div>
+<pre class="code" data-lang="mbt">let g_exact = @gbdt.GBDT::new(n_estimators=30, learning_rate=0.1, max_depth=2, strategy=@gbdt.BoostStrategy::Exact).fit(gx, gy)
+let g_hist = @gbdt.GBDT::new(n_estimators=30, learning_rate=0.1, max_depth=2, strategy=@gbdt.BoostStrategy::Histogram).fit(gx, gy)
+let g_second = @gbdt.GBDT::new(n_estimators=30, learning_rate=0.1, max_depth=2, strategy=@gbdt.BoostStrategy::SecondOrder).fit(gx, gy)
+let g_sym = @gbdt.GBDT::new(n_estimators=30, learning_rate=0.1, max_depth=2, strategy=@gbdt.BoostStrategy::Symmetric).fit(gx, gy)
+println(&quot;exact r2: &quot; + @spec.r2_score(gy, g_exact.predict(gx)).to_string())
+println(&quot;histogram r2: &quot; + @spec.r2_score(gy, g_hist.predict(gx)).to_string())
+println(&quot;second order r2: &quot; + @spec.r2_score(gy, g_second.predict(gx)).to_string())
+println(&quot;symmetric r2: &quot; + @spec.r2_score(gy, g_sym.predict(gx)).to_string())</pre>
+          <div class="output"><span class="olabel">Output</span>exact r2: 0.9978778445572433
+histogram r2: 0.9978778445572433
+second order r2: 0.9837144843742645
+symmetric r2: 0.9798849575654265</div>
+        </div>
+      </section>
+      <section class="step" id="classify">
+        <p class="step-kicker">06 — Classification</p>
+        <h2>Logistic regression and trees on labels</h2>
+        <p>Classifiers take <code>Array[Int32]</code> labels. <code>LogisticRegression</code> exposes <code>predict_proba</code> as an <code>n × 2</code> matrix, and <code>DecisionTreeClassifier</code> votes at its leaves.</p>
+        <div class="code">
+          <div class="code-head"><span class="file">guide-06.mbt</span><button type="button" data-copy-code>Copy</button></div>
+<pre class="code" data-lang="mbt">let cx = @moonml.matrix([
+  [-2.0, -1.5], [-1.8, -2.1], [-1.2, -0.8], [-0.9, -1.3],
+  [1.5, 1.8], [2.1, 1.4], [1.1, 0.9], [1.7, 2.2],
+])
+let cy : Array[Int32] = [0, 0, 0, 0, 1, 1, 1, 1]
+let cq = @moonml.matrix([[-1.5, -1.2], [1.6, 1.5]])
+let logit = @moonml.logistic(c=10.0).fit(cx, cy)
+let logit_pred = logit.predict(cq)
+let proba = logit.predict_proba(cq)
+println(&quot;logistic labels: &quot; + logit_pred[0].to_string() + &quot;, &quot; + logit_pred[1].to_string())
+println(&quot;P(y=1): &quot; + @spec.get2d(proba, 0, 1).to_string() + &quot;, &quot; + @spec.get2d(proba, 1, 1).to_string())
+let tree_clf = @tree.DecisionTreeClassifier::new(max_depth=3).fit(cx, cy)
+println(&quot;tree accuracy: &quot; + @spec.accuracy_score(cy, tree_clf.predict(cx)).to_string())
+let knn_clf = @neighbors.KNeighborsClassifier::new(k=3).fit(cx, cy)
+let knn_lbl = knn_clf.predict(cq)
+println(&quot;knn labels: &quot; + knn_lbl[0].to_string() + &quot;, &quot; + knn_lbl[1].to_string())</pre>
+          <div class="output"><span class="olabel">Output</span>logistic labels: 0, 1
+P(y=1): 0.012193322088796104, 0.990011674626138
+tree accuracy: 1
+knn labels: 0, 1</div>
+        </div>
+      </section>
+      <section class="step" id="neighbors">
+        <p class="step-kicker">07 — Neighbors</p>
+        <h2>Nearest neighbors behind an index</h2>
+        <p>Both k-NN estimators build a <code>moonvec/index</code> structure. Pick a <code>backend</code> with <code>IndexBackend</code> — <code>Flat</code>, <code>KdTree</code>, <code>Hnsw</code> or <code>IvfPq</code> — and a distance via <code>Metric</code>.</p>
+        <div class="code">
+          <div class="code-head"><span class="file">guide-07.mbt</span><button type="button" data-copy-code>Copy</button></div>
+<pre class="code" data-lang="mbt">let knn_flat = @moonml.knn_regressor(k=3).fit(gx, gy)
+let knn_kd = @neighbors.KNeighborsRegressor::new(k=3, backend=@neighbors.IndexBackend::KdTree).fit(gx, gy)
+let flat_pred = knn_flat.predict(gxq)
+let kd_pred = knn_kd.predict(gxq)
+println(&quot;flat predictions: &quot; + flat_pred[0].to_string() + &quot;, &quot; + flat_pred[1].to_string())
+println(&quot;kd predictions: &quot; + kd_pred[0].to_string() + &quot;, &quot; + kd_pred[1].to_string())</pre>
+          <div class="output"><span class="olabel">Output</span>flat predictions: 9.033333333333333, 20.9
+kd predictions: 9.033333333333333, 20.9</div>
+        </div>
+      </section>
+      <section class="step" id="cluster">
+        <p class="step-kicker">08 — Clustering</p>
+        <h2>Clusters, PCA and a cellular automaton</h2>
+        <p><code>KMeans</code> stores centroids, labels and inertia. <code>DBSCAN</code> marks noise as <code>-1</code>, <code>PCA</code> stores explained variance ratios, and <code>ca_step_1d</code> advances a cyclic Wolfram elementary cellular automaton.</p>
+        <div class="code">
+          <div class="code-head"><span class="file">guide-08.mbt</span><button type="button" data-copy-code>Copy</button></div>
+<pre class="code" data-lang="mbt">let ux = @moonml.matrix([
+  [0.0, 0.1], [0.2, -0.1], [-0.1, 0.2], [0.1, -0.2],
+  [5.0, 5.1], [5.2, 4.9], [4.9, 5.2], [5.1, 4.8],
+])
+let km = @moonml.kmeans(k=2).fit(ux)
+println(&quot;kmeans inertia: &quot; + km.inertia.to_string())
+println(&quot;kmeans labels: &quot; + km.labels[0].to_string() + &quot; / &quot; + km.labels[4].to_string())
+let db = @cluster.DBSCAN::new(eps=1.0, min_samples=2).fit_predict(ux)
+println(&quot;dbscan labels: &quot; + db[0].to_string() + &quot; / &quot; + db[4].to_string())
+let pca = @moonml.pca(n_components=1).fit(gx)
+println(&quot;pca variance ratio: &quot; + pca.explained_variance_ratio[0].to_string())
+let projected = pca.transform(gx)
+let shp = @spec.shape2d(projected)
+println(&quot;projected shape: &quot; + shp.0.to_string() + &quot; x &quot; + shp.1.to_string())
+let next_ca = @cluster.ca_step_1d([0, 0, 1, 0, 0], 30)
+println(&quot;ca step: &quot; + next_ca[0].to_string() + next_ca[1].to_string() + next_ca[2].to_string() + next_ca[3].to_string() + next_ca[4].to_string())</pre>
+          <div class="output"><span class="olabel">Output</span>kmeans inertia: 0.2999999999999999
+kmeans labels: 1 / 0
+dbscan labels: 0 / 1
+pca variance ratio: 0.9523809523809524
+projected shape: 8 x 1
+ca step: 01110</div>
+        </div>
+      </section>
+      <section class="step" id="pipeline">
+        <p class="step-kicker">09 — Pipeline</p>
+        <h2>Preprocessing, pipelines and folds</h2>
+        <p><code>StandardScaler</code> exposes <code>fit</code>, <code>transform</code> and <code>fit_transform</code>. A <code>Pipeline</code> fits the transformer first and passes its output to the regressor; <code>kfold_split</code> shuffles an index split with a seed.</p>
+        <div class="code">
+          <div class="code-head"><span class="file">guide-09.mbt</span><button type="button" data-copy-code>Copy</button></div>
+<pre class="code" data-lang="mbt">let sx = @moonml.matrix([
+  [10.0, 1.0], [20.0, 2.0], [30.0, 3.0],
+  [40.0, 4.0], [50.0, 5.0], [60.0, 6.0],
+])
+let sy : Array[Double] = [11.0, 22.0, 33.0, 44.0, 55.0, 66.0]
+let pipe = @spec.Pipeline::new(@moonml.standard_scaler(), @moonml.ridge(alpha=1.0)).fit(sx, sy)
+println(&quot;pipeline r2: &quot; + @spec.r2_score(sy, pipe.predict(sx)).to_string())
+let (scaler, scaled) = @moonml.standard_scaler().fit_transform(sx)
+println(&quot;scaler mean0: &quot; + scaler.mean[0].to_string())
+println(&quot;scaled mean0: &quot; + @spec.get2d(scaled, 0, 0).to_string())
+let folds = @spec.kfold_split(6, 3, seed=7)
+let first = folds[0]
+println(&quot;folds: &quot; + folds.length().to_string() + &quot;, train0: &quot; + first.0.length().to_string() + &quot;, val0: &quot; + first.1.length().to_string())</pre>
+          <div class="output"><span class="olabel">Output</span>pipeline r2: 0.9940828402366864
+scaler mean0: 35
+scaled mean0: -1.4638501094227996
+folds: 3, train0: 4, val0: 2</div>
+        </div>
+      </section>
+      <section class="step" id="automl">
+        <p class="step-kicker">10 — AutoML</p>
+        <h2>Model selection and PSO tuning</h2>
+        <p><code>AutoRegressor</code> evaluates several candidates with k-fold cross-validation and keeps the best. <code>tune_ridge_pso</code> searches log10 <code>alpha</code> with particle swarm optimisation over CV MSE.</p>
+        <div class="code">
+          <div class="code-head"><span class="file">guide-10.mbt</span><button type="button" data-copy-code>Copy</button></div>
+<pre class="code" data-lang="mbt">let auto = @moonml.auto_regressor(folds=3).fit(gx, gy)
+println(&quot;auto best: &quot; + auto.best_name + &quot;, cv mse: &quot; + auto.best_cv_mse.to_string())
+println(&quot;trials: &quot; + auto.trials.length().to_string())
+for trial in auto.trials {
+  println(&quot;  &quot; + trial.name + &quot;: &quot; + trial.cv_mse.to_string())
+}
+let tuned = @auto.tune_ridge_pso(gx, gy, alpha_max=10.0, folds=3, n_particles=8, max_iter=10)
+println(&quot;pso alpha: &quot; + tuned.best_alpha.to_string() + &quot;, cv mse: &quot; + tuned.best_cv_mse.to_string())</pre>
+          <div class="output"><span class="olabel">Output</span>auto best: ridge_0.1, cv mse: 0.019730097119092432
+trials: 5
+  ridge_0.1: 0.019730097119092432
+  ridge_1.0: 0.04454666546895652
+  lasso_0.1: 0.020093978269272037
+  rf_10: 16.06293888888888
+  gbdt_20: 21.597250767642596
+pso alpha: 0.28341582474796023, cv mse: 0.017810171799725927</div>
+        </div>
+      </section>
+      <section class="step" id="conformal">
+        <p class="step-kicker">11 — Conformal</p>
+        <h2>Distribution-free intervals</h2>
+        <p><code>SplitConformalRegressor</code> calibrates a residual quantile on held-out predictions and returns prediction intervals with finite-sample coverage. <code>AdaptiveConformalInference</code> updates the miscoverage level online.</p>
+        <div class="code">
+          <div class="code-head"><span class="file">guide-11.mbt</span><button type="button" data-copy-code>Copy</button></div>
+<pre class="code" data-lang="mbt">let cal_true : Array[Double] = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0]
+let cal_pred : Array[Double] = [1.1, 1.9, 3.2, 3.8, 5.1, 5.9, 7.2, 7.8, 9.1, 9.9]
+let sc = @conformal.SplitConformalRegressor::new(alpha=0.2).calibrate(cal_true[:], cal_pred[:])
+let ivs = sc.predict_interval(cal_pred[:])
+println(&quot;conformal q_hat: &quot; + sc.q_hat.to_string())
+println(&quot;empirical coverage: &quot; + @conformal.empirical_coverage(cal_true[:], ivs).to_string())
+let aci = @conformal.AdaptiveConformalInference::new(target_alpha=0.1, gamma=0.05)
+println(&quot;adaptive alpha: &quot; + aci.update(false).to_string())</pre>
+          <div class="output"><span class="olabel">Output</span>conformal q_hat: 0.20000000000000018
+empirical coverage: 1
+adaptive alpha: 0.055</div>
+        </div>
+      </section>
+      <section class="step" id="survival">
+        <p class="step-kicker">12 — Survival & causal</p>
+        <h2>Survival curves and causal effects</h2>
+        <p><code>moonml/survival</code> fits Kaplan-Meier, Nelson-Aalen, Cox and Weibull AFT models; <code>moonml/causal</code> estimates treatment effects with double machine learning, T-learners and uplift metrics.</p>
+        <div class="code">
+          <div class="code-head"><span class="file">guide-12.mbt</span><button type="button" data-copy-code>Copy</button></div>
+<pre class="code" data-lang="mbt">let st : Array[Double] = [10.0, 12.0, 15.0, 18.0, 2.0, 3.0, 4.0, 5.0]
+let se : Array[Bool] = [true, true, false, true, true, true, true, true]
+let km = @survival.fit_kaplan_meier(st[:], se[:])
+println(&quot;km points: &quot; + km.survival.length().to_string())
+let sx_surv = @spec.matrix_from_rows([[0.0], [0.0], [0.0], [0.0], [1.0], [1.0], [1.0], [1.0]])
+let cox = @survival.fit_cox(sx_surv, st[:], se[:])
+println(&quot;cox param: &quot; + cox.params[0].to_string())
+let c_rows : Array[Array[Double]] = []
+let ct : Array[Double] = []
+let cy : Array[Double] = []
+for i = 0; i &lt; 20; i = i + 1 {
+  let xv = i.to_double() * 0.2
+  let noise = if i % 2 == 0 { 0.5 } else { -0.5 }
+  let tv = 0.8 * xv + noise
+  c_rows.push([xv])
+  ct.push(tv)
+  cy.push(3.0 * tv + 2.0 * xv)
+}
+let dml = @causal.double_ml_plr(@spec.matrix_from_rows(c_rows), ct, cy, n_splits=4, alpha=0.01)
+println(&quot;causal ate: &quot; + dml.ate.to_string())</pre>
+          <div class="output"><span class="olabel">Output</span>km points: 7
+cox param: 28.381078756118587
+causal ate: 3.000061167815613</div>
+        </div>
+      </section>
+      <section class="step" id="errors">
+        <p class="step-kicker">13 — Errors</p>
+        <h2>When a call is refused</h2>
+        <p>Invalid shapes, bad parameters and unfitted models all raise <code>Refused</code> with a variant: <code>Shape</code>, <code>Param</code>, <code>NotFitted</code>, <code>Convergence</code> or <code>Data</code>. The <code>laws</code> package carries executable statements checked by the proof pipeline.</p>
+        <div class="code">
+          <div class="code-head"><span class="file">guide-13.mbt</span><button type="button" data-copy-code>Copy</button></div>
+<pre class="code" data-lang="mbt">let bad_score : Result[Double, @spec.Refused] = Ok(@spec.r2_score([1.0, 2.0], [1.0])) catch { e =&gt; Err(e) }
+match bad_score {
+  Ok(v) =&gt; println(&quot;unexpected: &quot; + v.to_string())
+  Err(@spec.Refused::Shape(msg)) =&gt; println(&quot;Refused::Shape: &quot; + msg)
+  Err(_) =&gt; println(&quot;other refusal&quot;)
+}
+let bad_param : Result[Double, @spec.Refused] = Ok({
+  let _ = @moonml.ridge(alpha=-1.0)
+  0.0
+}) catch { e =&gt; Err(e) }
+match bad_param {
+  Ok(_) =&gt; println(&quot;unexpected: negative alpha accepted&quot;)
+  Err(@spec.Refused::Param(msg)) =&gt; println(&quot;Refused::Param: &quot; + msg)
+  Err(_) =&gt; println(&quot;other refusal&quot;)
+}
+println(&quot;kfold law value: &quot; + @laws.kfold_bounds_valid(8, 4).to_string())</pre>
+          <div class="output"><span class="olabel">Output</span>Refused::Shape: length mismatch in r2_score
+Refused::Param: Ridge alpha must be &gt;= 0
+kfold law value: 2</div>
+        </div>
+      </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="foot">
+    <div>
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="24" height="24"><span>moonml</span></a>
+      <p>Classical machine learning for MoonBit. Linear models, trees, boosting, neighbors, clustering and AutoML.</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <a href="index.html">Overview</a>
+      <a href="guide.html">Progressive guide</a>
+      <a href="api.html">API reference</a>
+      <a href="playground.html">Playground</a>
+    </div>
+    <div>
+      <h4>Package</h4>
+      <a href="https://github.com/moonbitstack/moonml" target="_blank" rel="noopener">github.com/moonbitstack/moonml</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/moonml" target="_blank" rel="noopener">mooncakes.io package</a>
+    </div>
+  </div>
+  <div class="end">
+    <span>moonml &middot; <!--gen:version-->0.3.2<!--/gen--></span>
+    <span>wasm &middot; wasm-gc &middot; js &middot; native</span>
+  </div>
+</footer>
+</body>
+</html>
