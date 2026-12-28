@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>moonml &mdash; Playground</title>
 <meta name="description" content="Interactive decision surface: draw samples, switch estimators and watch moonml train in the browser.">
+<meta name="theme-color" content="#f8f9fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 29.5C10.5 29.5 12.5 10.5 20 10.5C27.5 10.5 29.5 29.5 36 29.5' fill='none' stroke='%232f6bf0' stroke-width='4.4' stroke-linecap='round'/%3E%3Ccircle cx='27.4' cy='15.2' r='3.1' fill='%232f6bf0'/%3E%3Ccircle cx='12.6' cy='24.8' r='2.4' fill='%2338b2ac'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,7 +52,7 @@
       </p>
     </header>
 
-    <div class="lab-layout" data-demo data-initial-algo="gbdt" data-initial-dataset="clusters">
+    <div class="lab-layout" data-demo data-initial-algo="gbdt" data-initial-dataset="xor">
       <div class="lab-main">
         <figure class="demo demo--wide">
           <div class="dhead">
@@ -75,6 +77,7 @@
               <button type="button" class="aux" data-demo-clear>Clear</button>
             </div>
           </div>
+          <figcaption class="dhint">Click the plane to add a sample &middot; Shift-click removes the nearest one</figcaption>
         </figure>
         <p class="engine-note">
           Engine: moonml compiled through src/examples/browser to docs/engine/moonml.js; every grid cell is predicted by the MoonBit model, and JavaScript only draws the canvas and handles input.
@@ -85,16 +88,16 @@
         <div class="lab-block">
           <h3>Dataset</h3>
           <div class="presets" role="group" aria-label="Dataset presets">
-            <button type="button" data-dataset="clusters">Clusters</button>
-            <button type="button" data-dataset="overlap">Overlap</button>
-            <button type="button" data-dataset="diagonal">Diagonal</button>
             <button type="button" data-dataset="xor">XOR</button>
+            <button type="button" data-dataset="clusters">Clusters</button>
+            <button type="button" data-dataset="diagonal">Diagonal</button>
+            <button type="button" data-dataset="overlap">Overlap</button>
             <button type="button" data-dataset="rings">Rings</button>
           </div>
         </div>
 
         <div class="lab-block">
-          <h3>Neighbourhood</h3>
+          <h3>Neighborhood</h3>
           <div class="lab-range">
             <label for="knn-k">KNN k</label>
             <input id="knn-k" type="range" min="1" max="11" step="2" value="5" data-demo-k>
@@ -143,7 +146,7 @@
   <div class="foot">
     <div>
       <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="24" height="24"><span>moonml</span></a>
-      <p>Classical machine learning for MoonBit. Linear models, trees, boosting, neighbors, clustering and AutoML.</p>
+      <p>Classical machine learning for MoonBit: linear and kernel models, trees, boosting, neighbors, clustering, conformal intervals, survival and AutoML.</p>
     </div>
     <div>
       <h4>Pages</h4>

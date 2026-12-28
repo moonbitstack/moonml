@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>moonml &mdash; API reference</title>
 <meta name="description" content="Complete API reference for moonml: every public type, function, method and trait across all packages.">
+<meta name="theme-color" content="#f8f9fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 29.5C10.5 29.5 12.5 10.5 20 10.5C27.5 10.5 29.5 29.5 36 29.5' fill='none' stroke='%232f6bf0' stroke-width='4.4' stroke-linecap='round'/%3E%3Ccircle cx='27.4' cy='15.2' r='3.1' fill='%232f6bf0'/%3E%3Ccircle cx='12.6' cy='24.8' r='2.4' fill='%2338b2ac'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,7 +50,10 @@
     </header>
     <div class="api-layout">
       <aside class="api-side" aria-label="API navigation">
-        <input class="api-search" id="api-search" type="search" placeholder="Filter API&hellip;" aria-label="Filter API" autocomplete="off" spellcheck="false">
+        <div class="api-search-wrap">
+          <input class="api-search" id="api-search" type="search" placeholder="Filter API&hellip;" aria-label="Filter API" autocomplete="off" spellcheck="false">
+          <span class="api-kbd" aria-hidden="true">/</span>
+        </div>
         <p class="api-count" id="api-shown">442 / 442</p>
         <p class="side-label">Packages</p>
         <nav class="api-nav">
@@ -74,7 +79,7 @@
 <h2>moonml (root)</h2>
 <p>Root facade re-exporting the core estimators and constructors.</p>
 </div>
-<h3 class="side-label" style="margin-top:26px">Values</h3>
+<h3 class="api-group">Values</h3>
 <article class="api-item api-item--function" id="api-moonml-agglomerative" data-search="moonml fn agglomerative pub fn agglomerative(n_clusters? : int32, linkage? : @cluster.linkage) -&gt; @cluster.agglomerativeclustering raise @spec.refused creates an `agglomerativeclustering` model with `n_clusters` clusters and linkage criterion `linkage`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -282,7 +287,7 @@
 <h2>spec</h2>
 <p>Refused errors, NDArray helpers, estimator traits, pipelines and recipes, metrics, drift detectors, XAI and verification.</p>
 </div>
-<h3 class="side-label" style="margin-top:26px">Values</h3>
+<h3 class="api-group">Values</h3>
 <article class="api-item api-item--function" id="api-spec-accuracy-score" data-search="spec fn accuracy_score pub fn accuracy_score(array[int32], array[int32]) -&gt; double raise refused computes the fraction of matching labels between `y_true` and `y_pred`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -579,7 +584,7 @@
 </div>
 <p class="api-desc">Check empirical 1D monotonicity of <code>predict_fn</code> over an ordered probe grid (<code>increasing=true/false</code>).</p>
 </article>
-<h3 class="side-label" style="margin-top:26px">Errors</h3>
+<h3 class="api-group">Errors</h3>
 <article class="api-item api-item--suberror" id="api-spec-refused" data-search="spec error refused pub(all) suberror refused { public suberror `refused`.">
 <div class="api-item__sig">
 <span class="api-item__kind">error</span>
@@ -604,7 +609,7 @@
 </div>
 <p class="api-desc">Return a human-readable message for a <code>Refused</code> error.</p>
 </article>
-<h3 class="side-label" style="margin-top:26px">Types and methods</h3>
+<h3 class="api-group">Types and methods</h3>
 <article class="api-item api-item--struct" id="api-spec-adwin" data-search="spec struct adwin pub struct adwin { adaptive windowing (adwin-style) online concept drift detector.">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -652,7 +657,7 @@
 <code>pub fn[T : Transformer, C : Classifier] ClassifierPipeline::fit(Self[T, C], @moonvec.NDArray, Array[Int32]) -&gt; Self[T, C] raise Refused</code>
 <a class="anchor" href="#api-spec-classifierpipeline-fit" aria-label="Permalink to ClassifierPipeline::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>ClassifierPipeline</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>ClassifierPipeline</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-spec-classifierpipeline-new" data-search="spec method classifierpipeline::new pub fn[t, c] classifierpipeline::new(t, c) -&gt; self[t, c] creates a classifier pipeline from an unfitted transformer and classifier.">
 <div class="api-item__sig">
@@ -668,7 +673,7 @@
 <code>pub fn[T : Transformer, C : Classifier] ClassifierPipeline::predict(Self[T, C], @moonvec.NDArray) -&gt; Array[Int32] raise Refused</code>
 <a class="anchor" href="#api-spec-classifierpipeline-predict" aria-label="Permalink to ClassifierPipeline::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>ClassifierPipeline</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>ClassifierPipeline</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--method" id="api-spec-classifierpipeline-predict-proba" data-search="spec method classifierpipeline::predict_proba pub fn[t : transformer, c : classifier] classifierpipeline::predict_proba(self[t, c], @moonvec.ndarray) -&gt; @moonvec.ndarray raise refused `predict_proba` on `classifierpipeline`: returns class probabilities for each row of x.">
 <div class="api-item__sig">
@@ -676,7 +681,7 @@
 <code>pub fn[T : Transformer, C : Classifier] ClassifierPipeline::predict_proba(Self[T, C], @moonvec.NDArray) -&gt; @moonvec.NDArray raise Refused</code>
 <a class="anchor" href="#api-spec-classifierpipeline-predict-proba" aria-label="Permalink to ClassifierPipeline::predict_proba" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict_proba</code> on <code>ClassifierPipeline</code>: Returns class probabilities for each row of x.</p>
+<p class="api-desc"><code>predict_proba</code> on <code>ClassifierPipeline</code>: returns class probabilities for each row of x.</p>
 </article>
 <article class="api-item api-item--struct" id="api-spec-fittedrecipe" data-search="spec struct fittedrecipe pub struct fittedrecipe { fitted preprocessing recipe holding training-fold statistics; implements `@moondata/pipe.frametransform`.">
 <div class="api-item__sig">
@@ -824,7 +829,7 @@
 <code>pub fn[T : Transformer, R : Regressor] Pipeline::fit(Self[T, R], @moonvec.NDArray, Array[Double]) -&gt; Self[T, R] raise Refused</code>
 <a class="anchor" href="#api-spec-pipeline-fit" aria-label="Permalink to Pipeline::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>Pipeline</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>Pipeline</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-spec-pipeline-new" data-search="spec method pipeline::new pub fn[t, r] pipeline::new(t, r) -&gt; self[t, r] creates a pipeline from an unfitted transformer and regressor.">
 <div class="api-item__sig">
@@ -840,7 +845,7 @@
 <code>pub fn[T : Transformer, R : Regressor] Pipeline::predict(Self[T, R], @moonvec.NDArray) -&gt; Array[Double] raise Refused</code>
 <a class="anchor" href="#api-spec-pipeline-predict" aria-label="Permalink to Pipeline::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>Pipeline</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>Pipeline</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--struct" id="api-spec-recipe" data-search="spec struct recipe pub struct recipe { unfitted leakage-proof preprocessing recipe (steps fit strictly inside training folds).">
 <div class="api-item__sig">
@@ -872,7 +877,7 @@
 </div>
 <p class="api-desc">Create a new unfitted tabular <code>Recipe</code>.</p>
 </article>
-<h3 class="side-label" style="margin-top:26px">Traits</h3>
+<h3 class="api-group">Traits</h3>
 <article class="api-item api-item--trait" id="api-spec-aotcompilable" data-search="spec trait aotcompilable pub(open) trait aotcompilable { open contract emitting zero-dependency pure moonbit inference source code.">
 <div class="api-item__sig">
 <span class="api-item__kind">trait</span>
@@ -928,7 +933,7 @@
 <h2>preprocess</h2>
 <p>Scalers, imputation, SMOTE, encoders, target statistics and polynomial features.</p>
 </div>
-<h3 class="side-label" style="margin-top:26px">Values</h3>
+<h3 class="api-group">Values</h3>
 <article class="api-item api-item--function" id="api-preprocess-adasyn-weights" data-search="preprocess fn adasyn_weights pub fn adasyn_weights(@moonvec.ndarray, arrayview[int32], minority_label? : int32, k? : int32) -&gt; array[double] raise @spec.refused compute adasyn adaptive oversampling weights proportional to each minority point&#x27;s majority neighbors.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -969,7 +974,7 @@
 </div>
 <p class="api-desc">Detect Tomek link boundary sample indices between binary classes <code>0</code> and <code>1</code> using <code>@neighbors.knn_graph</code>.</p>
 </article>
-<h3 class="side-label" style="margin-top:26px">Types and methods</h3>
+<h3 class="api-group">Types and methods</h3>
 <article class="api-item api-item--struct" id="api-preprocess-maxabsscaler" data-search="preprocess struct maxabsscaler pub struct maxabsscaler { scale each feature by its maximum absolute value (`[-1, 1]` without shifting sparsity).">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -1018,7 +1023,7 @@
 <code>pub fn MinMaxScaler::fit(Self, @moonvec.NDArray) -&gt; Self raise @spec.Refused</code>
 <a class="anchor" href="#api-preprocess-minmaxscaler-fit" aria-label="Permalink to MinMaxScaler::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>MinMaxScaler</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>MinMaxScaler</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-preprocess-minmaxscaler-inverse-transform" data-search="preprocess method minmaxscaler::inverse_transform pub fn minmaxscaler::inverse_transform(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @spec.refused maps scaled rows back to the original feature range.">
 <div class="api-item__sig">
@@ -1042,7 +1047,7 @@
 <code>pub fn MinMaxScaler::transform(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @spec.Refused</code>
 <a class="anchor" href="#api-preprocess-minmaxscaler-transform" aria-label="Permalink to MinMaxScaler::transform" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>transform</code> on <code>MinMaxScaler</code>: Transforms x with the fitted transformer.</p>
+<p class="api-desc"><code>transform</code> on <code>MinMaxScaler</code>: transforms x with the fitted transformer.</p>
 </article>
 <article class="api-item api-item--impl" id="api-preprocess-pub-impl-spec-transformer-for-minmaxscaler" data-search="preprocess impl pub impl @spec.transformer for minmaxscaler pub impl @spec.transformer for minmaxscaler implements `transformer` for `minmaxscaler`.">
 <div class="api-item__sig">
@@ -1102,7 +1107,7 @@
 <code>pub fn PolynomialFeatures::fit(Self, @moonvec.NDArray) -&gt; Self raise @spec.Refused</code>
 <a class="anchor" href="#api-preprocess-polynomialfeatures-fit" aria-label="Permalink to PolynomialFeatures::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>PolynomialFeatures</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>PolynomialFeatures</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-preprocess-polynomialfeatures-new" data-search="preprocess method polynomialfeatures::new pub fn polynomialfeatures::new(degree? : int32, include_bias? : bool) -&gt; self raise @spec.refused creates a polynomial feature transformer of degree `degree` with optional bias column.">
 <div class="api-item__sig">
@@ -1118,7 +1123,7 @@
 <code>pub fn PolynomialFeatures::transform(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @spec.Refused</code>
 <a class="anchor" href="#api-preprocess-polynomialfeatures-transform" aria-label="Permalink to PolynomialFeatures::transform" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>transform</code> on <code>PolynomialFeatures</code>: Transforms x with the fitted transformer.</p>
+<p class="api-desc"><code>transform</code> on <code>PolynomialFeatures</code>: transforms x with the fitted transformer.</p>
 </article>
 <article class="api-item api-item--impl" id="api-preprocess-pub-impl-spec-transformer-for-polynomialfeatures" data-search="preprocess impl pub impl @spec.transformer for polynomialfeatures pub impl @spec.transformer for polynomialfeatures implements `transformer` for `polynomialfeatures`.">
 <div class="api-item__sig">
@@ -1174,7 +1179,7 @@
 <code>pub fn RobustScaler::fit(Self, @moonvec.NDArray) -&gt; Self raise @spec.Refused</code>
 <a class="anchor" href="#api-preprocess-robustscaler-fit" aria-label="Permalink to RobustScaler::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>RobustScaler</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>RobustScaler</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-preprocess-robustscaler-inverse-transform" data-search="preprocess method robustscaler::inverse_transform pub fn robustscaler::inverse_transform(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @spec.refused maps scaled rows back using the learned median and scale.">
 <div class="api-item__sig">
@@ -1198,7 +1203,7 @@
 <code>pub fn RobustScaler::transform(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @spec.Refused</code>
 <a class="anchor" href="#api-preprocess-robustscaler-transform" aria-label="Permalink to RobustScaler::transform" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>transform</code> on <code>RobustScaler</code>: Transforms x with the fitted transformer.</p>
+<p class="api-desc"><code>transform</code> on <code>RobustScaler</code>: transforms x with the fitted transformer.</p>
 </article>
 <article class="api-item api-item--impl" id="api-preprocess-pub-impl-spec-transformer-for-robustscaler" data-search="preprocess impl pub impl @spec.transformer for robustscaler pub impl @spec.transformer for robustscaler implements `transformer` for `robustscaler`.">
 <div class="api-item__sig">
@@ -1227,7 +1232,7 @@
 <code>pub fn StandardScaler::fit(Self, @moonvec.NDArray) -&gt; Self raise @spec.Refused</code>
 <a class="anchor" href="#api-preprocess-standardscaler-fit" aria-label="Permalink to StandardScaler::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>StandardScaler</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>StandardScaler</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-preprocess-standardscaler-fit-transform" data-search="preprocess method standardscaler::fit_transform pub fn standardscaler::fit_transform(self, @moonvec.ndarray) -&gt; (self, @moonvec.ndarray) raise @spec.refused fits the scaler and returns both the fitted scaler and the transformed matrix.">
 <div class="api-item__sig">
@@ -1259,7 +1264,7 @@
 <code>pub fn StandardScaler::transform(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @spec.Refused</code>
 <a class="anchor" href="#api-preprocess-standardscaler-transform" aria-label="Permalink to StandardScaler::transform" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>transform</code> on <code>StandardScaler</code>: Transforms x with the fitted transformer.</p>
+<p class="api-desc"><code>transform</code> on <code>StandardScaler</code>: transforms x with the fitted transformer.</p>
 </article>
 <article class="api-item api-item--impl" id="api-preprocess-pub-impl-spec-transformer-for-standardscaler" data-search="preprocess impl pub impl @spec.transformer for standardscaler pub impl @spec.transformer for standardscaler implements `transformer` for `standardscaler`.">
 <div class="api-item__sig">
@@ -1276,7 +1281,7 @@
 <h2>linear</h2>
 <p>Linear and kernel models: OLS, Ridge, Lasso, ElasticNet, GLMs, logistic and softmax regression, naive Bayes, SVM, MLP and more.</p>
 </div>
-<h3 class="side-label" style="margin-top:26px">Values</h3>
+<h3 class="api-group">Values</h3>
 <article class="api-item api-item--function" id="api-linear-label-spreading" data-search="linear fn label_spreading pub fn label_spreading(@moonvec.ndarray, arrayview[int32], n_classes~ : int32, k? : int32, alpha? : double, max_iter? : int32) -&gt; array[int32] raise @moonbitstack/moonml/spec.refused graph-based semi-supervised label propagation reusing `@neighbors.knn_graph` (`-1` marks unlabeled rows).">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -1285,7 +1290,7 @@
 </div>
 <p class="api-desc">Graph-based semi-supervised label propagation reusing <code>@neighbors.knn_graph</code> (<code>-1</code> marks unlabeled rows).</p>
 </article>
-<h3 class="side-label" style="margin-top:26px">Types and methods</h3>
+<h3 class="api-group">Types and methods</h3>
 <article class="api-item api-item--struct" id="api-linear-als" data-search="linear struct als pub struct als { implicit-feedback alternating ridge update (`als`).">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -1339,7 +1344,7 @@
 <code>pub fn BoxConstrainedLinear::fit(Self, @moonvec.NDArray, Array[Double]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-boxconstrainedlinear-fit" aria-label="Permalink to BoxConstrainedLinear::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>BoxConstrainedLinear</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>BoxConstrainedLinear</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-boxconstrainedlinear-new" data-search="linear method boxconstrainedlinear::new pub fn boxconstrainedlinear::new(lb? : double, ub? : double, l2? : double, max_iter? : int32, tol? : double) -&gt; self raise @moonbitstack/moonml/spec.refused creates an unfitted box-constrained regressor with coefficient bounds `[lb, ub]`, l2 penalty `l2`, iteration cap `max_iter` and tolerance `tol`.">
 <div class="api-item__sig">
@@ -1355,7 +1360,7 @@
 <code>pub fn BoxConstrainedLinear::predict(Self, @moonvec.NDArray) -&gt; Array[Double] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-boxconstrainedlinear-predict" aria-label="Permalink to BoxConstrainedLinear::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>BoxConstrainedLinear</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>BoxConstrainedLinear</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-regressor-for-boxconstrainedlinear" data-search="linear impl pub impl @moonbitstack/moonml/spec.regressor for boxconstrainedlinear pub impl @moonbitstack/moonml/spec.regressor for boxconstrainedlinear implements `regressor` for `boxconstrainedlinear`.">
 <div class="api-item__sig">
@@ -1444,7 +1449,7 @@
 <code>pub fn ElasticNet::fit(Self, @moonvec.NDArray, Array[Double]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-elasticnet-fit" aria-label="Permalink to ElasticNet::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>ElasticNet</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>ElasticNet</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-elasticnet-new" data-search="linear method elasticnet::new pub fn elasticnet::new(alpha? : double, l1_ratio? : double, max_iter? : int32, tol? : double) -&gt; self raise @moonbitstack/moonml/spec.refused creates an unfitted elastic-net regressor; `l1_ratio` in `[0, 1]` blends l1 and l2 (default `0.5`).">
 <div class="api-item__sig">
@@ -1460,7 +1465,7 @@
 <code>pub fn ElasticNet::predict(Self, @moonvec.NDArray) -&gt; Array[Double] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-elasticnet-predict" aria-label="Permalink to ElasticNet::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>ElasticNet</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>ElasticNet</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-regressor-for-elasticnet" data-search="linear impl pub impl @moonbitstack/moonml/spec.regressor for elasticnet pub impl @moonbitstack/moonml/spec.regressor for elasticnet implements `regressor` for `elasticnet`.">
 <div class="api-item__sig">
@@ -1523,7 +1528,7 @@
 <code>pub fn GaussianNB::fit(Self, @moonvec.NDArray, Array[Int32]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-gaussiannb-fit" aria-label="Permalink to GaussianNB::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>GaussianNB</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>GaussianNB</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-gaussiannb-new" data-search="linear method gaussiannb::new pub fn gaussiannb::new(var_smoothing? : double) -&gt; self creates an unfitted gaussian naive bayes classifier with variance smoothing `var_smoothing`.">
 <div class="api-item__sig">
@@ -1539,7 +1544,7 @@
 <code>pub fn GaussianNB::predict(Self, @moonvec.NDArray) -&gt; Array[Int32] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-gaussiannb-predict" aria-label="Permalink to GaussianNB::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>GaussianNB</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>GaussianNB</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-gaussiannb-predict-proba" data-search="linear method gaussiannb::predict_proba pub fn gaussiannb::predict_proba(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @moonbitstack/moonml/spec.refused `predict_proba` on `gaussiannb`: returns class probabilities for each row of x.">
 <div class="api-item__sig">
@@ -1547,7 +1552,7 @@
 <code>pub fn GaussianNB::predict_proba(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-gaussiannb-predict-proba" aria-label="Permalink to GaussianNB::predict_proba" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict_proba</code> on <code>GaussianNB</code>: Returns class probabilities for each row of x.</p>
+<p class="api-desc"><code>predict_proba</code> on <code>GaussianNB</code>: returns class probabilities for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-classifier-for-gaussiannb" data-search="linear impl pub impl @moonbitstack/moonml/spec.classifier for gaussiannb pub impl @moonbitstack/moonml/spec.classifier for gaussiannb implements `classifier` for `gaussiannb`.">
 <div class="api-item__sig">
@@ -1667,7 +1672,7 @@
 <code>pub fn Lasso::fit(Self, @moonvec.NDArray, Array[Double]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-lasso-fit" aria-label="Permalink to Lasso::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>Lasso</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>Lasso</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-lasso-new" data-search="linear method lasso::new pub fn lasso::new(alpha? : double, max_iter? : int32, tol? : double) -&gt; self raise @moonbitstack/moonml/spec.refused creates an unfitted lasso regressor with `alpha` (default `1.0`), `max_iter` (default `5000`) and `tol` (default `1e-10`).">
 <div class="api-item__sig">
@@ -1683,7 +1688,7 @@
 <code>pub fn Lasso::predict(Self, @moonvec.NDArray) -&gt; Array[Double] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-lasso-predict" aria-label="Permalink to Lasso::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>Lasso</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>Lasso</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-regressor-for-lasso" data-search="linear impl pub impl @moonbitstack/moonml/spec.regressor for lasso pub impl @moonbitstack/moonml/spec.regressor for lasso implements `regressor` for `lasso`.">
 <div class="api-item__sig">
@@ -1715,7 +1720,7 @@
 <code>pub fn LogisticRegression::fit(Self, @moonvec.NDArray, Array[Int32]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-logisticregression-fit" aria-label="Permalink to LogisticRegression::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>LogisticRegression</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>LogisticRegression</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-logisticregression-new" data-search="linear method logisticregression::new pub fn logisticregression::new(c? : double, max_iter? : int32, tol? : double) -&gt; self raise @moonbitstack/moonml/spec.refused creates an unfitted logistic classifier; `c` must be positive (default `1.0`).">
 <div class="api-item__sig">
@@ -1731,7 +1736,7 @@
 <code>pub fn LogisticRegression::predict(Self, @moonvec.NDArray) -&gt; Array[Int32] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-logisticregression-predict" aria-label="Permalink to LogisticRegression::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>LogisticRegression</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>LogisticRegression</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-logisticregression-predict-proba" data-search="linear method logisticregression::predict_proba pub fn logisticregression::predict_proba(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @moonbitstack/moonml/spec.refused `predict_proba` on `logisticregression`: returns class probabilities for each row of x.">
 <div class="api-item__sig">
@@ -1739,7 +1744,7 @@
 <code>pub fn LogisticRegression::predict_proba(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-logisticregression-predict-proba" aria-label="Permalink to LogisticRegression::predict_proba" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict_proba</code> on <code>LogisticRegression</code>: Returns class probabilities for each row of x.</p>
+<p class="api-desc"><code>predict_proba</code> on <code>LogisticRegression</code>: returns class probabilities for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-classifier-for-logisticregression" data-search="linear impl pub impl @moonbitstack/moonml/spec.classifier for logisticregression pub impl @moonbitstack/moonml/spec.classifier for logisticregression implements `classifier` for `logisticregression`.">
 <div class="api-item__sig">
@@ -1795,7 +1800,7 @@
 <code>pub fn OLS::fit(Self, @moonvec.NDArray, Array[Double]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-ols-fit" aria-label="Permalink to OLS::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>OLS</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>OLS</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-ols-new" data-search="linear method ols::new pub fn ols::new() -&gt; self creates an unfitted ols regressor.">
 <div class="api-item__sig">
@@ -1811,7 +1816,7 @@
 <code>pub fn OLS::predict(Self, @moonvec.NDArray) -&gt; Array[Double] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-ols-predict" aria-label="Permalink to OLS::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>OLS</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>OLS</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-regressor-for-ols" data-search="linear impl pub impl @moonbitstack/moonml/spec.regressor for ols pub impl @moonbitstack/moonml/spec.regressor for ols implements `regressor` for `ols`.">
 <div class="api-item__sig">
@@ -1897,7 +1902,7 @@
 <code>pub fn Ridge::fit(Self, @moonvec.NDArray, Array[Double]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-ridge-fit" aria-label="Permalink to Ridge::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>Ridge</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>Ridge</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-ridge-new" data-search="linear method ridge::new pub fn ridge::new(alpha? : double) -&gt; self raise @moonbitstack/moonml/spec.refused creates an unfitted ridge regressor; `alpha` must be non-negative (default `1.0`).">
 <div class="api-item__sig">
@@ -1913,7 +1918,7 @@
 <code>pub fn Ridge::predict(Self, @moonvec.NDArray) -&gt; Array[Double] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-ridge-predict" aria-label="Permalink to Ridge::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>Ridge</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>Ridge</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-regressor-for-ridge" data-search="linear impl pub impl @moonbitstack/moonml/spec.regressor for ridge pub impl @moonbitstack/moonml/spec.regressor for ridge implements `regressor` for `ridge`.">
 <div class="api-item__sig">
@@ -1958,7 +1963,7 @@
 <code>pub fn SVC::fit(Self, @moonvec.NDArray, Array[Int32]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-svc-fit" aria-label="Permalink to SVC::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>SVC</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>SVC</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-svc-new" data-search="linear method svc::new pub fn svc::new(c? : double, kernel? : kernel, tol? : double, max_iter? : int32) -&gt; self raise @moonbitstack/moonml/spec.refused creates an unfitted kernel svm classifier with penalty `c`, `kernel`, tolerance and iteration cap.">
 <div class="api-item__sig">
@@ -1974,7 +1979,7 @@
 <code>pub fn SVC::predict(Self, @moonvec.NDArray) -&gt; Array[Int32] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-svc-predict" aria-label="Permalink to SVC::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>SVC</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>SVC</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-svc-predict-proba" data-search="linear method svc::predict_proba pub fn svc::predict_proba(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @moonbitstack/moonml/spec.refused `predict_proba` on `svc`: returns class probabilities for each row of x.">
 <div class="api-item__sig">
@@ -1982,7 +1987,7 @@
 <code>pub fn SVC::predict_proba(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-svc-predict-proba" aria-label="Permalink to SVC::predict_proba" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict_proba</code> on <code>SVC</code>: Returns class probabilities for each row of x.</p>
+<p class="api-desc"><code>predict_proba</code> on <code>SVC</code>: returns class probabilities for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-classifier-for-svc" data-search="linear impl pub impl @moonbitstack/moonml/spec.classifier for svc pub impl @moonbitstack/moonml/spec.classifier for svc implements `classifier` for `svc`.">
 <div class="api-item__sig">
@@ -2018,7 +2023,7 @@
 <code>pub fn SVR::fit(Self, @moonvec.NDArray, Array[Double]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-svr-fit" aria-label="Permalink to SVR::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>SVR</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>SVR</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-svr-new" data-search="linear method svr::new pub fn svr::new(c? : double, eps? : double, kernel? : kernel, max_iter? : int32) -&gt; self raise @moonbitstack/moonml/spec.refused creates an unfitted kernel svm regressor with penalty `c`, epsilon tube `eps`, `kernel` and iteration cap.">
 <div class="api-item__sig">
@@ -2034,7 +2039,7 @@
 <code>pub fn SVR::predict(Self, @moonvec.NDArray) -&gt; Array[Double] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-svr-predict" aria-label="Permalink to SVR::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>SVR</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>SVR</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-regressor-for-svr" data-search="linear impl pub impl @moonbitstack/moonml/spec.regressor for svr pub impl @moonbitstack/moonml/spec.regressor for svr implements `regressor` for `svr`.">
 <div class="api-item__sig">
@@ -2070,7 +2075,7 @@
 <code>pub fn ShallowMLP::fit(Self, @moonvec.NDArray, Array[Double]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-shallowmlp-fit" aria-label="Permalink to ShallowMLP::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>ShallowMLP</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>ShallowMLP</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-shallowmlp-new" data-search="linear method shallowmlp::new pub fn shallowmlp::new(hidden? : int32, lr? : double, epochs? : int32, seed? : int32) -&gt; self raise @moonbitstack/moonml/spec.refused creates an unfitted shallow perceptron with `hidden` units (default `8`), learning rate `lr` (default `0.05`), `epochs` (default `300`) and `seed` (default `42`).">
 <div class="api-item__sig">
@@ -2086,7 +2091,7 @@
 <code>pub fn ShallowMLP::predict(Self, @moonvec.NDArray) -&gt; Array[Double] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-shallowmlp-predict" aria-label="Permalink to ShallowMLP::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>ShallowMLP</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>ShallowMLP</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-regressor-for-shallowmlp" data-search="linear impl pub impl @moonbitstack/moonml/spec.regressor for shallowmlp pub impl @moonbitstack/moonml/spec.regressor for shallowmlp implements `regressor` for `shallowmlp`.">
 <div class="api-item__sig">
@@ -2120,7 +2125,7 @@
 <code>pub fn SoftmaxRegression::fit(Self, @moonvec.NDArray, Array[Int32]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-softmaxregression-fit" aria-label="Permalink to SoftmaxRegression::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>SoftmaxRegression</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>SoftmaxRegression</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-softmaxregression-new" data-search="linear method softmaxregression::new pub fn softmaxregression::new(l2? : double, max_iter? : int32, tol? : double) -&gt; self raise @moonbitstack/moonml/spec.refused creates an unfitted multinomial logistic classifier with l2 penalty `l2`, iteration cap and tolerance.">
 <div class="api-item__sig">
@@ -2136,7 +2141,7 @@
 <code>pub fn SoftmaxRegression::predict(Self, @moonvec.NDArray) -&gt; Array[Int32] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-softmaxregression-predict" aria-label="Permalink to SoftmaxRegression::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>SoftmaxRegression</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>SoftmaxRegression</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-softmaxregression-predict-proba" data-search="linear method softmaxregression::predict_proba pub fn softmaxregression::predict_proba(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @moonbitstack/moonml/spec.refused `predict_proba` on `softmaxregression`: returns class probabilities for each row of x.">
 <div class="api-item__sig">
@@ -2144,7 +2149,7 @@
 <code>pub fn SoftmaxRegression::predict_proba(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-softmaxregression-predict-proba" aria-label="Permalink to SoftmaxRegression::predict_proba" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict_proba</code> on <code>SoftmaxRegression</code>: Returns class probabilities for each row of x.</p>
+<p class="api-desc"><code>predict_proba</code> on <code>SoftmaxRegression</code>: returns class probabilities for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-classifier-for-softmaxregression" data-search="linear impl pub impl @moonbitstack/moonml/spec.classifier for softmaxregression pub impl @moonbitstack/moonml/spec.classifier for softmaxregression implements `classifier` for `softmaxregression`.">
 <div class="api-item__sig">
@@ -2189,7 +2194,7 @@
 <h2>tree</h2>
 <p>CART decision trees, random forests, extra trees, isolation forest and stacking utilities.</p>
 </div>
-<h3 class="side-label" style="margin-top:26px">Values</h3>
+<h3 class="api-group">Values</h3>
 <article class="api-item api-item--function" id="api-tree-hoeffding-bound" data-search="tree fn hoeffding_bound pub fn hoeffding_bound(double, int32, delta? : double) -&gt; double hoeffding bound `sqrt(r^2 * ln(1/delta) / (2n))` governing online split confidence.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -2206,7 +2211,7 @@
 </div>
 <p class="api-desc">Out-of-fold K-fold stacking meta-learner combining ridge/tree predictions without target leakage.</p>
 </article>
-<h3 class="side-label" style="margin-top:26px">Types and methods</h3>
+<h3 class="api-group">Types and methods</h3>
 <article class="api-item api-item--struct" id="api-tree-decisiontreeclassifier" data-search="tree struct decisiontreeclassifier pub struct decisiontreeclassifier { cart classification tree with axis-aligned splits and majority-vote leaf predictions.">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -2228,7 +2233,7 @@
 <code>pub fn DecisionTreeClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-tree-decisiontreeclassifier-fit" aria-label="Permalink to DecisionTreeClassifier::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>DecisionTreeClassifier</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>DecisionTreeClassifier</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-tree-decisiontreeclassifier-new" data-search="tree method decisiontreeclassifier::new pub fn decisiontreeclassifier::new(max_depth? : int32, min_samples_split? : int32) -&gt; self raise @moonbitstack/moonml/spec.refused creates an unfitted classification tree with `max_depth` (default `6`) and `min_samples_split` (default `2`).">
 <div class="api-item__sig">
@@ -2244,7 +2249,7 @@
 <code>pub fn DecisionTreeClassifier::predict(Self, @moonvec.NDArray) -&gt; Array[Int32] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-tree-decisiontreeclassifier-predict" aria-label="Permalink to DecisionTreeClassifier::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>DecisionTreeClassifier</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>DecisionTreeClassifier</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--method" id="api-tree-decisiontreeclassifier-predict-proba" data-search="tree method decisiontreeclassifier::predict_proba pub fn decisiontreeclassifier::predict_proba(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @moonbitstack/moonml/spec.refused `predict_proba` on `decisiontreeclassifier`: returns class probabilities for each row of x.">
 <div class="api-item__sig">
@@ -2252,7 +2257,7 @@
 <code>pub fn DecisionTreeClassifier::predict_proba(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-tree-decisiontreeclassifier-predict-proba" aria-label="Permalink to DecisionTreeClassifier::predict_proba" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict_proba</code> on <code>DecisionTreeClassifier</code>: Returns class probabilities for each row of x.</p>
+<p class="api-desc"><code>predict_proba</code> on <code>DecisionTreeClassifier</code>: returns class probabilities for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-tree-pub-impl-moonbitstack-moonml-spec-classifier-for-decisiontreeclassifier" data-search="tree impl pub impl @moonbitstack/moonml/spec.classifier for decisiontreeclassifier pub impl @moonbitstack/moonml/spec.classifier for decisiontreeclassifier implements `classifier` for `decisiontreeclassifier`.">
 <div class="api-item__sig">
@@ -2282,7 +2287,7 @@
 <code>pub fn DecisionTreeRegressor::fit(Self, @moonvec.NDArray, Array[Double]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-tree-decisiontreeregressor-fit" aria-label="Permalink to DecisionTreeRegressor::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>DecisionTreeRegressor</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>DecisionTreeRegressor</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-tree-decisiontreeregressor-new" data-search="tree method decisiontreeregressor::new pub fn decisiontreeregressor::new(max_depth? : int32, min_samples_split? : int32) -&gt; self raise @moonbitstack/moonml/spec.refused creates an unfitted regression tree with `max_depth` (default `6`) and `min_samples_split` (default `2`).">
 <div class="api-item__sig">
@@ -2298,7 +2303,7 @@
 <code>pub fn DecisionTreeRegressor::predict(Self, @moonvec.NDArray) -&gt; Array[Double] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-tree-decisiontreeregressor-predict" aria-label="Permalink to DecisionTreeRegressor::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>DecisionTreeRegressor</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>DecisionTreeRegressor</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-tree-pub-impl-moonbitstack-moonml-spec-regressor-for-decisiontreeregressor" data-search="tree impl pub impl @moonbitstack/moonml/spec.regressor for decisiontreeregressor pub impl @moonbitstack/moonml/spec.regressor for decisiontreeregressor implements `regressor` for `decisiontreeregressor`.">
 <div class="api-item__sig">
@@ -2332,7 +2337,7 @@
 <code>pub fn ExtraTreesClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-tree-extratreesclassifier-fit" aria-label="Permalink to ExtraTreesClassifier::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>ExtraTreesClassifier</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>ExtraTreesClassifier</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-tree-extratreesclassifier-new" data-search="tree method extratreesclassifier::new pub fn extratreesclassifier::new(n_estimators? : int32, max_depth? : int32, criterion? : splitcriterion, seed? : int32) -&gt; self raise @moonbitstack/moonml/spec.refused creates an unfitted extra-trees classifier with `n_estimators` trees, `max_depth`, split `criterion` and `seed`.">
 <div class="api-item__sig">
@@ -2348,7 +2353,7 @@
 <code>pub fn ExtraTreesClassifier::predict(Self, @moonvec.NDArray) -&gt; Array[Int32] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-tree-extratreesclassifier-predict" aria-label="Permalink to ExtraTreesClassifier::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>ExtraTreesClassifier</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>ExtraTreesClassifier</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--method" id="api-tree-extratreesclassifier-predict-proba" data-search="tree method extratreesclassifier::predict_proba pub fn extratreesclassifier::predict_proba(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @moonbitstack/moonml/spec.refused `predict_proba` on `extratreesclassifier`: returns class probabilities for each row of x.">
 <div class="api-item__sig">
@@ -2356,7 +2361,7 @@
 <code>pub fn ExtraTreesClassifier::predict_proba(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-tree-extratreesclassifier-predict-proba" aria-label="Permalink to ExtraTreesClassifier::predict_proba" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict_proba</code> on <code>ExtraTreesClassifier</code>: Returns class probabilities for each row of x.</p>
+<p class="api-desc"><code>predict_proba</code> on <code>ExtraTreesClassifier</code>: returns class probabilities for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-tree-pub-impl-moonbitstack-moonml-spec-classifier-for-extratreesclassifier" data-search="tree impl pub impl @moonbitstack/moonml/spec.classifier for extratreesclassifier pub impl @moonbitstack/moonml/spec.classifier for extratreesclassifier implements `classifier` for `extratreesclassifier`.">
 <div class="api-item__sig">
@@ -2388,7 +2393,7 @@
 <code>pub fn ExtraTreesRegressor::fit(Self, @moonvec.NDArray, Array[Double]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-tree-extratreesregressor-fit" aria-label="Permalink to ExtraTreesRegressor::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>ExtraTreesRegressor</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>ExtraTreesRegressor</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-tree-extratreesregressor-new" data-search="tree method extratreesregressor::new pub fn extratreesregressor::new(n_estimators? : int32, max_depth? : int32, min_samples_split? : int32, seed? : int32) -&gt; self raise @moonbitstack/moonml/spec.refused creates an unfitted extra-trees regressor with `n_estimators` trees (default `10`), `max_depth` (default `6`) and `seed` (default `42`).">
 <div class="api-item__sig">
@@ -2404,7 +2409,7 @@
 <code>pub fn ExtraTreesRegressor::predict(Self, @moonvec.NDArray) -&gt; Array[Double] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-tree-extratreesregressor-predict" aria-label="Permalink to ExtraTreesRegressor::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>ExtraTreesRegressor</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>ExtraTreesRegressor</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-tree-pub-impl-moonbitstack-moonml-spec-regressor-for-extratreesregressor" data-search="tree impl pub impl @moonbitstack/moonml/spec.regressor for extratreesregressor pub impl @moonbitstack/moonml/spec.regressor for extratreesregressor implements `regressor` for `extratreesregressor`.">
 <div class="api-item__sig">
@@ -2517,7 +2522,7 @@
 <code>pub fn RandomForestClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-tree-randomforestclassifier-fit" aria-label="Permalink to RandomForestClassifier::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>RandomForestClassifier</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>RandomForestClassifier</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-tree-randomforestclassifier-new" data-search="tree method randomforestclassifier::new pub fn randomforestclassifier::new(n_estimators? : int32, max_depth? : int32, criterion? : splitcriterion, seed? : int32) -&gt; self raise @moonbitstack/moonml/spec.refused creates an unfitted random forest classifier with `n_estimators` trees, `max_depth`, split `criterion` and `seed`.">
 <div class="api-item__sig">
@@ -2533,7 +2538,7 @@
 <code>pub fn RandomForestClassifier::predict(Self, @moonvec.NDArray) -&gt; Array[Int32] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-tree-randomforestclassifier-predict" aria-label="Permalink to RandomForestClassifier::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>RandomForestClassifier</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>RandomForestClassifier</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--method" id="api-tree-randomforestclassifier-predict-proba" data-search="tree method randomforestclassifier::predict_proba pub fn randomforestclassifier::predict_proba(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @moonbitstack/moonml/spec.refused `predict_proba` on `randomforestclassifier`: returns class probabilities for each row of x.">
 <div class="api-item__sig">
@@ -2541,7 +2546,7 @@
 <code>pub fn RandomForestClassifier::predict_proba(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-tree-randomforestclassifier-predict-proba" aria-label="Permalink to RandomForestClassifier::predict_proba" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict_proba</code> on <code>RandomForestClassifier</code>: Returns class probabilities for each row of x.</p>
+<p class="api-desc"><code>predict_proba</code> on <code>RandomForestClassifier</code>: returns class probabilities for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-tree-pub-impl-moonbitstack-moonml-spec-classifier-for-randomforestclassifier" data-search="tree impl pub impl @moonbitstack/moonml/spec.classifier for randomforestclassifier pub impl @moonbitstack/moonml/spec.classifier for randomforestclassifier implements `classifier` for `randomforestclassifier`.">
 <div class="api-item__sig">
@@ -2573,7 +2578,7 @@
 <code>pub fn RandomForestRegressor::fit(Self, @moonvec.NDArray, Array[Double]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-tree-randomforestregressor-fit" aria-label="Permalink to RandomForestRegressor::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>RandomForestRegressor</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>RandomForestRegressor</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-tree-randomforestregressor-new" data-search="tree method randomforestregressor::new pub fn randomforestregressor::new(n_estimators? : int32, max_depth? : int32, min_samples_split? : int32, seed? : int32) -&gt; self raise @moonbitstack/moonml/spec.refused creates an unfitted random forest with `n_estimators` trees (default `10`), `max_depth` (default `6`) and `seed` (default `42`).">
 <div class="api-item__sig">
@@ -2589,7 +2594,7 @@
 <code>pub fn RandomForestRegressor::predict(Self, @moonvec.NDArray) -&gt; Array[Double] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-tree-randomforestregressor-predict" aria-label="Permalink to RandomForestRegressor::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>RandomForestRegressor</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>RandomForestRegressor</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-tree-pub-impl-moonbitstack-moonml-spec-regressor-for-randomforestregressor" data-search="tree impl pub impl @moonbitstack/moonml/spec.regressor for randomforestregressor pub impl @moonbitstack/moonml/spec.regressor for randomforestregressor implements `regressor` for `randomforestregressor`.">
 <div class="api-item__sig">
@@ -2615,7 +2620,7 @@
 </div>
 <p class="api-desc">Public enum <code>SplitCriterion</code>.</p>
 <ul class="api-fields">
-<li><code>Gini</code> &mdash; Gini impurity impurity gain.</li>
+<li><code>Gini</code> &mdash; Gini impurity gain.</li>
 <li><code>Entropy</code> &mdash; Shannon entropy information gain.</li>
 </ul>
 <p class="api-item__derive">derive: #derive(Eq, @debug.Debug)</p>
@@ -2627,7 +2632,7 @@
 <h2>gbdt</h2>
 <p>Unified GBDT regressor and classifier with Exact, Histogram, SecondOrder and Symmetric strategies plus boosting utilities.</p>
 </div>
-<h3 class="side-label" style="margin-top:26px">Values</h3>
+<h3 class="api-group">Values</h3>
 <article class="api-item api-item--function" id="api-gbdt-dart-drop-indices" data-search="gbdt fn dart_drop_indices pub fn dart_drop_indices(int32, drop_rate? : double, seed? : uint64) -&gt; array[bool] dart dropout weight mask selecting which previous boosting trees are dropped in a round.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -2676,7 +2681,7 @@
 </div>
 <p class="api-desc">Hessian-weighted quantile sketch (<code>XGBoost</code> <code>WeightedSketch</code>) producing candidate split thresholds.</p>
 </article>
-<h3 class="side-label" style="margin-top:26px">Types and methods</h3>
+<h3 class="api-group">Types and methods</h3>
 <article class="api-item api-item--enum" id="api-gbdt-booststrategy" data-search="gbdt enum booststrategy pub(all) enum booststrategy { strategy used to choose splits and leaf values in each boosting round.">
 <div class="api-item__sig">
 <span class="api-item__kind">enum</span>
@@ -2736,7 +2741,7 @@
 <code>pub fn GBDT::fit(Self, @moonvec.NDArray, Array[Double]) -&gt; Self raise @spec.Refused</code>
 <a class="anchor" href="#api-gbdt-gbdt-fit" aria-label="Permalink to GBDT::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>GBDT</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>GBDT</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-gbdt-gbdt-new" data-search="gbdt method gbdt::new pub fn gbdt::new(n_estimators? : int32, learning_rate? : double, max_depth? : int32, reg_lambda? : double, strategy? : booststrategy) -&gt; self raise @spec.refused creates an unfitted gbdt with `n_estimators` trees (default `20`), `learning_rate` (default `0.1`), `max_depth` (default `2`), `reg_lambda` (default `1.0`) and `strategy` (default `exact`).">
 <div class="api-item__sig">
@@ -2752,7 +2757,7 @@
 <code>pub fn GBDT::predict(Self, @moonvec.NDArray) -&gt; Array[Double] raise @spec.Refused</code>
 <a class="anchor" href="#api-gbdt-gbdt-predict" aria-label="Permalink to GBDT::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>GBDT</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>GBDT</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--method" id="api-gbdt-gbdt-predict-contrib" data-search="gbdt method gbdt::predict_contrib pub fn gbdt::predict_contrib(self, @moonvec.ndarray) -&gt; (array[double], array[array[double]]) raise @spec.refused exact additive feature contribution decomposition for a fitted `gbdt` regressor. returns `(base_values, contribs)` where for every row `i`: `base_values[i] + sum_j contribs[i][j] == predict(x)[i]` to machine precision!">
 <div class="api-item__sig">
@@ -2797,7 +2802,7 @@
 <code>pub fn GBDTClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -&gt; Self raise @spec.Refused</code>
 <a class="anchor" href="#api-gbdt-gbdtclassifier-fit" aria-label="Permalink to GBDTClassifier::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>GBDTClassifier</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>GBDTClassifier</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-gbdt-gbdtclassifier-new" data-search="gbdt method gbdtclassifier::new pub fn gbdtclassifier::new(n_estimators? : int32, learning_rate? : double, max_depth? : int32, reg_lambda? : double, strategy? : booststrategy, use_goss? : bool, goss_top_rate? : double) -&gt; self raise @spec.refused creates an unfitted gradient-boosted classifier with `n_estimators` trees, `learning_rate`, `max_depth`, `reg_lambda` and `strategy`.">
 <div class="api-item__sig">
@@ -2813,7 +2818,7 @@
 <code>pub fn GBDTClassifier::predict(Self, @moonvec.NDArray) -&gt; Array[Int32] raise @spec.Refused</code>
 <a class="anchor" href="#api-gbdt-gbdtclassifier-predict" aria-label="Permalink to GBDTClassifier::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>GBDTClassifier</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>GBDTClassifier</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--method" id="api-gbdt-gbdtclassifier-predict-proba" data-search="gbdt method gbdtclassifier::predict_proba pub fn gbdtclassifier::predict_proba(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @spec.refused `predict_proba` on `gbdtclassifier`: returns class probabilities for each row of x.">
 <div class="api-item__sig">
@@ -2821,7 +2826,7 @@
 <code>pub fn GBDTClassifier::predict_proba(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @spec.Refused</code>
 <a class="anchor" href="#api-gbdt-gbdtclassifier-predict-proba" aria-label="Permalink to GBDTClassifier::predict_proba" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict_proba</code> on <code>GBDTClassifier</code>: Returns class probabilities for each row of x.</p>
+<p class="api-desc"><code>predict_proba</code> on <code>GBDTClassifier</code>: returns class probabilities for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-gbdt-pub-impl-spec-classifier-for-gbdtclassifier" data-search="gbdt impl pub impl @spec.classifier for gbdtclassifier pub impl @spec.classifier for gbdtclassifier implements `classifier` for `gbdtclassifier`.">
 <div class="api-item__sig">
@@ -2927,7 +2932,7 @@
 <h2>neighbors</h2>
 <p>K-nearest-neighbour regression and classification, kNN graph, local outlier factor and kernel density over moonvec/index backends.</p>
 </div>
-<h3 class="side-label" style="margin-top:26px">Values</h3>
+<h3 class="api-group">Values</h3>
 <article class="api-item api-item--function" id="api-neighbors-knn-graph" data-search="neighbors fn knn_graph pub fn knn_graph(@moonvec.ndarray, k~ : int32) -&gt; knngraph raise @spec.refused build an exact euclidean k-nn graph over row matrix `x` (excluding self loops).">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -2944,7 +2949,7 @@
 </div>
 <p class="api-desc">Local Outlier Factor (LOF) unsupervised density-based anomaly scores (<code>&gt; 1</code> indicates outlier).</p>
 </article>
-<h3 class="side-label" style="margin-top:26px">Types and methods</h3>
+<h3 class="api-group">Types and methods</h3>
 <article class="api-item api-item--enum" id="api-neighbors-indexbackend" data-search="neighbors enum indexbackend pub(all) enum indexbackend { nearest-neighbour index used by k-nn estimators.">
 <div class="api-item__sig">
 <span class="api-item__kind">enum</span>
@@ -2981,7 +2986,7 @@
 <code>pub fn KNeighborsClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -&gt; Self raise @spec.Refused</code>
 <a class="anchor" href="#api-neighbors-kneighborsclassifier-fit" aria-label="Permalink to KNeighborsClassifier::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>KNeighborsClassifier</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>KNeighborsClassifier</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-neighbors-kneighborsclassifier-new" data-search="neighbors method kneighborsclassifier::new pub fn kneighborsclassifier::new(k? : int32, backend? : indexbackend, metric? : @index.metric) -&gt; self raise @spec.refused creates a k-nn classifier with `k` neighbours (default `3`), index `backend` (default `flat`) and distance `metric` (default `l2`).">
 <div class="api-item__sig">
@@ -2997,7 +3002,7 @@
 <code>pub fn KNeighborsClassifier::predict(Self, @moonvec.NDArray) -&gt; Array[Int32] raise @spec.Refused</code>
 <a class="anchor" href="#api-neighbors-kneighborsclassifier-predict" aria-label="Permalink to KNeighborsClassifier::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>KNeighborsClassifier</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>KNeighborsClassifier</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--method" id="api-neighbors-kneighborsclassifier-predict-proba" data-search="neighbors method kneighborsclassifier::predict_proba pub fn kneighborsclassifier::predict_proba(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @spec.refused `predict_proba` on `kneighborsclassifier`: returns class probabilities for each row of x.">
 <div class="api-item__sig">
@@ -3005,7 +3010,7 @@
 <code>pub fn KNeighborsClassifier::predict_proba(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @spec.Refused</code>
 <a class="anchor" href="#api-neighbors-kneighborsclassifier-predict-proba" aria-label="Permalink to KNeighborsClassifier::predict_proba" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict_proba</code> on <code>KNeighborsClassifier</code>: Returns class probabilities for each row of x.</p>
+<p class="api-desc"><code>predict_proba</code> on <code>KNeighborsClassifier</code>: returns class probabilities for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-neighbors-pub-impl-spec-classifier-for-kneighborsclassifier" data-search="neighbors impl pub impl @spec.classifier for kneighborsclassifier pub impl @spec.classifier for kneighborsclassifier implements `classifier` for `kneighborsclassifier`.">
 <div class="api-item__sig">
@@ -3037,7 +3042,7 @@
 <code>pub fn KNeighborsRegressor::fit(Self, @moonvec.NDArray, Array[Double]) -&gt; Self raise @spec.Refused</code>
 <a class="anchor" href="#api-neighbors-kneighborsregressor-fit" aria-label="Permalink to KNeighborsRegressor::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>KNeighborsRegressor</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>KNeighborsRegressor</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-neighbors-kneighborsregressor-new" data-search="neighbors method kneighborsregressor::new pub fn kneighborsregressor::new(k? : int32, backend? : indexbackend, metric? : @index.metric) -&gt; self raise @spec.refused creates a k-nn regressor with `k` neighbours (default `3`), index `backend` (default `flat`) and distance `metric` (default `l2`).">
 <div class="api-item__sig">
@@ -3053,7 +3058,7 @@
 <code>pub fn KNeighborsRegressor::predict(Self, @moonvec.NDArray) -&gt; Array[Double] raise @spec.Refused</code>
 <a class="anchor" href="#api-neighbors-kneighborsregressor-predict" aria-label="Permalink to KNeighborsRegressor::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>KNeighborsRegressor</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>KNeighborsRegressor</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--impl" id="api-neighbors-pub-impl-spec-regressor-for-kneighborsregressor" data-search="neighbors impl pub impl @spec.regressor for kneighborsregressor pub impl @spec.regressor for kneighborsregressor implements `regressor` for `kneighborsregressor`.">
 <div class="api-item__sig">
@@ -3115,7 +3120,7 @@
 <h2>cluster</h2>
 <p>KMeans, DBSCAN, GMM, agglomerative clustering, PCA, NMF, spectral clustering and cellular automata.</p>
 </div>
-<h3 class="side-label" style="margin-top:26px">Values</h3>
+<h3 class="api-group">Values</h3>
 <article class="api-item api-item--function" id="api-cluster-ari" data-search="cluster fn ari pub fn ari(arrayview[int32], arrayview[int32]) -&gt; double raise @spec.refused adjusted rand index delegated directly to `@moonstat/metrics`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -3212,7 +3217,7 @@
 </div>
 <p class="api-desc">V-measure score <code>(homogeneity, completeness, v_measure)</code> delegated to <code>@moonstat/metrics</code>.</p>
 </article>
-<h3 class="side-label" style="margin-top:26px">Types and methods</h3>
+<h3 class="api-group">Types and methods</h3>
 <article class="api-item api-item--struct" id="api-cluster-agglomerativeclustering" data-search="cluster struct agglomerativeclustering pub struct agglomerativeclustering { bottom-up agglomerative hierarchical clustering.">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -3396,7 +3401,7 @@
 <code>pub fn GMM::fit(Self, @moonvec.NDArray) -&gt; Self raise @spec.Refused</code>
 <a class="anchor" href="#api-cluster-gmm-fit" aria-label="Permalink to GMM::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>GMM</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>GMM</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-cluster-gmm-n-params" data-search="cluster method gmm::n_params pub fn gmm::n_params(self) -&gt; int32 returns the number of free parameters in the gaussian mixture.">
 <div class="api-item__sig">
@@ -3420,7 +3425,7 @@
 <code>pub fn GMM::predict(Self, @moonvec.NDArray) -&gt; Array[Int32] raise @spec.Refused</code>
 <a class="anchor" href="#api-cluster-gmm-predict" aria-label="Permalink to GMM::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>GMM</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>GMM</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--method" id="api-cluster-gmm-predict-proba" data-search="cluster method gmm::predict_proba pub fn gmm::predict_proba(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @spec.refused `predict_proba` on `gmm`: returns class probabilities for each row of x.">
 <div class="api-item__sig">
@@ -3428,7 +3433,7 @@
 <code>pub fn GMM::predict_proba(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @spec.Refused</code>
 <a class="anchor" href="#api-cluster-gmm-predict-proba" aria-label="Permalink to GMM::predict_proba" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict_proba</code> on <code>GMM</code>: Returns class probabilities for each row of x.</p>
+<p class="api-desc"><code>predict_proba</code> on <code>GMM</code>: returns class probabilities for each row of x.</p>
 </article>
 <article class="api-item api-item--struct" id="api-cluster-kmeans" data-search="cluster struct kmeans pub struct kmeans { k-means clustering with seeded k-means++ initialisation and lloyd iterations.">
 <div class="api-item__sig">
@@ -3453,7 +3458,7 @@
 <code>pub fn KMeans::fit(Self, @moonvec.NDArray) -&gt; Self raise @spec.Refused</code>
 <a class="anchor" href="#api-cluster-kmeans-fit" aria-label="Permalink to KMeans::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>KMeans</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>KMeans</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-cluster-kmeans-new" data-search="cluster method kmeans::new pub fn kmeans::new(k? : int32, max_iter? : int32, seed? : int32) -&gt; self raise @spec.refused creates an unfitted k-means model with `k` clusters (default `2`), `max_iter` (default `100`) and `seed` (default `42`).">
 <div class="api-item__sig">
@@ -3469,7 +3474,7 @@
 <code>pub fn KMeans::predict(Self, @moonvec.NDArray) -&gt; Array[Int32] raise @spec.Refused</code>
 <a class="anchor" href="#api-cluster-kmeans-predict" aria-label="Permalink to KMeans::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>KMeans</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>KMeans</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--enum" id="api-cluster-linkage" data-search="cluster enum linkage pub(all) enum linkage { public enum `linkage`.">
 <div class="api-item__sig">
@@ -3520,7 +3525,7 @@
 <code>pub fn PCA::fit(Self, @moonvec.NDArray) -&gt; Self raise @spec.Refused</code>
 <a class="anchor" href="#api-cluster-pca-fit" aria-label="Permalink to PCA::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>PCA</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>PCA</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-cluster-pca-inverse-transform" data-search="cluster method pca::inverse_transform pub fn pca::inverse_transform(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @spec.refused maps projected rows back into the original feature space.">
 <div class="api-item__sig">
@@ -3544,7 +3549,7 @@
 <code>pub fn PCA::transform(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @spec.Refused</code>
 <a class="anchor" href="#api-cluster-pca-transform" aria-label="Permalink to PCA::transform" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>transform</code> on <code>PCA</code>: Transforms x with the fitted transformer.</p>
+<p class="api-desc"><code>transform</code> on <code>PCA</code>: transforms x with the fitted transformer.</p>
 </article>
 <article class="api-item api-item--impl" id="api-cluster-pub-impl-spec-transformer-for-pca" data-search="cluster impl pub impl @spec.transformer for pca pub impl @spec.transformer for pca implements `transformer` for `pca`.">
 <div class="api-item__sig">
@@ -3561,7 +3566,7 @@
 <h2>conformal</h2>
 <p>Distribution-free prediction intervals and sets: split conformal, CQR and adaptive conformal inference.</p>
 </div>
-<h3 class="side-label" style="margin-top:26px">Values</h3>
+<h3 class="api-group">Values</h3>
 <article class="api-item api-item--function" id="api-conformal-empirical-coverage" data-search="conformal fn empirical_coverage pub fn empirical_coverage(arrayview[double], array[(double, double)]) -&gt; double empirical coverage fraction of `(lower, upper)` intervals against `y_true`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -3594,7 +3599,7 @@
 </div>
 <p class="api-desc">Produce Regularized Adaptive Prediction Sets (<code>RAPS</code>) penalizing tail classes beyond <code>k_reg</code>.</p>
 </article>
-<h3 class="side-label" style="margin-top:26px">Types and methods</h3>
+<h3 class="api-group">Types and methods</h3>
 <article class="api-item api-item--struct" id="api-conformal-adaptiveconformalinference" data-search="conformal struct adaptiveconformalinference pub struct adaptiveconformalinference { adaptive conformal inference (aci) online miscoverage rate controller for drifting streams.">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -3739,7 +3744,7 @@
 <h2>survival</h2>
 <p>Survival analysis: Kaplan-Meier, Nelson-Aalen, Cox, Weibull AFT, concordance index and log-rank tests.</p>
 </div>
-<h3 class="side-label" style="margin-top:26px">Values</h3>
+<h3 class="api-group">Values</h3>
 <article class="api-item api-item--function" id="api-survival-c-index" data-search="survival fn c_index pub fn c_index(arrayview[double], arrayview[bool], arrayview[double]) -&gt; double raise @spec.refused evaluate harrell&#x27;s c-index delegating directly to `@moonstat/metrics.concordance_index`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -3796,7 +3801,7 @@
 </div>
 <p class="api-desc">Compute two-sample log-rank survival test delegating directly to <code>@moonstat/hyp.log_rank_test</code>.</p>
 </article>
-<h3 class="side-label" style="margin-top:26px">Types and methods</h3>
+<h3 class="api-group">Types and methods</h3>
 <article class="api-item api-item--struct" id="api-survival-survforest" data-search="survival struct survforest pub struct survforest { non-parametric random survival forest (`survforest`) aggregating leaf cumulative hazard curves.">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -3831,7 +3836,7 @@
 <h2>causal</h2>
 <p>Causal inference: double machine learning partially linear regression, T-learner CATE and Qini coefficient.</p>
 </div>
-<h3 class="side-label" style="margin-top:26px">Values</h3>
+<h3 class="api-group">Values</h3>
 <article class="api-item api-item--function" id="api-causal-auuc-score" data-search="causal fn auuc_score pub fn auuc_score(arrayview[double], arrayview[int32], arrayview[double]) -&gt; double raise @spec.refused area under the uplift curve (`auuc_score`) via trapezoidal integration of the normalized qini curve.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -3872,7 +3877,7 @@
 </div>
 <p class="api-desc">T-Learner estimating Conditional Average Treatment Effects (CATE = mu_1(x) - mu_0(x)) using separate ridge outcome models on treated (<code>t == 1</code>) and control (<code>t == 0</code>) subsets.</p>
 </article>
-<h3 class="side-label" style="margin-top:26px">Types and methods</h3>
+<h3 class="api-group">Types and methods</h3>
 <article class="api-item api-item--struct" id="api-causal-dmlresult" data-search="causal struct dmlresult pub(all) struct dmlresult { result of cross-fitted double machine learning (`doublemlplr`) ate estimation.">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -3925,7 +3930,7 @@
 <h2>auto</h2>
 <p>AutoRegressor and AutoClassifier over k-fold CV, meta-features, ensemble weights and PSO/TPE tuning.</p>
 </div>
-<h3 class="side-label" style="margin-top:26px">Values</h3>
+<h3 class="api-group">Values</h3>
 <article class="api-item api-item--function" id="api-auto-caruana-ensemble-weights" data-search="auto fn caruana_ensemble_weights pub fn caruana_ensemble_weights(array[array[double]], array[double], n_steps? : int32) -&gt; array[double] raise @spec.refused caruana greedy ensemble selection with replacement minimizing validation mse. returns non-negative ensemble weights summing to `1.0`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -3990,7 +3995,7 @@
 </div>
 <p class="api-desc">Tune Ridge regularization using <code>@moonopt/bo.TpeOptimizer</code> (<code>AskTellOptimizer</code> + <code>fanova_importance</code>).</p>
 </article>
-<h3 class="side-label" style="margin-top:26px">Types and methods</h3>
+<h3 class="api-group">Types and methods</h3>
 <article class="api-item api-item--struct" id="api-auto-autoclassifier" data-search="auto struct autoclassifier pub struct autoclassifier { automated binary/multiclass model selection over a `@moondask.graph` dag using stratified k-fold cross-validation.">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -4017,7 +4022,7 @@
 <code>pub fn AutoClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -&gt; Self raise @spec.Refused</code>
 <a class="anchor" href="#api-auto-autoclassifier-fit" aria-label="Permalink to AutoClassifier::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>AutoClassifier</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>AutoClassifier</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-auto-autoclassifier-new" data-search="auto method autoclassifier::new pub fn autoclassifier::new(folds? : int32, seed? : int32) -&gt; self raise @spec.refused creates an autoclassifier with `folds` folds (default `3`) and shuffle `seed` (default `42`).">
 <div class="api-item__sig">
@@ -4033,7 +4038,7 @@
 <code>pub fn AutoClassifier::predict(Self, @moonvec.NDArray) -&gt; Array[Int32] raise @spec.Refused</code>
 <a class="anchor" href="#api-auto-autoclassifier-predict" aria-label="Permalink to AutoClassifier::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>AutoClassifier</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>AutoClassifier</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--method" id="api-auto-autoclassifier-predict-proba" data-search="auto method autoclassifier::predict_proba pub fn autoclassifier::predict_proba(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @spec.refused `predict_proba` on `autoclassifier`: returns class probabilities for each row of x.">
 <div class="api-item__sig">
@@ -4041,7 +4046,7 @@
 <code>pub fn AutoClassifier::predict_proba(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @spec.Refused</code>
 <a class="anchor" href="#api-auto-autoclassifier-predict-proba" aria-label="Permalink to AutoClassifier::predict_proba" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict_proba</code> on <code>AutoClassifier</code>: Returns class probabilities for each row of x.</p>
+<p class="api-desc"><code>predict_proba</code> on <code>AutoClassifier</code>: returns class probabilities for each row of x.</p>
 </article>
 <article class="api-item api-item--struct" id="api-auto-autoregressor" data-search="auto struct autoregressor pub struct autoregressor { tabular automl regressor that evaluates several candidate regressors with k-fold cv and keeps the best.">
 <div class="api-item__sig">
@@ -4068,7 +4073,7 @@
 <code>pub fn AutoRegressor::fit(Self, @moonvec.NDArray, Array[Double]) -&gt; Self raise @spec.Refused</code>
 <a class="anchor" href="#api-auto-autoregressor-fit" aria-label="Permalink to AutoRegressor::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>AutoRegressor</code>: Fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc"><code>fit</code> on <code>AutoRegressor</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
 <article class="api-item api-item--method" id="api-auto-autoregressor-new" data-search="auto method autoregressor::new pub fn autoregressor::new(folds? : int32, seed? : int32) -&gt; self raise @spec.refused creates an autoregressor with `folds` folds (default `3`) and shuffle `seed` (default `42`).">
 <div class="api-item__sig">
@@ -4084,7 +4089,7 @@
 <code>pub fn AutoRegressor::predict(Self, @moonvec.NDArray) -&gt; Array[Double] raise @spec.Refused</code>
 <a class="anchor" href="#api-auto-autoregressor-predict" aria-label="Permalink to AutoRegressor::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>AutoRegressor</code>: Predicts targets or labels for each row of x.</p>
+<p class="api-desc"><code>predict</code> on <code>AutoRegressor</code>: predicts targets or labels for each row of x.</p>
 </article>
 <article class="api-item api-item--struct" id="api-auto-clftrialresult" data-search="auto struct clftrialresult pub(all) struct clftrialresult { cross-validation result of one candidate classifier in an autoclassifier run.">
 <div class="api-item__sig">
@@ -4160,7 +4165,7 @@
 <h2>laws</h2>
 <p>Executable laws for k-fold bounds, ridge positivity, partitions and tree depth.</p>
 </div>
-<h3 class="side-label" style="margin-top:26px">Values</h3>
+<h3 class="api-group">Values</h3>
 <article class="api-item api-item--function" id="api-laws-class-index-valid" data-search="laws fn class_index_valid pub fn class_index_valid(int32, int32) -&gt; int32 formal law: a class index lies inside `[0, n_classes)`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -4292,7 +4297,7 @@
   <div class="foot">
     <div>
       <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="24" height="24"><span>moonml</span></a>
-      <p>Classical machine learning for MoonBit. Linear models, trees, boosting, neighbors, clustering and AutoML.</p>
+      <p>Classical machine learning for MoonBit: linear and kernel models, trees, boosting, neighbors, clustering, conformal intervals, survival and AutoML.</p>
     </div>
     <div>
       <h4>Pages</h4>

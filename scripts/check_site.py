@@ -56,6 +56,8 @@ def check_scrollbars(css):
             for m in re.finditer(prop + r"\s*:", css):
                 check(start <= m.start() < end, f"theme.css: {prop} used outside the @supports not selector guard at offset {m.start()}")
     check("@supports selector(::-webkit-scrollbar)" in css, "theme.css: missing @supports selector(::-webkit-scrollbar) block")
+    check("scroll-padding-top" in css, "theme.css: missing scroll-padding-top for sticky header anchors")
+    check(".api-group" in css, "theme.css: missing API group heading style")
 
 
 def check_css():
@@ -93,6 +95,7 @@ def check_common_page(name):
     check('<html lang="en"' in text, f'{name}: static HTML must default to <html lang="en">')
     check('name="viewport"' in text, f"{name}: missing viewport meta")
     check('<link rel="icon"' in text and "data:image/svg+xml," in text, f"{name}: missing favicon data URI")
+    check(text.count('name="theme-color"') == 2, f"{name}: expected light and dark theme-color meta tags")
     icon = re.search(r'<link rel="icon" href="([^"]+)"', text)
     if icon:
         href = icon.group(1)
@@ -131,6 +134,8 @@ def check_assets_js():
     for absent in ("Intl.DateTimeFormat", "timeZone", "scheduled", "moonml:lang", "zhPattern", "data-zh", "navigator.languages"):
         check(absent not in js, f"site.js: unexpected token `{absent}` (theme is two-state, English-only)")
     check('prefers-color-scheme: dark' in js, "site.js: initial theme must follow the system preference")
+    check('querySelector(".cp")' in js, "site.js: install copy feedback must target the copy label without rebuilding the button")
+    check("withinPre(selection.anchorNode)" in js, "site.js: select-all inside a code block must select that block")
 
     api_js = read(DOCS / "assets" / "api.js")
     check("api-search" in api_js and "dataset.search" in api_js or "data-search" in api_js, "api.js: missing search filter")
@@ -159,6 +164,8 @@ def check_pages_content():
     for anchor in toc:
         check(f'id="{anchor}"' in guide, f"guide.html: TOC anchor #{anchor} has no target")
     check('id="api-search"' in api, "api.html: missing search field")
+    check('class="api-group"' in api and '<h3 class="side-label"' not in api, "api.html: group headings must use api-group")
+    check('class="dhint"' in index and 'class="dhint"' in playground, "demo pages missing interaction hint")
     check('id="pkg-moonml"' in api and all(f'id="pkg-{p}"' in api for p in PACKAGES), "api.html: missing package section")
     entries = re.findall(r'<article class="api-item[^>]*>.*?</article>', api, re.S)
     check(len(entries) >= 100, f"api.html: expected over a hundred API entries, found {len(entries)}")

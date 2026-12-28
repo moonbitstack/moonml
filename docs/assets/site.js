@@ -29,24 +29,19 @@
     const active = document.activeElement;
     const tag = active && active.tagName ? active.tagName.toLowerCase() : "";
     if (tag === "input" || tag === "textarea") return;
-    const insidePre = active && active.closest ? active.closest("pre") : null;
-    if (insidePre) {
+    const selection = window.getSelection();
+    const withinPre = (node) => {
+      if (!node) return null;
+      const el = node.nodeType === 1 ? node : node.parentElement;
+      return el && el.closest ? el.closest("pre") : null;
+    };
+    const pre =
+      (active && active.closest ? active.closest("pre") : null) ||
+      (event.target && event.target.closest ? event.target.closest("pre") : null) ||
+      (selection && selection.rangeCount ? withinPre(selection.anchorNode) : null);
+    if (pre) {
       const range = document.createRange();
-      range.selectNodeContents(insidePre);
-      const selection = window.getSelection();
-      if (selection) {
-        selection.removeAllRanges();
-        selection.addRange(range);
-      }
-      event.preventDefault();
-      return;
-    }
-    const target = event.target;
-    const targetPre = target && target.closest ? target.closest("pre") : null;
-    if (targetPre) {
-      const range = document.createRange();
-      range.selectNodeContents(targetPre);
-      const selection = window.getSelection();
+      range.selectNodeContents(pre);
       if (selection) {
         selection.removeAllRanges();
         selection.addRange(range);
@@ -84,7 +79,8 @@
   document.querySelectorAll("[data-copy-text]").forEach((button) => {
     button.addEventListener("click", async () => {
       const ok = await copyText(button.getAttribute("data-copy-text") || "");
-      flashLabel(button, ok);
+      const label = button.querySelector(".cp") || button;
+      flashLabel(label, ok);
     });
   });
   document.querySelectorAll("[data-copy-code]").forEach((button) => {
@@ -133,14 +129,19 @@
     return media && media.matches ? "dark" : "light";
   };
   const themeLabel = document.querySelector("[data-theme-label]");
+  const themeButton = document.getElementById("theme-button");
   const applyTheme = () => {
     const resolved = resolveTheme();
     root.setAttribute("data-theme", resolved);
     root.style.colorScheme = resolved;
     if (themeLabel) themeLabel.textContent = resolved === "dark" ? "Dark" : "Light";
+    if (themeButton) {
+      const next = resolved === "dark" ? "light" : "dark";
+      themeButton.setAttribute("aria-label", "Switch to " + next + " theme");
+      themeButton.title = "Switch to " + next + " theme";
+    }
     document.dispatchEvent(new CustomEvent("moonml:theme", { detail: { theme: resolved } }));
   };
-  const themeButton = document.getElementById("theme-button");
   if (themeButton) {
     themeButton.addEventListener("click", () => {
       manual = resolveTheme() === "dark" ? "light" : "dark";
@@ -151,6 +152,21 @@
   if (media && media.addEventListener) media.addEventListener("change", () => { if (!manual) applyTheme(); });
   if (media && media.addListener) media.addListener(() => { if (!manual) applyTheme(); });
   applyTheme();
+
+  /* ---------- in-page anchor links scroll smoothly; cross-page hashes land instantly ---------- */
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target && event.target.closest ? event.target.closest('a[href*="#"]') : null;
+    if (!link || link.target === "_blank") return;
+    const url = new URL(link.href, location.href);
+    if (url.pathname !== location.pathname || url.search !== location.search || !url.hash) return;
+    const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    history.pushState(null, "", url.hash);
+  });
 
   /* ---------- guide table of contents active section ---------- */
   const tocLinks = Array.from(document.querySelectorAll(".toc a[href^='#']"));

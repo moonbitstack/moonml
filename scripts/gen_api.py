@@ -57,7 +57,7 @@ FIELD_DOCS = {
     "Kernel.Poly": "Polynomial kernel (gamma x·y + coef0)^degree.",
     "Kernel.Rbf": "Radial basis function kernel exp(-gamma ||x-y||²).",
     "Kernel.Sigmoid": "Sigmoid kernel tanh(gamma x·y + coef0).",
-    "SplitCriterion.Gini": "Gini impurity impurity gain.",
+    "SplitCriterion.Gini": "Gini impurity gain.",
     "SplitCriterion.Entropy": "Shannon entropy information gain.",
     "Linkage.Single": "Distance between the closest pair of points.",
     "Linkage.Complete": "Distance between the farthest pair of points.",
@@ -308,7 +308,9 @@ def describe(item, docs):
             leaf = sym.split("::", 1)[1]
             owner = sym.split("::", 1)[0]
             if leaf in METHOD_DOCS:
-                return "`%s` on `%s`: %s" % (leaf, owner, METHOD_DOCS[leaf])
+                doc = METHOD_DOCS[leaf]
+                doc = doc[:1].lower() + doc[1:] if doc else doc
+                return "`%s` on `%s`: %s" % (leaf, owner, doc)
         return "Function `%s` in package `moonml`." % sym
     if kind in ("struct", "enum", "suberror"):
         key = "type:" + sym
@@ -422,7 +424,7 @@ def render_package(pkg, items, docs):
     for label, group in sections:
         if not group:
             continue
-        rendered.append('<h3 class="side-label" style="margin-top:26px">%s</h3>' % esc(label))
+        rendered.append('<h3 class="api-group">%s</h3>' % esc(label))
         for it in group:
             rendered.append(render_item(it, docs))
             count += 1
@@ -475,7 +477,7 @@ FOOTER = """<footer class="site-footer">
   <div class="foot">
     <div>
       <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="24" height="24"><span>moonml</span></a>
-      <p>Classical machine learning for MoonBit. Linear models, trees, boosting, neighbors, clustering and AutoML.</p>
+      <p>Classical machine learning for MoonBit: linear and kernel models, trees, boosting, neighbors, clustering, conformal intervals, survival and AutoML.</p>
     </div>
     <div>
       <h4>Pages</h4>
@@ -504,6 +506,8 @@ def page_intro(pkg_count, item_count, nav, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>moonml &mdash; API reference</title>
 <meta name="description" content="Complete API reference for moonml: every public type, function, method and trait across all packages.">
+<meta name="theme-color" content="#f8f9fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="__FAVICON__">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -524,7 +528,10 @@ __HEADER__
     </header>
     <div class="api-layout">
       <aside class="api-side" aria-label="API navigation">
-        <input class="api-search" id="api-search" type="search" placeholder="Filter API&hellip;" aria-label="Filter API" autocomplete="off" spellcheck="false">
+        <div class="api-search-wrap">
+          <input class="api-search" id="api-search" type="search" placeholder="Filter API&hellip;" aria-label="Filter API" autocomplete="off" spellcheck="false">
+          <span class="api-kbd" aria-hidden="true">/</span>
+        </div>
         <p class="api-count" id="api-shown">__ITEM_COUNT__ / __ITEM_COUNT__</p>
         <p class="side-label">Packages</p>
         <nav class="api-nav">

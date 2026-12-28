@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>moonml &mdash; Classical machine learning for MoonBit</title>
 <meta name="description" content="moonml is a classical machine-learning library for MoonBit: linear and kernel models, trees, gradient boosting, nearest neighbors, clustering, conformal prediction, survival, causal inference, explainability and AutoML.">
+<meta name="theme-color" content="#f8f9fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 29.5C10.5 29.5 12.5 10.5 20 10.5C27.5 10.5 29.5 29.5 36 29.5' fill='none' stroke='%232f6bf0' stroke-width='4.4' stroke-linecap='round'/%3E%3Ccircle cx='27.4' cy='15.2' r='3.1' fill='%232f6bf0'/%3E%3Ccircle cx='12.6' cy='24.8' r='2.4' fill='%2338b2ac'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +55,7 @@
           <a class="pill" href="guide.html"><span>Read the guide</span> <span aria-hidden="true">&rarr;</span></a>
           <a class="textlink" href="api.html">API reference</a>
         </div>
-        <button class="install" type="button" data-copy-text="moon add moonbitstack/moonml">
+        <button class="install" type="button" data-copy-text="moon add moonbitstack/moonml" title="Copy install command">
           <span class="d">$</span><span>moon add moonbitstack/moonml</span><span class="cp">Copy</span>
         </button>
       </div>
@@ -81,6 +83,7 @@
             <button type="button" class="aux" data-demo-clear>Clear</button>
           </div>
         </div>
+        <figcaption class="dhint">Click the plane to add a sample &middot; Shift-click removes the nearest one</figcaption>
       </figure>
     </section>
 
@@ -94,7 +97,7 @@
     <section class="section" id="packages">
       <div class="sec">
         <div class="sec-head">
-          <div class="sec-kicker" style="margin-bottom:14px">01 &mdash; Packages</div>
+          <div class="sec-kicker">01 &mdash; Packages</div>
           <h2>A single estimator contract, thirteen quiet packages.</h2>
           <p>Every model implements Regressor, Classifier or Transformer, so pipelines compose from plain values.</p>
         </div>
@@ -119,7 +122,7 @@
     <section class="section" id="strategies">
       <div class="sec">
         <div class="sec-head">
-          <div class="sec-kicker" style="margin-bottom:14px">02 &mdash; Gradient boosting</div>
+          <div class="sec-kicker">02 &mdash; Gradient boosting</div>
           <h2>Four strategies, one ensemble.</h2>
           <p>Regressor and classifier share one kernel; the model interface does not change.</p>
         </div>
@@ -170,7 +173,7 @@
     <section class="section" id="listing">
       <div class="sec">
         <div class="sec-head">
-          <div class="sec-kicker" style="margin-bottom:14px">03 &mdash; Listing</div>
+          <div class="sec-kicker">03 &mdash; Listing</div>
           <h2>Build, fit, predict.</h2>
           <p>Inputs are NDArray matrices; invalid shapes and unfitted models raise one Refused error.</p>
         </div>
@@ -209,7 +212,7 @@ test {
   <div class="foot">
     <div>
       <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="24" height="24"><span>moonml</span></a>
-      <p>Classical machine learning for MoonBit. Linear models, trees, boosting, neighbors, clustering and AutoML.</p>
+      <p>Classical machine learning for MoonBit: linear and kernel models, trees, boosting, neighbors, clustering, conformal intervals, survival and AutoML.</p>
     </div>
     <div>
       <h4>Pages</h4>
