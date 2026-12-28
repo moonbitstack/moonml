@@ -82,17 +82,22 @@ def check_logo():
     check(svg.lstrip().startswith("<?xml") or svg.lstrip().startswith("<svg"), "logo.svg: unexpected root")
     check('xmlns="http://www.w3.org/2000/svg"' in svg, "logo.svg: missing SVG namespace")
     check("<rect" not in svg, "logo.svg: logo should not sit inside a rectangle container")
-    check(svg.count("C") >= 2, "logo.svg: expected smooth curved links")
-    check(svg.count("<circle") == 4, "logo.svg: expected four ring nodes")
-    check("linearGradient" in svg, "logo.svg: expected the blue-to-teal gradient")
-    for name, label in (("logo-boundary.svg", "boundary easter egg"), ("logo-graph.svg", "graph easter egg")):
+    check(svg.count("<path") == 1, "logo.svg: expected the single node-graph path")
+    check("linearGradient" in svg and 'fill="url(#ml-g)"' in svg, "logo.svg: expected the blue-to-teal gradient fill")
+    check("M249.709714 615.424" in svg, "logo.svg: main mark must keep the provided four-node geometry")
+    checks = (
+        ("logo-boundary.svg", "M5 28.5", "boundary easter egg"),
+        ("logo-graph.svg", "M783.969295 0.040105", "graph easter egg"),
+    )
+    for name, marker, label in checks:
         extra = DOCS / "assets" / name
         check(extra.exists(), f"docs/assets/{name} missing ({label})")
         if extra.exists():
             text = read(extra)
             check('xmlns="http://www.w3.org/2000/svg"' in text, f"{name}: missing SVG namespace")
             check("<rect" not in text, f"{name}: logo should not sit inside a rectangle container")
-            check("linearGradient" in text and "<circle" in text, f"{name}: expected gradient and node circles")
+            check("linearGradient" in text and "<path" in text, f"{name}: expected gradient fill on a path")
+            check(marker in text, f"{name}: mark must keep the provided geometry")
             check(text != svg, f"{name}: easter egg must differ from the main mark")
 
 

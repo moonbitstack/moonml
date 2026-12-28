@@ -1,14 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" role="img" aria-label="moonml">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none" role="img" aria-label="moonml">
   <defs>
-    <linearGradient id="ml-g" x1="6" y1="34" x2="34" y2="6" gradientUnits="userSpaceOnUse">
+    <linearGradient id="ml-g" x1="90" y1="934" x2="934" y2="90" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#3f6bf5"/>
       <stop offset="0.55" stop-color="#2f8fdc"/>
       <stop offset="1" stop-color="#25b3a0"/>
     </linearGradient>
   </defs>
-  <path d="M29.23 17.03 C28.86 13.26 26.74 11.14 22.97 10.77 M20 12.2 V27.8 M17.03 29.23 C13.26 28.86 11.14 26.74 10.77 22.97" stroke="url(#ml-g)" stroke-width="2.5" stroke-linecap="round"/>
-  <circle cx="20" cy="7.8" r="4.2" stroke="url(#ml-g)" stroke-width="2.5"/>
-  <circle cx="32.2" cy="20" r="4.2" stroke="url(#ml-g)" stroke-width="2.5"/>
-  <circle cx="20" cy="32.2" r="4.2" stroke="url(#ml-g)" stroke-width="2.5"/>
-  <circle cx="7.8" cy="20" r="4.2" stroke="url(#ml-g)" stroke-width="2.5"/>
+  <path d="M249.709714 615.424a146.285714 146.285714 0 1 1 29.915429-43.227429l172.178286 172.178286c10.752-4.900571 22.235429-8.484571 34.230857-10.678857V290.377143a146.285714 146.285714 0 1 1 146.066285-60.489143l162.084572 162.084571a146.285714 146.285714 0 1 1-36.571429 36.571429L595.529143 266.386286a145.554286 145.554286 0 0 1-57.782857 23.917714v443.392a146.285714 146.285714 0 1 1-129.170286 40.594286L249.709714 615.424zM512 219.428571a73.142857 73.142857 0 1 0 0-146.285714 73.142857 73.142857 0 0 0 0 146.285714z m365.714286 365.714286a73.142857 73.142857 0 1 0 0-146.285714 73.142857 73.142857 0 0 0 0 146.285714z m-365.714286 365.714286a73.142857 73.142857 0 1 0 0-146.285714 73.142857 73.142857 0 0 0 0 146.285714zM146.285714 585.142857a73.142857 73.142857 0 1 0 0-146.285714 73.142857 73.142857 0 1 0 0 146.285714z" fill="url(#ml-g)"/>
 </svg>
