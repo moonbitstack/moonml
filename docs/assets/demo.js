@@ -17,10 +17,19 @@ function loadEngine() {
 const ALGO_NOTES = {
   ridge: "Ridge regression fits a linear score on the 0/1 labels with an L2 penalty; the plane is shaded by the clipped prediction around 0.5.",
   logistic: "Logistic regression fits a linear log-odds boundary by Newton-Raphson; shading follows the predicted probability of class 1.",
-  forest: "A random forest of 12 CART regression trees averages its 0/1 label predictions; shading crosses 0.5 at the ensemble boundary.",
-  gbdt: "24 shallow gradient-boosted trees fit the 0/1 labels in sequence; shading follows the boosted score around 0.5.",
+  forest: "A random forest of CART regression trees averages its 0/1 label predictions; shading crosses 0.5 at the ensemble boundary.",
+  gbdt: "Shallow gradient-boosted trees fit the 0/1 labels in sequence; shading follows the boosted score around 0.5.",
   knn: "k-nearest-neighbour classification on a Flat L2 index; the plane shows the majority vote of the k nearest samples.",
-  kmeans: "KMeans with k = 2 ignores labels and partitions the plane by nearest centroid; shading marks the assigned cluster.",
+  kmeans: "KMeans ignores labels and partitions the plane by nearest centroid; shading marks the assigned cluster.",
+};
+
+const PARAM_TITLES = {
+  ridge: "Regularization",
+  logistic: "Regularization",
+  forest: "Ensemble",
+  gbdt: "Boosting",
+  knn: "Neighborhood",
+  kmeans: "Clustering",
 };
 
 function parseHex(value) {
@@ -49,6 +58,9 @@ function mount(root) {
   const datasetButtons = Array.from(root.querySelectorAll("[data-dataset]"));
   const kInput = root.querySelector("[data-demo-k]");
   const kOut = root.querySelector("[data-demo-k-out]");
+  const paramInputs = Array.from(root.querySelectorAll("[data-param]"));
+  const paramGroups = Array.from(root.querySelectorAll("[data-param-group]"));
+  const paramTitle = root.querySelector("[data-param-title]");
   const wide = root.classList.contains("demo--wide") || !!root.querySelector(".demo--wide");
   const paletteSource = root.querySelector(".demo") || root;
 
@@ -58,6 +70,15 @@ function mount(root) {
     algo: root.dataset.initialAlgo || "logistic",
     cls: 0,
     k: 5,
+    params: {
+      alpha: 0.25,
+      c: 8,
+      forest_trees: 12,
+      forest_depth: 4,
+      gbdt_trees: 24,
+      gbdt_depth: 2,
+      kmeans_k: 2,
+    },
     dataset: root.dataset.initialDataset || "clusters",
     result: null,
     error: "",
@@ -71,10 +92,10 @@ function mount(root) {
       return (v && v.trim()) || fallback;
     };
     return {
-      bg: parseHex(read("--plot-bg", "#f0f2f6")),
-      c0: parseHex(read("--plot-c0", "#d9e4fb")),
-      c1: parseHex(read("--plot-c1", "#d3ebe4")),
-      ink: parseHex(read("--plot-ink", "#151a22")),
+      bg: parseHex(read("--plot-bg", "#f1f5fa")),
+      c0: parseHex(read("--plot-c0", "#dbe6fb")),
+      c1: parseHex(read("--plot-c1", "#d0eee9")),
+      ink: parseHex(read("--plot-ink", "#121826")),
     };
   };
 
@@ -107,6 +128,10 @@ function mount(root) {
   const updateNote = () => {
     const note = root.querySelector("[data-demo-note]") || document.querySelector("[data-demo-note]");
     if (note) note.textContent = ALGO_NOTES[state.algo] || "";
+    if (paramTitle) paramTitle.textContent = PARAM_TITLES[state.algo] || "Hyperparameters";
+    paramGroups.forEach((group) => {
+      group.hidden = group.dataset.paramGroup !== state.algo;
+    });
   };
 
   const updateMetrics = () => {
@@ -156,6 +181,61 @@ function mount(root) {
         }
       }
     }
+
+    const ticks = [0.25, 0.5, 0.75];
+    ctx.save();
+    ctx.strokeStyle = rgba(pal.ink, 0.08);
+    ctx.lineWidth = Math.max(1, dpr * 0.75);
+    ticks.forEach((t) => {
+      const gx = Math.round(t * W) + 0.5;
+      const gy = Math.round((1 - t) * H) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx, H);
+      ctx.moveTo(0, gy);
+      ctx.lineTo(W, gy);
+      ctx.stroke();
+    });
+    const tickLen = 4.5 * dpr;
+    ctx.strokeStyle = rgba(pal.ink, 0.28);
+    ctx.lineWidth = Math.max(1, dpr * 0.9);
+    ticks.forEach((t) => {
+      const gx = Math.round(t * W) + 0.5;
+      const gy = Math.round((1 - t) * H) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(gx, H);
+      ctx.lineTo(gx, H - tickLen);
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx, tickLen);
+      ctx.moveTo(0, gy);
+      ctx.lineTo(tickLen, gy);
+      ctx.moveTo(W, gy);
+      ctx.lineTo(W - tickLen, gy);
+      ctx.stroke();
+    });
+    const cx = Math.round(0.5 * W) + 0.5;
+    const cy = Math.round(0.5 * H) + 0.5;
+    const arm = 5 * dpr;
+    ctx.beginPath();
+    ctx.moveTo(cx - arm, cy);
+    ctx.lineTo(cx + arm, cy);
+    ctx.moveTo(cx, cy - arm);
+    ctx.lineTo(cx, cy + arm);
+    ctx.stroke();
+
+    ctx.font = Math.round(9 * dpr) + 'px "IBM Plex Mono", Consolas, monospace';
+    ctx.fillStyle = rgba(pal.ink, 0.42);
+    ctx.textBaseline = "bottom";
+    ctx.textAlign = "center";
+    ticks.forEach((t) => {
+      ctx.fillText(t.toFixed(2), t * W, H - 6 * dpr);
+    });
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    ticks.forEach((t) => {
+      ctx.fillText(t.toFixed(2), 7 * dpr, (1 - t) * H);
+    });
+    ctx.restore();
 
     const radius = Math.max(3.4, Math.min(W, H) * 0.013) * dpr;
     for (const p of state.points) {
@@ -217,7 +297,11 @@ function mount(root) {
     const request = {
       algo: state.algo,
       points: state.points,
-      k: state.algo === "knn" ? state.k : state.algo === "kmeans" ? 2 : 1,
+      k: state.algo === "knn" ? state.k : state.algo === "kmeans" ? state.params.kmeans_k : 1,
+      alpha: state.params.alpha,
+      c: state.params.c,
+      n_estimators: state.algo === "forest" ? state.params.forest_trees : state.params.gbdt_trees,
+      max_depth: state.algo === "forest" ? state.params.forest_depth : state.params.gbdt_depth,
       gw: wide ? 120 : 96,
       gh: wide ? 64 : 64,
     };
@@ -308,6 +392,21 @@ function mount(root) {
       if (state.algo === "knn") scheduleTrain();
     });
   }
+  paramInputs.forEach((input) => {
+    const key = input.dataset.param;
+    const out = root.querySelector('[data-param-out="' + key + '"]');
+    if (key in state.params) {
+      const val = Number(input.value);
+      if (!Number.isNaN(val)) state.params[key] = val;
+      if (out) out.textContent = String(state.params[key]);
+    }
+    input.addEventListener("input", () => {
+      const val = Number(input.value);
+      if (!Number.isNaN(val)) state.params[key] = val;
+      if (out) out.textContent = String(val);
+      scheduleTrain();
+    });
+  });
 
   canvas.addEventListener("pointerdown", (event) => {
     const rect = canvas.getBoundingClientRect();

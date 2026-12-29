@@ -65,6 +65,17 @@ fn parse_points(root : Json) -> Array[(Double, Double, Int32)] raise BadInput {
 }
 
 ///|
+fn clamp_double(v : Double, lo : Double, hi : Double) -> Double {
+  if v < lo {
+    lo
+  } else if v > hi {
+    hi
+  } else {
+    v
+  }
+}
+
+///|
 fn train_json(request : String) -> Json raise {
   let root = @json.parse(request)
   let algo = field_string(root, "algo", "logistic")
@@ -89,7 +100,8 @@ fn train_json(request : String) -> Json raise {
   let mut value = 0.0
   let centroids : Array[Array[Double]] = []
   if algo == "ridge" {
-    let model = @moonml.ridge(alpha=0.25).fit(x, ys_d)
+    let alpha = clamp_double(field_double(root, "alpha", 0.25), 0.05, 10.0)
+    let model = @moonml.ridge(alpha~).fit(x, ys_d)
     let scores = model.predict(g)
     for i = 0; i < cells; i = i + 1 {
       grid[i] = round_digit(scores[i])
@@ -97,7 +109,8 @@ fn train_json(request : String) -> Json raise {
     let pred = model.predict(x)
     value = count_correct(ys_d, pred).to_double() / n.to_double()
   } else if algo == "logistic" {
-    let model = @moonml.logistic(c=8.0).fit(x, ys_i)
+    let c = clamp_double(field_double(root, "c", 8.0), 0.25, 32.0)
+    let model = @moonml.logistic(c~).fit(x, ys_i)
     let scores = model.predict_proba(g)
     let (_, cols, data) = @spec.to_flat_2d(scores)
     for i = 0; i < cells; i = i + 1 {
@@ -106,9 +119,15 @@ fn train_json(request : String) -> Json raise {
     let pred = model.predict(x)
     value = @spec.accuracy_score(ys_i, pred)
   } else if algo == "forest" {
+    let n_estimators = clamp_int(
+      field_double(root, "n_estimators", 12.0),
+      2,
+      36,
+    )
+    let max_depth = clamp_int(field_double(root, "max_depth", 4.0), 1, 8)
     let model = @tree.RandomForestRegressor::new(
-      n_estimators=12,
-      max_depth=4,
+      n_estimators~,
+      max_depth~,
       seed=42,
     ).fit(x, ys_d)
     let scores = model.predict(g)
@@ -118,7 +137,13 @@ fn train_json(request : String) -> Json raise {
     let pred = model.predict(x)
     value = count_correct(ys_d, pred).to_double() / n.to_double()
   } else if algo == "gbdt" {
-    let model = @moonml.gbdt(n_estimators=24, learning_rate=0.2, max_depth=2).fit(
+    let n_estimators = clamp_int(
+      field_double(root, "n_estimators", 24.0),
+      4,
+      60,
+    )
+    let max_depth = clamp_int(field_double(root, "max_depth", 2.0), 1, 4)
+    let model = @moonml.gbdt(n_estimators~, learning_rate=0.2, max_depth~).fit(
       x, ys_d,
     )
     let scores = model.predict(g)

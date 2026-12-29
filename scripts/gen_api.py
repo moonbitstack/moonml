@@ -449,27 +449,32 @@ def render_package(pkg, items, docs):
 FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='ml-g' x1='90' y1='934' x2='934' y2='90' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%233f6bf5'/%3E%3Cstop offset='.55' stop-color='%232f8fdc'/%3E%3Cstop offset='1' stop-color='%2325b3a0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M249.709714 615.424a146.285714 146.285714 0 1 1 29.915429-43.227429l172.178286 172.178286c10.752-4.900571 22.235429-8.484571 34.230857-10.678857V290.377143a146.285714 146.285714 0 1 1 146.066285-60.489143l162.084572 162.084571a146.285714 146.285714 0 1 1-36.571429 36.571429L595.529143 266.386286a145.554286 145.554286 0 0 1-57.782857 23.917714v443.392a146.285714 146.285714 0 1 1-129.170286 40.594286L249.709714 615.424zM512 219.428571a73.142857 73.142857 0 1 0 0-146.285714 73.142857 73.142857 0 0 0 0 146.285714z m365.714286 365.714286a73.142857 73.142857 0 1 0 0-146.285714 73.142857 73.142857 0 0 0 0 146.285714z m-365.714286 365.714286a73.142857 73.142857 0 1 0 0-146.285714 73.142857 73.142857 0 0 0 0 146.285714zM146.285714 585.142857a73.142857 73.142857 0 1 0 0-146.285714 73.142857 73.142857 0 1 0 0 146.285714z' fill='url(%23ml-g)'/%3E%3C/svg%3E"
 
 HEADER = """<header class="site-header">
-  <div class="bar">
-    <a class="brand" href="index.html" aria-label="moonml overview">
-      <img src="assets/logo.svg" alt="" width="24" height="24" data-logo>
-      <span>moonml</span>
-    </a>
-    <nav class="mainnav" aria-label="Primary">
-      <a href="index.html">Overview</a>
-      <a href="guide.html">Guide</a>
-      <a href="api.html" aria-current="page">Reference</a>
-      <a href="playground.html">Playground</a>
-    </nav>
-    <div class="tools">
-      <button class="toolbtn" id="theme-button" type="button" aria-label="Toggle light or dark theme">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor" stroke="none"/></svg>
-        <span class="toolbtn__label" data-theme-label>Light</span>
-      </button>
-      <a class="repo-link" href="https://github.com/moonbitstack/moonml" target="_blank" rel="noopener" aria-label="GitHub repository">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.1-.9-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4a3.1 3.1 0 0 1 .8-2.1c-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.6v2.3c0 .2.1.5.5.4A8 8 0 0 0 8 .2z"/></svg>
-        <span>GitHub</span>
+  <div class="mast-top">
+    <div class="mast-inner mast-top__row">
+      <a class="brand" href="index.html" aria-label="moonml overview">
+        <img src="assets/logo.svg" alt="" width="20" height="20" data-logo>
+        <span>moonml</span>
       </a>
+      <span class="mast-meta">v<!--gen:version-->0.3.2<!--/gen--> &middot; wasm &middot; wasm-gc &middot; js &middot; native</span>
+      <div class="tools">
+        <button class="toolbtn" id="theme-button" type="button" aria-label="Toggle light or dark theme">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor" stroke="none"/></svg>
+          <span class="toolbtn__label" data-theme-label>Light</span>
+        </button>
+        <a class="repo-link" href="https://github.com/moonbitstack/moonml" target="_blank" rel="noopener" aria-label="GitHub repository">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.1-.9-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4a3.1 3.1 0 0 1 .8-2.1c-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.6v2.3c0 .2.1.5.5.4A8 8 0 0 0 8 .2z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
     </div>
+  </div>
+  <div class="mast-nav">
+    <nav class="mast-inner mainnav" aria-label="Primary">
+      <a href="index.html"><span>Overview</span></a>
+      <a href="guide.html"><span>Guide</span></a>
+      <a href="api.html" aria-current="page"><span>Reference</span></a>
+      <a href="playground.html"><span>Playground</span></a>
+    </nav>
   </div>
 </header>"""
 
@@ -506,8 +511,8 @@ def page_intro(pkg_count, item_count, nav, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>moonml &mdash; API reference</title>
 <meta name="description" content="Complete API reference for moonml: every public type, function, method and trait across all packages.">
-<meta name="theme-color" content="#f8f9fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfcfe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="__FAVICON__">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

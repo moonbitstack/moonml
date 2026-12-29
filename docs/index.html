@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>moonml &mdash; Classical machine learning for MoonBit</title>
 <meta name="description" content="moonml is a classical machine-learning library for MoonBit: linear and kernel models, trees, gradient boosting, nearest neighbors, clustering, conformal prediction, survival, causal inference, explainability and AutoML.">
-<meta name="theme-color" content="#f8f9fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfcfe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='ml-g' x1='90' y1='934' x2='934' y2='90' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%233f6bf5'/%3E%3Cstop offset='.55' stop-color='%232f8fdc'/%3E%3Cstop offset='1' stop-color='%2325b3a0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M249.709714 615.424a146.285714 146.285714 0 1 1 29.915429-43.227429l172.178286 172.178286c10.752-4.900571 22.235429-8.484571 34.230857-10.678857V290.377143a146.285714 146.285714 0 1 1 146.066285-60.489143l162.084572 162.084571a146.285714 146.285714 0 1 1-36.571429 36.571429L595.529143 266.386286a145.554286 145.554286 0 0 1-57.782857 23.917714v443.392a146.285714 146.285714 0 1 1-129.170286 40.594286L249.709714 615.424zM512 219.428571a73.142857 73.142857 0 1 0 0-146.285714 73.142857 73.142857 0 0 0 0 146.285714z m365.714286 365.714286a73.142857 73.142857 0 1 0 0-146.285714 73.142857 73.142857 0 0 0 0 146.285714z m-365.714286 365.714286a73.142857 73.142857 0 1 0 0-146.285714 73.142857 73.142857 0 0 0 0 146.285714zM146.285714 585.142857a73.142857 73.142857 0 1 0 0-146.285714 73.142857 73.142857 0 1 0 0 146.285714z' fill='url(%23ml-g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,27 +18,32 @@
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="bar">
-    <a class="brand" href="index.html" aria-label="moonml overview">
-      <img src="assets/logo.svg" alt="" width="24" height="24" data-logo>
-      <span>moonml</span>
-    </a>
-    <nav class="mainnav" aria-label="Primary">
+  <div class="mast-top">
+    <div class="mast-inner mast-top__row">
+      <a class="brand" href="index.html" aria-label="moonml overview">
+        <img src="assets/logo.svg" alt="" width="20" height="20" data-logo>
+        <span>moonml</span>
+      </a>
+      <span class="mast-meta">v<!--gen:version-->0.3.2<!--/gen--> &middot; wasm &middot; wasm-gc &middot; js &middot; native</span>
+      <div class="tools">
+        <button class="toolbtn" id="theme-button" type="button" aria-label="Toggle light or dark theme">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor" stroke="none"/></svg>
+          <span class="toolbtn__label" data-theme-label>Light</span>
+        </button>
+        <a class="repo-link" href="https://github.com/moonbitstack/moonml" target="_blank" rel="noopener" aria-label="GitHub repository">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.1-.9-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4a3.1 3.1 0 0 1 .8-2.1c-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.6v2.3c0 .2.1.5.5.4A8 8 0 0 0 8 .2z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="mast-nav">
+    <nav class="mast-inner mainnav" aria-label="Primary">
       <a href="index.html" aria-current="page"><span>Overview</span></a>
       <a href="guide.html"><span>Guide</span></a>
       <a href="api.html"><span>Reference</span></a>
       <a href="playground.html"><span>Playground</span></a>
     </nav>
-    <div class="tools">
-      <button class="toolbtn" id="theme-button" type="button" aria-label="Toggle light or dark theme">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor" stroke="none"/></svg>
-        <span class="toolbtn__label" data-theme-label>Light</span>
-      </button>
-      <a class="repo-link" href="https://github.com/moonbitstack/moonml" target="_blank" rel="noopener" aria-label="GitHub repository">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.1-.9-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4a3.1 3.1 0 0 1 .8-2.1c-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.6v2.3c0 .2.1.5.5.4A8 8 0 0 0 8 .2z"/></svg>
-        <span>GitHub</span>
-      </a>
-    </div>
   </div>
 </header>
 
@@ -101,20 +106,31 @@
           <h2>A single estimator contract, thirteen quiet packages.</h2>
           <p>Every model implements Regressor, Classifier or Transformer, so pipelines compose from plain values.</p>
         </div>
-        <div class="pkg-list">
-          <a class="pkg" href="api.html#pkg-moonml"><span class="n">01</span><div><h3>moonml</h3><p>Root facade: matrix, scalers, linear and kernel models, trees, GBDT, kNN, clustering, AutoML and conformal estimators.</p></div></a>
-          <a class="pkg" href="api.html#pkg-spec"><span class="n">02</span><div><h3>moonml/spec</h3><p>Refused error, NDArray helpers, estimator traits, pipelines and recipes, metrics, drift detectors, XAI and verification.</p></div></a>
-          <a class="pkg" href="api.html#pkg-preprocess"><span class="n">03</span><div><h3>moonml/preprocess</h3><p>Standard, min-max, robust, max-abs and power scalers, kNN imputation, SMOTE, target statistics and polynomial features.</p></div></a>
-          <a class="pkg" href="api.html#pkg-linear"><span class="n">04</span><div><h3>moonml/linear</h3><p>OLS, Ridge, Lasso, ElasticNet, box-constrained and GLM regressors, logistic and softmax models, naive Bayes, SVC, SVR, MLP.</p></div></a>
-          <a class="pkg" href="api.html#pkg-tree"><span class="n">05</span><div><h3>moonml/tree</h3><p>CART trees, random forests and extra trees for regression and classification, isolation forest and stacking utilities.</p></div></a>
-          <a class="pkg" href="api.html#pkg-gbdt"><span class="n">06</span><div><h3>moonml/gbdt</h3><p>GBDT regressor and classifier with Exact, Histogram, SecondOrder and Symmetric strategies, GOSS and SHAP contributions.</p></div></a>
-          <a class="pkg" href="api.html#pkg-neighbors"><span class="n">07</span><div><h3>moonml/neighbors</h3><p>KNN regression and classification, kNN graph, local outlier factor and kernel density on moonvec/index backends.</p></div></a>
-          <a class="pkg" href="api.html#pkg-cluster"><span class="n">08</span><div><h3>moonml/cluster</h3><p>KMeans, DBSCAN, GMM, agglomerative clustering, PCA, NMF, spectral clustering, silhouette and cellular automata.</p></div></a>
-          <a class="pkg" href="api.html#pkg-conformal"><span class="n">09</span><div><h3>moonml/conformal</h3><p>Split conformal regressors, conformalized quantile regression, adaptive prediction sets and empirical coverage.</p></div></a>
-          <a class="pkg" href="api.html#pkg-survival"><span class="n">10</span><div><h3>moonml/survival</h3><p>Kaplan-Meier, Nelson-Aalen, Cox, Weibull AFT, concordance index and log-rank tests.</p></div></a>
-          <a class="pkg" href="api.html#pkg-causal"><span class="n">11</span><div><h3>moonml/causal</h3><p>Double machine learning partially linear regression, T-learner CATE and the Qini coefficient.</p></div></a>
-          <a class="pkg" href="api.html#pkg-auto"><span class="n">12</span><div><h3>moonml/auto</h3><p>AutoRegressor and AutoClassifier over k-fold CV, meta-features, ensemble weights, PSO and TPE tuning.</p></div></a>
-          <a class="pkg" href="api.html#pkg-laws"><span class="n">13</span><div><h3>moonml/laws</h3><p>Machine-checked laws for k-fold bounds, ridge positivity, partitions and tree depth.</p></div></a>
+        <div class="pkg-atlas">
+          <a class="pkg pkg-featured" href="api.html#pkg-moonml">
+            <span class="n">01</span>
+            <div class="pkg-featured__body">
+              <div class="pkg-featured__head">
+                <h3>moonml</h3>
+                <span class="pkg-tag">Root facade</span>
+              </div>
+              <p>Matrix constructors, scalers, linear and kernel models, trees, GBDT, kNN, clustering, AutoML and conformal estimators re-exported behind a single import.</p>
+            </div>
+          </a>
+          <div class="pkg-grid">
+            <a class="pkg" href="api.html#pkg-spec"><span class="n">02</span><div><h3>moonml/spec</h3><p>Refused error, NDArray helpers, estimator traits, pipelines and recipes, metrics, drift detectors, XAI and verification.</p></div></a>
+            <a class="pkg" href="api.html#pkg-preprocess"><span class="n">03</span><div><h3>moonml/preprocess</h3><p>Standard, min-max, robust, max-abs and power scalers, kNN imputation, SMOTE, target statistics and polynomial features.</p></div></a>
+            <a class="pkg" href="api.html#pkg-linear"><span class="n">04</span><div><h3>moonml/linear</h3><p>OLS, Ridge, Lasso, ElasticNet, box-constrained and GLM regressors, logistic and softmax models, naive Bayes, SVC, SVR, MLP.</p></div></a>
+            <a class="pkg" href="api.html#pkg-tree"><span class="n">05</span><div><h3>moonml/tree</h3><p>CART trees, random forests and extra trees for regression and classification, isolation forest and stacking utilities.</p></div></a>
+            <a class="pkg" href="api.html#pkg-gbdt"><span class="n">06</span><div><h3>moonml/gbdt</h3><p>GBDT regressor and classifier with Exact, Histogram, SecondOrder and Symmetric strategies, GOSS and SHAP contributions.</p></div></a>
+            <a class="pkg" href="api.html#pkg-neighbors"><span class="n">07</span><div><h3>moonml/neighbors</h3><p>KNN regression and classification, kNN graph, local outlier factor and kernel density on moonvec/index backends.</p></div></a>
+            <a class="pkg" href="api.html#pkg-cluster"><span class="n">08</span><div><h3>moonml/cluster</h3><p>KMeans, DBSCAN, GMM, agglomerative clustering, PCA, NMF, spectral clustering, silhouette and cellular automata.</p></div></a>
+            <a class="pkg" href="api.html#pkg-conformal"><span class="n">09</span><div><h3>moonml/conformal</h3><p>Split conformal regressors, conformalized quantile regression, adaptive prediction sets and empirical coverage.</p></div></a>
+            <a class="pkg" href="api.html#pkg-survival"><span class="n">10</span><div><h3>moonml/survival</h3><p>Kaplan-Meier, Nelson-Aalen, Cox, Weibull AFT, concordance index and log-rank tests.</p></div></a>
+            <a class="pkg" href="api.html#pkg-causal"><span class="n">11</span><div><h3>moonml/causal</h3><p>Double machine learning partially linear regression, T-learner CATE and the Qini coefficient.</p></div></a>
+            <a class="pkg" href="api.html#pkg-auto"><span class="n">12</span><div><h3>moonml/auto</h3><p>AutoRegressor and AutoClassifier over k-fold CV, meta-features, ensemble weights, PSO and TPE tuning.</p></div></a>
+            <a class="pkg" href="api.html#pkg-laws"><span class="n">13</span><div><h3>moonml/laws</h3><p>Machine-checked laws for k-fold bounds, ridge positivity, partitions and tree depth.</p></div></a>
+          </div>
         </div>
       </div>
     </section>
@@ -128,41 +144,111 @@
         </div>
         <div class="strats">
           <div class="strat">
-            <svg viewBox="0 0 220 84" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
-              <path d="M10 74 H210 M40 74 V14 M40 40 H112 M112 40 V74" opacity="0.9"/>
-              <path d="M112 40 L150 22" stroke="var(--accent)" stroke-dasharray="2 3"/>
-              <circle cx="150" cy="22" r="2.2" fill="var(--accent)" stroke="none"/>
-              <circle cx="72" cy="58" r="1.8" fill="currentColor" stroke="none"/>
-            </svg>
+            <div class="strat-plate">
+              <svg viewBox="0 0 240 112" fill="none" aria-hidden="true">
+                <rect x="18" y="20" width="98" height="68" rx="2" fill="var(--accent)" fill-opacity="0.06"/>
+                <rect x="116" y="20" width="106" height="68" rx="2" fill="var(--teal)" fill-opacity="0.07"/>
+                <path d="M18 44 H222 M18 66 H222" stroke="var(--hair)" stroke-width="0.8"/>
+                <path d="M18 88 H222" stroke="var(--mute)" stroke-width="1" stroke-opacity="0.65"/>
+                <path d="M116 14 V94" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="3 3"/>
+                <path d="M36 88 V83 M58 88 V83 M76 88 V83 M96 88 V83 M116 88 V81 M138 88 V83 M160 88 V83 M182 88 V83 M204 88 V83" stroke="var(--mute)" stroke-width="0.9"/>
+                <path d="M64 28 L42 56 M64 28 L86 56" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"/>
+                <path d="M168 28 L146 56 M168 28 L190 56" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"/>
+                <circle cx="116" cy="28" r="5" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.6"/>
+                <circle cx="116" cy="28" r="2" fill="var(--accent)"/>
+                <path d="M64 28 H111 M121 28 H168" stroke="var(--mute)" stroke-width="0.9" stroke-dasharray="2 2"/>
+                <circle cx="42" cy="56" r="2.6" fill="var(--accent)" fill-opacity="0.55"/>
+                <circle cx="86" cy="56" r="2.6" fill="var(--accent)" fill-opacity="0.55"/>
+                <circle cx="146" cy="56" r="2.6" fill="var(--teal)" fill-opacity="0.65"/>
+                <circle cx="190" cy="56" r="2.6" fill="var(--teal)" fill-opacity="0.65"/>
+                <circle cx="116" cy="88" r="3" fill="var(--teal)"/>
+                <text x="20" y="102" font-family="var(--mono)" font-size="7.5" fill="var(--faint)">x &lt; t*</text>
+                <text x="116" y="102" text-anchor="middle" font-family="var(--mono)" font-size="7.5" fill="var(--accent)">t*</text>
+                <text x="220" y="102" text-anchor="end" font-family="var(--mono)" font-size="7.5" fill="var(--faint)">x &ge; t*</text>
+              </svg>
+            </div>
             <h3>Exact</h3>
             <p>Every candidate split is evaluated; exact gradients on small tables.</p>
           </div>
           <div class="strat">
-            <svg viewBox="0 0 220 84" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
-              <path d="M10 74 H210" opacity="0.9"/>
-              <path d="M22 74 V44 M40 74 V26 M58 74 V54 M76 74 V18 M94 74 V40 M112 74 V30 M130 74 V58 M148 74 V24 M166 74 V46 M184 74 V34 M200 74 V62"/>
-              <path d="M130 12 V74" stroke="var(--accent)" stroke-dasharray="2 3"/>
-            </svg>
+            <div class="strat-plate">
+              <svg viewBox="0 0 240 112" fill="none" aria-hidden="true">
+                <path d="M18 30 H222 M18 50 H222 M18 70 H222" stroke="var(--hair)" stroke-width="0.8"/>
+                <rect x="24" y="64" width="14" height="24" rx="1.2" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="0.8"/>
+                <rect x="42" y="48" width="14" height="40" rx="1.2" fill="var(--accent)" fill-opacity="0.28" stroke="var(--accent)" stroke-opacity="0.52" stroke-width="0.8"/>
+                <rect x="60" y="34" width="14" height="54" rx="1.2" fill="var(--accent)" fill-opacity="0.34" stroke="var(--accent)" stroke-opacity="0.58" stroke-width="0.8"/>
+                <rect x="78" y="44" width="14" height="44" rx="1.2" fill="var(--accent)" fill-opacity="0.28" stroke="var(--accent)" stroke-opacity="0.52" stroke-width="0.8"/>
+                <rect x="96" y="26" width="14" height="62" rx="1.2" fill="var(--accent)" fill-opacity="0.4" stroke="var(--accent)" stroke-opacity="0.65" stroke-width="0.8"/>
+                <rect x="114" y="54" width="14" height="34" rx="1.2" fill="var(--accent)" fill-opacity="0.24" stroke="var(--accent)" stroke-opacity="0.46" stroke-width="0.8"/>
+                <rect x="138" y="58" width="14" height="30" rx="1.2" fill="var(--teal)" fill-opacity="0.24" stroke="var(--teal)" stroke-opacity="0.5" stroke-width="0.8"/>
+                <rect x="156" y="38" width="14" height="50" rx="1.2" fill="var(--teal)" fill-opacity="0.34" stroke="var(--teal)" stroke-opacity="0.6" stroke-width="0.8"/>
+                <rect x="174" y="46" width="14" height="42" rx="1.2" fill="var(--teal)" fill-opacity="0.28" stroke="var(--teal)" stroke-opacity="0.52" stroke-width="0.8"/>
+                <rect x="192" y="68" width="14" height="20" rx="1.2" fill="var(--teal)" fill-opacity="0.2" stroke="var(--teal)" stroke-opacity="0.45" stroke-width="0.8"/>
+                <path d="M18 88 H222" stroke="var(--mute)" stroke-width="1" stroke-opacity="0.65"/>
+                <path d="M133 14 V94" stroke="var(--teal)" stroke-width="1.3" stroke-dasharray="3 3"/>
+                <circle cx="133" cy="14" r="2.6" fill="var(--teal)"/>
+                <text x="24" y="102" font-family="var(--mono)" font-size="7.5" fill="var(--accent)">sum G_L</text>
+                <text x="206" y="102" text-anchor="end" font-family="var(--mono)" font-size="7.5" fill="var(--teal)">sum G_R</text>
+              </svg>
+            </div>
             <h3>Histogram</h3>
             <p>Features are binned once; splits come from histogram differences.</p>
           </div>
           <div class="strat">
-            <svg viewBox="0 0 220 84" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
-              <path d="M14 70 H206 M110 70 V12" opacity="0.9"/>
-              <path d="M28 66 C 62 64, 76 18, 110 18 C 144 18, 158 64, 192 66"/>
-              <path d="M78 68 C 92 46, 116 36, 154 26" stroke="var(--accent)" stroke-dasharray="2 3"/>
-              <circle cx="110" cy="18" r="2.4" fill="var(--accent)" stroke="none"/>
-            </svg>
+            <div class="strat-plate">
+              <svg viewBox="0 0 240 112" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ml-taylor" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2f5bea" stop-opacity="0.20"/>
+                    <stop offset="100%" stop-color="#0d9488" stop-opacity="0.02"/>
+                  </linearGradient>
+                </defs>
+                <path d="M20 88 H220 M136 14 V88" stroke="var(--hair)" stroke-width="0.9"/>
+                <path d="M36 22 Q136 132 214 26 L214 88 L36 88 Z" fill="url(#ml-taylor)"/>
+                <path d="M36 22 Q136 132 214 26" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M40 34 L128 96" stroke="var(--mute)" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="76" y1="53" x2="76" y2="88" stroke="var(--hair)" stroke-width="0.9" stroke-dasharray="2 2"/>
+                <line x1="76" y1="53" x2="130" y2="53" stroke="var(--teal)" stroke-width="1.2"/>
+                <path d="M126 49.5 L132 53 L126 56.5" stroke="var(--teal)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="76" cy="53" r="3.6" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5"/>
+                <circle cx="136" cy="78" r="3.8" fill="var(--teal)"/>
+                <circle cx="136" cy="78" r="7" fill="var(--teal)" fill-opacity="0.14"/>
+                <text x="104" y="47" text-anchor="middle" font-family="var(--mono)" font-size="7.5" fill="var(--teal)">-g / h</text>
+                <text x="76" y="102" text-anchor="middle" font-family="var(--mono)" font-size="7.5" fill="var(--accent)">w0</text>
+                <text x="136" y="102" text-anchor="middle" font-family="var(--mono)" font-size="7.5" fill="var(--teal)">w*</text>
+              </svg>
+            </div>
             <h3>Second order</h3>
             <p>Gradient and diagonal Hessian give Newton-style leaf values.</p>
           </div>
           <div class="strat">
-            <svg viewBox="0 0 220 84" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
-              <path d="M110 14 V34 M110 34 L64 52 M110 34 L156 52 M64 52 L42 70 M64 52 L86 70 M156 52 L134 70 M156 52 L178 70" opacity="0.9"/>
-              <circle cx="110" cy="14" r="2.4" fill="var(--accent)" stroke="none"/>
-              <circle cx="42" cy="70" r="1.8" fill="currentColor" stroke="none"/><circle cx="86" cy="70" r="1.8" fill="currentColor" stroke="none"/>
-              <circle cx="134" cy="70" r="1.8" fill="currentColor" stroke="none"/><circle cx="178" cy="70" r="1.8" fill="currentColor" stroke="none"/>
-            </svg>
+            <div class="strat-plate">
+              <svg viewBox="0 0 240 112" fill="none" aria-hidden="true">
+                <path d="M22 24 H218 M22 50 H218 M22 76 H218" stroke="var(--hair)" stroke-width="0.8" stroke-dasharray="3 3"/>
+                <path d="M120 24 L72 50 M120 24 L168 50" stroke="var(--accent)" stroke-width="1.15" stroke-opacity="0.72"/>
+                <path d="M72 50 L48 76 M72 50 L96 76 M168 50 L144 76 M168 50 L192 76" stroke="var(--teal)" stroke-width="1.05" stroke-opacity="0.68"/>
+                <path d="M48 76 L36 90 M48 76 L60 90 M96 76 L84 90 M96 76 L108 90 M144 76 L132 90 M144 76 L156 90 M192 76 L180 90 M192 76 L204 90" stroke="var(--mute)" stroke-width="0.9" stroke-opacity="0.55"/>
+                <circle cx="120" cy="24" r="4.2" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5"/>
+                <circle cx="72" cy="50" r="3.4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.3"/>
+                <circle cx="168" cy="50" r="3.4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.3"/>
+                <circle cx="48" cy="76" r="2.8" fill="var(--bg)" stroke="var(--teal)" stroke-width="1.2"/>
+                <circle cx="96" cy="76" r="2.8" fill="var(--bg)" stroke="var(--teal)" stroke-width="1.2"/>
+                <circle cx="144" cy="76" r="2.8" fill="var(--bg)" stroke="var(--teal)" stroke-width="1.2"/>
+                <circle cx="192" cy="76" r="2.8" fill="var(--bg)" stroke="var(--teal)" stroke-width="1.2"/>
+                <circle cx="36" cy="90" r="2.1" fill="var(--teal)" fill-opacity="0.65"/>
+                <circle cx="60" cy="90" r="2.1" fill="var(--accent)" fill-opacity="0.55"/>
+                <circle cx="84" cy="90" r="2.1" fill="var(--teal)" fill-opacity="0.65"/>
+                <circle cx="108" cy="90" r="2.1" fill="var(--accent)" fill-opacity="0.55"/>
+                <circle cx="132" cy="90" r="2.1" fill="var(--teal)" fill-opacity="0.65"/>
+                <circle cx="156" cy="90" r="2.1" fill="var(--accent)" fill-opacity="0.55"/>
+                <circle cx="180" cy="90" r="2.1" fill="var(--teal)" fill-opacity="0.65"/>
+                <circle cx="204" cy="90" r="2.1" fill="var(--accent)" fill-opacity="0.55"/>
+                <text x="18" y="21" font-family="var(--mono)" font-size="7" fill="var(--accent)">d1</text>
+                <text x="18" y="47" font-family="var(--mono)" font-size="7" fill="var(--accent)">d2</text>
+                <text x="18" y="73" font-family="var(--mono)" font-size="7" fill="var(--teal)">d3</text>
+                <text x="120" y="104" text-anchor="middle" font-family="var(--mono)" font-size="7.5" fill="var(--faint)">shared split per level</text>
+              </svg>
+            </div>
             <h3>Symmetric</h3>
             <p>One split per level, identical structure across every tree.</p>
           </div>
