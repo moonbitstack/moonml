@@ -80,6 +80,12 @@
             <button type="button" data-algo="knn">KNN</button>
             <button type="button" data-algo="kmeans">KMeans</button>
           </div>
+          <div class="dpresets" role="group" aria-label="Dataset preset">
+            <span class="lbl">Data</span>
+            <button type="button" data-dataset="clusters">Clusters</button>
+            <button type="button" data-dataset="xor">XOR</button>
+            <button type="button" data-dataset="rings">Rings</button>
+          </div>
           <div class="classes">
             <span class="lbl">Add</span>
             <button type="button" data-class="0"><span class="sym ring"></span><span>class 0</span></button>
@@ -92,12 +98,12 @@
       </figure>
     </section>
 
-    <div class="stats">
-      <div class="stat"><b><!--gen:packages-->13<!--/gen--></b><span>packages</span></div>
-      <div class="stat"><b><!--gen:api_items-->442<!--/gen--></b><span>public declarations</span></div>
-      <div class="stat"><b><!--gen:strategies-->4<!--/gen--></b><span>GBDT strategies</span></div>
-      <div class="stat"><b><!--gen:targets-->4<!--/gen--></b><span>compile targets</span></div>
-    </div>
+    <dl class="colophon" aria-label="Library summary">
+      <div class="colophon__item"><dt>packages</dt><dd><!--gen:packages-->13<!--/gen--></dd></div>
+      <div class="colophon__item"><dt>public declarations</dt><dd><!--gen:api_items-->442<!--/gen--></dd></div>
+      <div class="colophon__item"><dt>GBDT strategies</dt><dd><!--gen:strategies-->4<!--/gen--></dd></div>
+      <div class="colophon__item"><dt>compile targets</dt><dd><!--gen:targets-->4<!--/gen--></dd></div>
+    </dl>
 
     <section class="section" id="packages">
       <div class="sec">

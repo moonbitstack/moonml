@@ -175,8 +175,13 @@ def check_pages_content():
     api = read(DOCS / "api.html")
     check("data-demo" in index and "assets/demo.js" in index, "index.html: missing live demo or demo module")
     check("data-demo" in playground and "demo--wide" in playground, "playground.html: missing wide live demo")
-    for token in ('data-dataset="clusters"', 'data-dataset="xor"', "data-demo-k", "data-demo-status", "docs/engine/moonml.js"):
+    for token in ('data-dataset="clusters"', 'data-dataset="xor"', "data-demo-k", "data-demo-status"):
         check(token in playground, f"playground.html: missing control or note `{token}`")
+    for leaked in ("pkg.generated.mbti", "src/examples/browser", "docs/engine/moonml.js", "scripts/gen_api.py", "engine not built", "docs workflow"):
+        check(leaked not in api, f"api.html: leaked internal plumbing `{leaked}`")
+        check(leaked not in playground, f"playground.html: leaked internal plumbing `{leaked}`")
+        check(leaked not in index, f"index.html: leaked internal plumbing `{leaked}`")
+        check(leaked not in guide, f"guide.html: leaked internal plumbing `{leaked}`")
     check('data-lang="mbt"' in guide, "guide.html: missing compiled listings")
     check(guide.count('data-lang="mbt"') >= 10, "guide.html: expected at least ten compiled listings")
     check(guide.count('class="output"') >= 10, "guide.html: expected real outputs for listings")

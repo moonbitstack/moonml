@@ -53,7 +53,7 @@
       <p class="kicker"><i>&mdash;</i><span>Playground</span></p>
       <h1>Draw samples. Watch the surface settle.</h1>
       <p>
-        Every fit and prediction below calls <code>docs/engine/moonml.js</code>, compiled from the MoonBit glue package in <code>src/examples/browser</code>. Click the plane to add a sample of the selected class, switch estimators, and read training accuracy or inertia.
+        Runs live in your browser via MoonBit compiled to JavaScript. Click the plane to add a sample of the selected class, switch estimators, and read training accuracy or inertia.
       </p>
     </header>
 
@@ -85,7 +85,7 @@
           <figcaption class="dhint">Click the plane to add a sample &middot; Shift-click removes the nearest one</figcaption>
         </figure>
         <p class="engine-note">
-          Engine: moonml compiled through src/examples/browser to docs/engine/moonml.js; every grid cell is predicted by the MoonBit model, and JavaScript only draws the canvas and handles input.
+          Every grid cell is predicted live by the MoonBit estimator compiled to JavaScript; the canvas renders the decision surface, p = 0.5 boundary contour, and samples.
         </p>
       </div>
 

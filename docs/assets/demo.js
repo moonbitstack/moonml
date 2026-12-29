@@ -1,5 +1,4 @@
-/* Interactive decision-surface demo. All model fitting and prediction runs in
-   docs/engine/moonml.js, compiled from src/examples/browser by MoonBit. */
+/* Interactive decision-surface demo. Runs live in the browser via MoonBit compiled to JavaScript. */
 
 const engineUrl = new URL("../engine/moonml.js", import.meta.url);
 let enginePromise = null;
@@ -179,6 +178,112 @@ function mount(root) {
           ctx.fillStyle = rgba(col, 1);
           ctx.fillRect(Math.floor(i * cellW), Math.floor(j * cellH), Math.ceil(cellW) + 1, Math.ceil(cellH) + 1);
         }
+      }
+
+      const strokeBoundary = (drawSegments) => {
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        drawSegments();
+        ctx.strokeStyle = rgba(pal.bg, 0.5);
+        ctx.lineWidth = 3.2 * dpr;
+        ctx.stroke();
+        ctx.strokeStyle = rgba(pal.ink, 0.72);
+        ctx.lineWidth = 1.45 * dpr;
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      if (state.algo === "kmeans") {
+        // Voronoi partition lines along cluster-label transitions between adjacent cells.
+        strokeBoundary(() => {
+          for (let j = 0; j < gh; j++) {
+            for (let i = 0; i < gw; i++) {
+              const v = Math.round(Number(r.grid[j * gw + i]) || 0);
+              if (i + 1 < gw) {
+                const vr = Math.round(Number(r.grid[j * gw + i + 1]) || 0);
+                if (v !== vr) {
+                  const x = (i + 1) * cellW;
+                  ctx.moveTo(x, j * cellH);
+                  ctx.lineTo(x, (j + 1) * cellH);
+                }
+              }
+              if (j + 1 < gh) {
+                const vd = Math.round(Number(r.grid[(j + 1) * gw + i]) || 0);
+                if (v !== vd) {
+                  const y = (j + 1) * cellH;
+                  ctx.moveTo(i * cellW, y);
+                  ctx.lineTo((i + 1) * cellW, y);
+                }
+              }
+            }
+          }
+        });
+      } else {
+        // Marching-squares iso-contour at p = 0.5 (level 4.5 on the 0..9 grid scale).
+        const level = 4.5;
+        const val = (ix, jy) => Number(r.grid[jy * gw + ix]) || 0;
+        const interp = (v1, v2) => {
+          const dv = v2 - v1;
+          if (Math.abs(dv) < 1e-9) return 0.5;
+          return Math.max(0, Math.min(1, (level - v1) / dv));
+        };
+        strokeBoundary(() => {
+          for (let j = 0; j < gh - 1; j++) {
+            const y0 = (j + 0.5) * cellH;
+            const y1 = (j + 1.5) * cellH;
+            for (let i = 0; i < gw - 1; i++) {
+              const x0 = (i + 0.5) * cellW;
+              const x1 = (i + 1.5) * cellW;
+              const tl = val(i, j);
+              const tr = val(i + 1, j);
+              const br = val(i + 1, j + 1);
+              const bl = val(i, j + 1);
+              const code =
+                (tl >= level ? 8 : 0) |
+                (tr >= level ? 4 : 0) |
+                (br >= level ? 2 : 0) |
+                (bl >= level ? 1 : 0);
+              if (code === 0 || code === 15) continue;
+              const top = [x0 + interp(tl, tr) * cellW, y0];
+              const right = [x1, y0 + interp(tr, br) * cellH];
+              const bottom = [x0 + interp(bl, br) * cellW, y1];
+              const left = [x0, y0 + interp(tl, bl) * cellH];
+              const seg = (a, b) => {
+                ctx.moveTo(a[0], a[1]);
+                ctx.lineTo(b[0], b[1]);
+              };
+              switch (code) {
+                case 1:
+                case 14: seg(left, bottom); break;
+                case 2:
+                case 13: seg(bottom, right); break;
+                case 3:
+                case 12: seg(left, right); break;
+                case 4:
+                case 11: seg(top, right); break;
+                case 5: {
+                  const center = (tl + tr + br + bl) * 0.25;
+                  if (center >= level) { seg(left, top); seg(bottom, right); }
+                  else { seg(left, bottom); seg(top, right); }
+                  break;
+                }
+                case 6:
+                case 9: seg(top, bottom); break;
+                case 7:
+                case 8: seg(left, top); break;
+                case 10: {
+                  const center = (tl + tr + br + bl) * 0.25;
+                  if (center >= level) { seg(left, bottom); seg(top, right); }
+                  else { seg(left, top); seg(bottom, right); }
+                  break;
+                }
+                default: break;
+              }
+            }
+          }
+        });
       }
     }
 
@@ -446,8 +551,8 @@ function mount(root) {
     })
     .catch(() => {
       const metricBox = root.querySelector("[data-demo-metric]") || document.querySelector("[data-demo-metric]");
-      if (metricBox) metricBox.textContent = "engine not built";
-      setStatus("The compiled engine docs/engine/moonml.js is not present. Build src/examples/browser to enable the live demo.", "");
+      if (metricBox) metricBox.textContent = "static preview";
+      setStatus("Static preview (compile browser bundle for live execution)", "");
     });
 }
 

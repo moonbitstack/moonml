@@ -529,7 +529,7 @@ __HEADER__
     <header class="page-head">
       <p class="kicker"><i>&mdash;</i>API reference</p>
       <h1>Every public declaration, in one place.</h1>
-      <p>The complete surface of moonml &mdash; <!--gen:packages-->__PKG_COUNT__<!--/gen--> packages and <!--gen:api_items-->__ITEM_COUNT__<!--/gen--> public declarations, generated from <code>pkg.generated.mbti</code> and the <code>///</code> comments in source.</p>
+      <p>Complete public interface across all <!--gen:packages-->__PKG_COUNT__<!--/gen--> packages (<!--gen:api_items-->__ITEM_COUNT__<!--/gen--> declarations) &mdash; types, traits, methods, errors, and functions.</p>
     </header>
     <div class="api-layout">
       <aside class="api-side" aria-label="API navigation">
