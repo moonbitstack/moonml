@@ -261,8 +261,8 @@ folds: 3, train0: 4, val0: 2</div>
       </section>
       <section class="step" id="automl">
         <p class="step-kicker">10 — AutoML</p>
-        <h2>Model selection and PSO tuning</h2>
-        <p><code>AutoRegressor</code> evaluates several candidates with k-fold cross-validation and keeps the best. <code>tune_ridge_pso</code> searches log10 <code>alpha</code> with particle swarm optimisation over CV MSE.</p>
+        <h2>Model selection and TPE tuning</h2>
+        <p><code>AutoRegressor</code> evaluates several candidates with k-fold cross-validation and keeps the best. <code>tune_ridge_tpe</code> searches log10 <code>alpha</code> with TPE over CV MSE.</p>
         <div class="code">
           <div class="code-head"><span class="file">guide-10.mbt</span><button type="button" data-copy-code>Copy</button></div>
 <pre class="code" data-lang="mbt">let auto = @moonml.auto_regressor(folds=3).fit(gx, gy)
@@ -271,8 +271,8 @@ println(&quot;trials: &quot; + auto.trials.length().to_string())
 for trial in auto.trials {
   println(&quot;  &quot; + trial.name + &quot;: &quot; + trial.cv_mse.to_string())
 }
-let tuned = @auto.tune_ridge_pso(gx, gy, alpha_max=10.0, folds=3, n_particles=8, max_iter=10)
-println(&quot;pso alpha: &quot; + tuned.best_alpha.to_string() + &quot;, cv mse: &quot; + tuned.best_cv_mse.to_string())</pre>
+let (best_alpha, best_mse, _) = @auto.tune_ridge_tpe(gx, gy, folds=3, n_trials=12)
+println(&quot;tpe alpha: &quot; + best_alpha.to_string() + &quot;, cv mse: &quot; + best_mse.to_string())</pre>
           <div class="output"><span class="olabel">Output</span>auto best: ridge_0.1, cv mse: 0.019730097119092432
 trials: 5
   ridge_0.1: 0.019730097119092432
