@@ -1,4 +1,7 @@
 ///|
+pub using @spec {trait Online, trait Clusterer, trait Outlier}
+
+///|
 /// Builds a 2-D `NDArray` feature matrix from equal-length rows. Raises `Refused::Shape` when rows are empty or ragged.
 pub fn matrix(
   rows : Array[Array[Double]],

@@ -69,5 +69,10 @@ pub fn svr(c? : Double, eps? : Double, kernel? : @linear.Kernel) -> @linear.SVR 
 // Types and methods
 
 // Type aliases
+pub using @spec {trait Clusterer}
+
+pub using @spec {trait Online}
+
+pub using @spec {trait Outlier}
 
 // Traits
