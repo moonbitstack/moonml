@@ -238,7 +238,7 @@ pub struct Lda {
   in_dim : Int32
   fitted : Bool
 }
-pub fn Lda::new(shrinkage? : Double?) -> Self
+pub fn Lda::new(shrinkage? : Double) -> Self
 pub impl @moonbitstack/moonml/spec.Classifier for Lda
 
 pub struct LogisticRegression {

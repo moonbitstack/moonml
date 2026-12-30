@@ -100,8 +100,8 @@ pub struct Lda {
 }
 
 ///|
-/// Creates an unfitted `Lda` classifier; `shrinkage=None` selects automatic Ledoit-Wolf shrinkage.
-pub fn Lda::new(shrinkage~ : Double? = None) -> Lda {
+/// Creates an unfitted `Lda` classifier; omitting `shrinkage` selects automatic Ledoit-Wolf shrinkage.
+pub fn Lda::new(shrinkage? : Double) -> Lda {
   {
     shrinkage,
     classes: [],

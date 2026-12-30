@@ -107,6 +107,14 @@ moon run src/examples/01-ml-tour --target native
 
 `moonml/laws` states four algebraic laws (`train_test_partition_exact`, `kfold_bounds_valid`, `tree_depth_bounded`, `ridge_alpha_strictly_positive`) with preconditions and postconditions that can be discharged by a proof tool.
 
+## Conformance
+
+CI (`.github/workflows/ci.yml`) runs across `ubuntu-26.04`, `macos-26`, and `windows-2025`:
+
+- `moon check --target all --deny-warn`, `moon build --target all`, and `moon test --target all`
+- `moon prove src/laws` with Z3 (Linux) and `scripts/verify_formal.py` (Z3 and SymPy formal checks)
+- Native execution of `src/examples/*`, `moon fmt` cleanliness, `moon info --target all` interface sync, `agentskills validate` on `docs/skills/*`, and `scripts/check_snippets.py`
+
 ## License
 
 Apache-2.0.
