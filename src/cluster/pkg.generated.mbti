@@ -22,6 +22,8 @@ pub fn hdbscan_cut_clusters(MutualReachMst, Int32, min_cluster_size? : Int32, ma
 
 pub fn hdbscan_mst(@moonvec.NDArray, min_samples? : Int32) -> MutualReachMst raise @spec.Refused
 
+pub fn isomap(@moonvec.NDArray, n_components? : Int32, k? : Int32) -> @moonvec.NDArray raise @spec.Refused
+
 pub fn nmf_fit_transform(@moonvec.NDArray, n_components~ : Int32, max_iter? : Int32) -> (@moonvec.NDArray, @moonvec.NDArray) raise @spec.Refused
 
 pub fn nmi(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
@@ -41,6 +43,7 @@ pub struct AgglomerativeClustering {
 }
 pub fn AgglomerativeClustering::fit_predict(Self, @moonvec.NDArray) -> Array[Int32] raise @spec.Refused
 pub fn AgglomerativeClustering::new(n_clusters? : Int32, linkage? : Linkage) -> Self raise @spec.Refused
+pub impl @spec.Clusterer for AgglomerativeClustering
 
 pub struct Copod {
   ecod : Ecod

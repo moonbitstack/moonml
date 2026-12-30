@@ -23,7 +23,7 @@
         <img src="assets/logo.svg" alt="" width="20" height="20" data-logo>
         <span>moonml</span>
       </a>
-      <span class="mast-meta">v<!--gen:version-->0.3.2<!--/gen--> &middot; wasm &middot; wasm-gc &middot; js &middot; native</span>
+      <span class="mast-meta">v<!--gen:version-->0.4.0<!--/gen--> &middot; wasm &middot; wasm-gc &middot; js &middot; native</span>
       <div class="tools">
         <button class="toolbtn" id="theme-button" type="button" aria-label="Toggle light or dark theme">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor" stroke="none"/></svg>
@@ -51,7 +51,7 @@
     <header class="page-head">
       <p class="kicker"><i>&mdash;</i>API reference</p>
       <h1>Every public declaration, in one place.</h1>
-      <p>Complete public interface across all <!--gen:packages-->13<!--/gen--> packages (<!--gen:api_items-->442<!--/gen--> declarations) &mdash; types, traits, methods, errors, and functions.</p>
+      <p>Complete public interface across all <!--gen:packages-->13<!--/gen--> packages (<!--gen:api_items-->517<!--/gen--> declarations) &mdash; types, traits, methods, errors, and functions.</p>
     </header>
     <div class="api-layout">
       <aside class="api-side" aria-label="API navigation">
@@ -59,22 +59,22 @@
           <input class="api-search" id="api-search" type="search" placeholder="Filter API&hellip;" aria-label="Filter API" autocomplete="off" spellcheck="false">
           <span class="api-kbd" aria-hidden="true">/</span>
         </div>
-        <p class="api-count" id="api-shown">442 / 442</p>
+        <p class="api-count" id="api-shown">517 / 517</p>
         <p class="side-label">Packages</p>
         <nav class="api-nav">
           <a href="#pkg-moonml">moonml <span>25</span></a>
-          <a href="#pkg-spec">moonml/spec <span>70</span></a>
-          <a href="#pkg-preprocess">moonml/preprocess <span>38</span></a>
-          <a href="#pkg-linear">moonml/linear <span>94</span></a>
+          <a href="#pkg-spec">moonml/spec <span>84</span></a>
+          <a href="#pkg-preprocess">moonml/preprocess <span>56</span></a>
+          <a href="#pkg-linear">moonml/linear <span>113</span></a>
           <a href="#pkg-tree">moonml/tree <span>45</span></a>
-          <a href="#pkg-gbdt">moonml/gbdt <span>30</span></a>
+          <a href="#pkg-gbdt">moonml/gbdt <span>32</span></a>
           <a href="#pkg-neighbors">moonml/neighbors <span>18</span></a>
-          <a href="#pkg-cluster">moonml/cluster <span>47</span></a>
-          <a href="#pkg-conformal">moonml/conformal <span>19</span></a>
+          <a href="#pkg-cluster">moonml/cluster <span>49</span></a>
+          <a href="#pkg-conformal">moonml/conformal <span>27</span></a>
           <a href="#pkg-survival">moonml/survival <span>10</span></a>
-          <a href="#pkg-causal">moonml/causal <span>9</span></a>
-          <a href="#pkg-auto">moonml/auto <span>22</span></a>
-          <a href="#pkg-laws">moonml/laws <span>15</span></a>
+          <a href="#pkg-causal">moonml/causal <span>12</span></a>
+          <a href="#pkg-auto">moonml/auto <span>25</span></a>
+          <a href="#pkg-laws">moonml/laws <span>21</span></a>
         </nav>
       </aside>
       <div class="api-main">
@@ -293,13 +293,13 @@
 <p>Refused errors, NDArray helpers, estimator traits, pipelines and recipes, metrics, drift detectors, XAI and verification.</p>
 </div>
 <h3 class="api-group">Values</h3>
-<article class="api-item api-item--function" id="api-spec-accuracy-score" data-search="spec fn accuracy_score pub fn accuracy_score(array[int32], array[int32]) -&gt; double raise refused computes the fraction of matching labels between `y_true` and `y_pred`.">
+<article class="api-item api-item--function" id="api-spec-accuracy-score" data-search="spec fn accuracy_score pub fn accuracy_score(array[int32], array[int32]) -&gt; double raise refused computes the fraction of matching labels between `y_true` and `y_pred` via `@moonstat/metrics`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
 <code>pub fn accuracy_score(Array[Int32], Array[Int32]) -&gt; Double raise Refused</code>
 <a class="anchor" href="#api-spec-accuracy-score" aria-label="Permalink to accuracy_score" title="Permalink">#</a>
 </div>
-<p class="api-desc">Computes the fraction of matching labels between <code>y_true</code> and <code>y_pred</code>.</p>
+<p class="api-desc">Computes the fraction of matching labels between <code>y_true</code> and <code>y_pred</code> via <code>@moonstat/metrics</code>.</p>
 </article>
 <article class="api-item api-item--function" id="api-spec-confusion-matrix" data-search="spec fn confusion_matrix pub fn confusion_matrix(array[int32], array[int32], n_classes? : int32) -&gt; array[array[int32]] raise refused confusion matrix `mat[true_label][pred_label]`.">
 <div class="api-item__sig">
@@ -308,6 +308,14 @@
 <a class="anchor" href="#api-spec-confusion-matrix" aria-label="Permalink to confusion_matrix" title="Permalink">#</a>
 </div>
 <p class="api-desc">Confusion matrix <code>mat[true_label][pred_label]</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-spec-cross-val-mse" data-search="spec fn cross_val_mse pub fn[r : regressor] cross_val_mse(r, @moonvec.ndarray, array[double], n_splits? : int32, seed? : uint64) -&gt; array[double] raise refused run k-fold cross-validation for any `regressor`, returning per-fold mse scores.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn[R : Regressor] cross_val_mse(R, @moonvec.NDArray, Array[Double], n_splits? : Int32, seed? : UInt64) -&gt; Array[Double] raise Refused</code>
+<a class="anchor" href="#api-spec-cross-val-mse" aria-label="Permalink to cross_val_mse" title="Permalink">#</a>
+</div>
+<p class="api-desc">Run k-fold cross-validation for any <code>Regressor</code>, returning per-fold MSE scores.</p>
 </article>
 <article class="api-item api-item--function" id="api-spec-emit-typed-moonbit-fn" data-search="spec fn emit_typed_moonbit_fn pub fn emit_typed_moonbit_fn(string, string) -&gt; string raise refused emit a validated single-expression moonbit inference function via `@moonast/quote`.">
 <div class="api-item__sig">
@@ -389,13 +397,13 @@
 </div>
 <p class="api-desc">Weighted leave-one-out / marginal <code>KernelShap</code> attribution approximating Shapley values. Returns <code>(base_val, attributions)</code> satisfying exact efficiency sum <code>base_val + sum(attr) == f(x)</code>.</p>
 </article>
-<article class="api-item api-item--function" id="api-spec-kfold-split" data-search="spec fn kfold_split pub fn kfold_split(int32, int32, seed? : int32) -&gt; array[(array[int32], array[int32])] raise refused splits `n` indices into `k` shuffled train/validation folds with a seeded generator (default seed `42`).">
+<article class="api-item api-item--function" id="api-spec-kfold-split" data-search="spec fn kfold_split pub fn kfold_split(int32, int32, seed? : int32) -&gt; array[(array[int32], array[int32])] raise refused splits `n` indices into `k` shuffled train/validation folds via `@moondata/split`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
 <code>pub fn kfold_split(Int32, Int32, seed? : Int32) -&gt; Array[(Array[Int32], Array[Int32])] raise Refused</code>
 <a class="anchor" href="#api-spec-kfold-split" aria-label="Permalink to kfold_split" title="Permalink">#</a>
 </div>
-<p class="api-desc">Splits <code>n</code> indices into <code>k</code> shuffled train/validation folds with a seeded generator (default seed <code>42</code>).</p>
+<p class="api-desc">Splits <code>n</code> indices into <code>k</code> shuffled train/validation folds via <code>@moondata/split</code>.</p>
 </article>
 <article class="api-item api-item--function" id="api-spec-lag-features" data-search="spec fn lag_features pub fn lag_features(arrayview[double], int32, horizon? : int32) -&gt; (@moonvec.ndarray, array[double]) raise refused build supervised lag matrix `(x, y)` from a univariate series without future leakage.">
 <div class="api-item__sig">
@@ -413,21 +421,21 @@
 </div>
 <p class="api-desc">Exact additive Shapley attributions for linear model <code>f(x) = bias + w^T x</code>. Satisfies <code>sum(phi) + phi_0 == f(x)</code> to machine precision.</p>
 </article>
-<article class="api-item api-item--function" id="api-spec-log-loss" data-search="spec fn log_loss pub fn log_loss(array[int32], @moonvec.ndarray) -&gt; double raise refused multi-class cross-entropy log loss from probability matrix `[n_samples, n_classes]`.">
+<article class="api-item api-item--function" id="api-spec-log-loss" data-search="spec fn log_loss pub fn log_loss(array[int32], @moonvec.ndarray) -&gt; double raise refused multi-class cross-entropy log loss delegated to `@moonstat/metrics`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
 <code>pub fn log_loss(Array[Int32], @moonvec.NDArray) -&gt; Double raise Refused</code>
 <a class="anchor" href="#api-spec-log-loss" aria-label="Permalink to log_loss" title="Permalink">#</a>
 </div>
-<p class="api-desc">Multi-class cross-entropy log loss from probability matrix <code>[n_samples, n_classes]</code>.</p>
+<p class="api-desc">Multi-class cross-entropy log loss delegated to <code>@moonstat/metrics</code>.</p>
 </article>
-<article class="api-item api-item--function" id="api-spec-mae" data-search="spec fn mae pub fn mae(array[double], array[double]) -&gt; double raise refused computes mean absolute error between equal-length `y_true` and `y_pred`.">
+<article class="api-item api-item--function" id="api-spec-mae" data-search="spec fn mae pub fn mae(array[double], array[double]) -&gt; double raise refused computes mean absolute error between equal-length `y_true` and `y_pred` via `@moonstat/metrics`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
 <code>pub fn mae(Array[Double], Array[Double]) -&gt; Double raise Refused</code>
 <a class="anchor" href="#api-spec-mae" aria-label="Permalink to mae" title="Permalink">#</a>
 </div>
-<p class="api-desc">Computes mean absolute error between equal-length <code>y_true</code> and <code>y_pred</code>.</p>
+<p class="api-desc">Computes mean absolute error between equal-length <code>y_true</code> and <code>y_pred</code> via <code>@moonstat/metrics</code>.</p>
 </article>
 <article class="api-item api-item--function" id="api-spec-matrix-from-dataframe" data-search="spec fn matrix_from_dataframe pub fn matrix_from_dataframe(@col.dataframe, array[string]) -&gt; @moonvec.ndarray raise refused extracts numeric columns named by `cols` from a `dataframe` into a 2-d array.">
 <div class="api-item__sig">
@@ -453,13 +461,13 @@
 </div>
 <p class="api-desc">Creates a <code>rows × cols</code> matrix filled with <code>0.0</code>.</p>
 </article>
-<article class="api-item api-item--function" id="api-spec-mse" data-search="spec fn mse pub fn mse(array[double], array[double]) -&gt; double raise refused computes mean squared error between equal-length `y_true` and `y_pred`.">
+<article class="api-item api-item--function" id="api-spec-mse" data-search="spec fn mse pub fn mse(array[double], array[double]) -&gt; double raise refused computes mean squared error between equal-length `y_true` and `y_pred` via `@moonstat/metrics`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
 <code>pub fn mse(Array[Double], Array[Double]) -&gt; Double raise Refused</code>
 <a class="anchor" href="#api-spec-mse" aria-label="Permalink to mse" title="Permalink">#</a>
 </div>
-<p class="api-desc">Computes mean squared error between equal-length <code>y_true</code> and <code>y_pred</code>.</p>
+<p class="api-desc">Computes mean squared error between equal-length <code>y_true</code> and <code>y_pred</code> via <code>@moonstat/metrics</code>.</p>
 </article>
 <article class="api-item api-item--function" id="api-spec-pdp-1d" data-search="spec fn pdp_1d pub fn pdp_1d(@moonvec.ndarray, int32, arrayview[double], (@moonvec.ndarray) -&gt; array[double] raise refused) -&gt; array[double] raise refused partial dependence profile (`pdp_1d`) evaluating mean model output along a grid for `feature`.">
 <div class="api-item__sig">
@@ -469,6 +477,14 @@
 </div>
 <p class="api-desc">Partial dependence profile (<code>pdp_1d</code>) evaluating mean model output along a grid for <code>feature</code>.</p>
 </article>
+<article class="api-item api-item--function" id="api-spec-pdp-2d" data-search="spec fn pdp_2d pub fn pdp_2d(@moonvec.ndarray, int32, arrayview[double], int32, arrayview[double], (@moonvec.ndarray) -&gt; array[double] raise refused) -&gt; array[array[double]] raise refused two-dimensional partial dependence surface (`pdp_2d`) for interaction between `(feat_a, feat_b)`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn pdp_2d(@moonvec.NDArray, Int32, ArrayView[Double], Int32, ArrayView[Double], (@moonvec.NDArray) -&gt; Array[Double] raise Refused) -&gt; Array[Array[Double]] raise Refused</code>
+<a class="anchor" href="#api-spec-pdp-2d" aria-label="Permalink to pdp_2d" title="Permalink">#</a>
+</div>
+<p class="api-desc">Two-dimensional partial dependence surface (<code>pdp_2d</code>) for interaction between <code>(feat_a, feat_b)</code>.</p>
+</article>
 <article class="api-item api-item--function" id="api-spec-permutation-importance" data-search="spec fn permutation_importance pub fn permutation_importance((@moonvec.ndarray) -&gt; array[double] raise refused, @moonvec.ndarray, array[double], seed? : uint64) -&gt; array[double] raise refused permutation feature importance measuring drop in negative mse when each column is shuffled.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -477,21 +493,21 @@
 </div>
 <p class="api-desc">Permutation feature importance measuring drop in negative MSE when each column is shuffled.</p>
 </article>
-<article class="api-item api-item--function" id="api-spec-precision-recall-f1" data-search="spec fn precision_recall_f1 pub fn precision_recall_f1(array[int32], array[int32], pos_label? : int32) -&gt; (double, double, double) raise refused binary `(precision, recall, f1)` for `pos_label`.">
+<article class="api-item api-item--function" id="api-spec-precision-recall-f1" data-search="spec fn precision_recall_f1 pub fn precision_recall_f1(array[int32], array[int32], pos_label? : int32) -&gt; (double, double, double) raise refused binary `(precision, recall, f1)` for `pos_label` via `@moonstat/metrics`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
 <code>pub fn precision_recall_f1(Array[Int32], Array[Int32], pos_label? : Int32) -&gt; (Double, Double, Double) raise Refused</code>
 <a class="anchor" href="#api-spec-precision-recall-f1" aria-label="Permalink to precision_recall_f1" title="Permalink">#</a>
 </div>
-<p class="api-desc">Binary <code>(precision, recall, f1)</code> for <code>pos_label</code>.</p>
+<p class="api-desc">Binary <code>(precision, recall, f1)</code> for <code>pos_label</code> via <code>@moonstat/metrics</code>.</p>
 </article>
-<article class="api-item api-item--function" id="api-spec-r2-score" data-search="spec fn r2_score pub fn r2_score(array[double], array[double]) -&gt; double raise refused computes the coefficient of determination `r²`; returns `1.0` for perfect predictions on a constant target.">
+<article class="api-item api-item--function" id="api-spec-r2-score" data-search="spec fn r2_score pub fn r2_score(array[double], array[double]) -&gt; double raise refused computes the coefficient of determination `r²` via `@moonstat/metrics`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
 <code>pub fn r2_score(Array[Double], Array[Double]) -&gt; Double raise Refused</code>
 <a class="anchor" href="#api-spec-r2-score" aria-label="Permalink to r2_score" title="Permalink">#</a>
 </div>
-<p class="api-desc">Computes the coefficient of determination <code>R²</code>; returns <code>1.0</code> for perfect predictions on a constant target.</p>
+<p class="api-desc">Computes the coefficient of determination <code>R²</code> via <code>@moonstat/metrics</code>.</p>
 </article>
 <article class="api-item api-item--function" id="api-spec-roc-auc" data-search="spec fn roc_auc pub fn roc_auc(arrayview[int32], arrayview[double]) -&gt; double raise refused delegate binary roc-auc directly to `@moonstat/metrics`.">
 <div class="api-item__sig">
@@ -501,13 +517,13 @@
 </div>
 <p class="api-desc">Delegate binary ROC-AUC directly to <code>@moonstat/metrics</code>.</p>
 </article>
-<article class="api-item api-item--function" id="api-spec-roc-auc-score" data-search="spec fn roc_auc_score pub fn roc_auc_score(array[int32], array[double]) -&gt; double raise refused binary roc-auc score computed via the mann-whitney u rank statistic (ties receive average rank).">
+<article class="api-item api-item--function" id="api-spec-roc-auc-score" data-search="spec fn roc_auc_score pub fn roc_auc_score(array[int32], array[double]) -&gt; double raise refused binary roc-auc score delegated to `@moonstat/metrics`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
 <code>pub fn roc_auc_score(Array[Int32], Array[Double]) -&gt; Double raise Refused</code>
 <a class="anchor" href="#api-spec-roc-auc-score" aria-label="Permalink to roc_auc_score" title="Permalink">#</a>
 </div>
-<p class="api-desc">Binary ROC-AUC score computed via the Mann-Whitney U rank statistic (ties receive average rank).</p>
+<p class="api-desc">Binary ROC-AUC score delegated to <code>@moonstat/metrics</code>.</p>
 </article>
 <article class="api-item api-item--function" id="api-spec-shape2d" data-search="spec fn shape2d pub fn shape2d(@moonvec.ndarray) -&gt; (int32, int32) raise refused checks that `x` is a non-empty 2-d array and returns `(rows, cols)`.">
 <div class="api-item__sig">
@@ -517,13 +533,13 @@
 </div>
 <p class="api-desc">Checks that <code>x</code> is a non-empty 2-D array and returns <code>(rows, cols)</code>.</p>
 </article>
-<article class="api-item api-item--function" id="api-spec-stratified-kfold-split" data-search="spec fn stratified_kfold_split pub fn stratified_kfold_split(array[int32], int32, seed? : int32) -&gt; array[(array[int32], array[int32])] raise refused stratified k-fold split preserving approximate class proportions in every fold.">
+<article class="api-item api-item--function" id="api-spec-stratified-kfold-split" data-search="spec fn stratified_kfold_split pub fn stratified_kfold_split(array[int32], int32, seed? : int32) -&gt; array[(array[int32], array[int32])] raise refused stratified k-fold split delegated to `@moondata/split`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
 <code>pub fn stratified_kfold_split(Array[Int32], Int32, seed? : Int32) -&gt; Array[(Array[Int32], Array[Int32])] raise Refused</code>
 <a class="anchor" href="#api-spec-stratified-kfold-split" aria-label="Permalink to stratified_kfold_split" title="Permalink">#</a>
 </div>
-<p class="api-desc">Stratified K-fold split preserving approximate class proportions in every fold.</p>
+<p class="api-desc">Stratified K-fold split delegated to <code>@moondata/split</code>.</p>
 </article>
 <article class="api-item api-item--function" id="api-spec-subset-rows" data-search="spec fn subset_rows pub fn subset_rows(@moonvec.ndarray, array[int32]) -&gt; @moonvec.ndarray raise refused selects the given row indices from `x`, preserving their order.">
 <div class="api-item__sig">
@@ -557,13 +573,13 @@
 </div>
 <p class="api-desc">Wrap a generated inference expression or multi-statement block into a standalone pure MoonBit function.</p>
 </article>
-<article class="api-item api-item--function" id="api-spec-train-test-split-idx" data-search="spec fn train_test_split_idx pub fn train_test_split_idx(int32, test_ratio? : double, seed? : int32) -&gt; (array[int32], array[int32]) raise refused seeded `(train_idx, test_idx)` split.">
+<article class="api-item api-item--function" id="api-spec-train-test-split-idx" data-search="spec fn train_test_split_idx pub fn train_test_split_idx(int32, test_ratio? : double, seed? : int32) -&gt; (array[int32], array[int32]) raise refused seeded `(train_idx, test_idx)` split delegated to `@moondata/split`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
 <code>pub fn train_test_split_idx(Int32, test_ratio? : Double, seed? : Int32) -&gt; (Array[Int32], Array[Int32]) raise Refused</code>
 <a class="anchor" href="#api-spec-train-test-split-idx" aria-label="Permalink to train_test_split_idx" title="Permalink">#</a>
 </div>
-<p class="api-desc">Seeded <code>(train_idx, test_idx)</code> split.</p>
+<p class="api-desc">Seeded <code>(train_idx, test_idx)</code> split delegated to <code>@moondata/split</code>.</p>
 </article>
 <article class="api-item api-item--function" id="api-spec-tune-binary-threshold" data-search="spec fn tune_binary_threshold pub fn tune_binary_threshold(arrayview[int32], arrayview[double], n_grid? : int32) -&gt; (double, double) raise refused post-hoc decision threshold optimizer maximizing f1 without retraining.">
 <div class="api-item__sig">
@@ -590,13 +606,13 @@
 <p class="api-desc">Check empirical 1D monotonicity of <code>predict_fn</code> over an ordered probe grid (<code>increasing=true/false</code>).</p>
 </article>
 <h3 class="api-group">Errors</h3>
-<article class="api-item api-item--suberror" id="api-spec-refused" data-search="spec error refused pub(all) suberror refused { public suberror `refused`.">
+<article class="api-item api-item--suberror" id="api-spec-refused" data-search="spec error refused pub(all) suberror refused { errors raised by moonml when inputs violate a precondition or an estimator is used before fitting.">
 <div class="api-item__sig">
 <span class="api-item__kind">error</span>
 <code>pub(all) suberror Refused {</code>
 <a class="anchor" href="#api-spec-refused" aria-label="Permalink to Refused" title="Permalink">#</a>
 </div>
-<p class="api-desc">Public suberror <code>Refused</code>.</p>
+<p class="api-desc">Errors raised by moonml when inputs violate a precondition or an estimator is used before fitting.</p>
 <ul class="api-fields">
 <li><code>Shape(String)</code> &mdash; Input array shape or length is invalid.</li>
 <li><code>NotFitted(String)</code> &mdash; The estimator was used before calling fit.</li>
@@ -606,6 +622,14 @@
 </ul>
 <p class="api-item__derive">derive: #derive(Eq, @debug.Debug)</p>
 </article>
+<article class="api-item api-item--method" id="api-spec-refused-error-class" data-search="spec method refused::error_class pub fn refused::error_class(self) -&gt; @moonward.errorclass map a `refused` error into its canonical `@moonward.errorclass`.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn Refused::error_class(Self) -&gt; @moonward.ErrorClass</code>
+<a class="anchor" href="#api-spec-refused-error-class" aria-label="Permalink to Refused::error_class" title="Permalink">#</a>
+</div>
+<p class="api-desc">Map a <code>Refused</code> error into its canonical <code>@moonward.ErrorClass</code>.</p>
+</article>
 <article class="api-item api-item--method" id="api-spec-refused-message" data-search="spec method refused::message pub fn refused::message(self) -&gt; string return a human-readable message for a `refused` error.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
@@ -613,6 +637,14 @@
 <a class="anchor" href="#api-spec-refused-message" aria-label="Permalink to Refused::message" title="Permalink">#</a>
 </div>
 <p class="api-desc">Return a human-readable message for a <code>Refused</code> error.</p>
+</article>
+<article class="api-item api-item--impl" id="api-spec-pub-impl-moonward-errorclassified-for-refused" data-search="spec impl pub impl @moonward.errorclassified for refused pub impl @moonward.errorclassified for refused implements `errorclassified` for `refused`.">
+<div class="api-item__sig">
+<span class="api-item__kind">impl</span>
+<code>pub impl @moonward.ErrorClassified for Refused</code>
+<a class="anchor" href="#api-spec-pub-impl-moonward-errorclassified-for-refused" aria-label="Permalink to pub impl @moonward.ErrorClassified for Refused" title="Permalink">#</a>
+</div>
+<p class="api-desc">Implements <code>ErrorClassified</code> for <code>Refused</code>.</p>
 </article>
 <h3 class="api-group">Types and methods</h3>
 <article class="api-item api-item--struct" id="api-spec-adwin" data-search="spec struct adwin pub struct adwin { adaptive windowing (adwin-style) online concept drift detector.">
@@ -656,13 +688,13 @@
 <li><code>classifier : C</code> &mdash; Field <code>classifier</code> of <code>ClassifierPipeline</code>.</li>
 </ul>
 </article>
-<article class="api-item api-item--method" id="api-spec-classifierpipeline-fit" data-search="spec method classifierpipeline::fit pub fn[t : transformer, c : classifier] classifierpipeline::fit(self[t, c], @moonvec.ndarray, array[int32]) -&gt; self[t, c] raise refused `fit` on `classifierpipeline`: fits the estimator on (x, y) and returns a fitted model.">
+<article class="api-item api-item--method" id="api-spec-classifierpipeline-fit" data-search="spec method classifierpipeline::fit pub fn[t : transformer, c : classifier] classifierpipeline::fit(self[t, c], @moonvec.ndarray, array[int32]) -&gt; self[t, c] raise refused fits the transformer and classifier in sequence on `(x, y)`.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
 <code>pub fn[T : Transformer, C : Classifier] ClassifierPipeline::fit(Self[T, C], @moonvec.NDArray, Array[Int32]) -&gt; Self[T, C] raise Refused</code>
 <a class="anchor" href="#api-spec-classifierpipeline-fit" aria-label="Permalink to ClassifierPipeline::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>ClassifierPipeline</code>: fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc">Fits the transformer and classifier in sequence on <code>(x, y)</code>.</p>
 </article>
 <article class="api-item api-item--method" id="api-spec-classifierpipeline-new" data-search="spec method classifierpipeline::new pub fn[t, c] classifierpipeline::new(t, c) -&gt; self[t, c] creates a classifier pipeline from an unfitted transformer and classifier.">
 <div class="api-item__sig">
@@ -672,21 +704,53 @@
 </div>
 <p class="api-desc">Creates a classifier pipeline from an unfitted transformer and classifier.</p>
 </article>
-<article class="api-item api-item--method" id="api-spec-classifierpipeline-predict" data-search="spec method classifierpipeline::predict pub fn[t : transformer, c : classifier] classifierpipeline::predict(self[t, c], @moonvec.ndarray) -&gt; array[int32] raise refused `predict` on `classifierpipeline`: predicts targets or labels for each row of x.">
+<article class="api-item api-item--method" id="api-spec-classifierpipeline-predict" data-search="spec method classifierpipeline::predict pub fn[t : transformer, c : classifier] classifierpipeline::predict(self[t, c], @moonvec.ndarray) -&gt; array[int32] raise refused predicts hard class labels through the fitted pipeline.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
 <code>pub fn[T : Transformer, C : Classifier] ClassifierPipeline::predict(Self[T, C], @moonvec.NDArray) -&gt; Array[Int32] raise Refused</code>
 <a class="anchor" href="#api-spec-classifierpipeline-predict" aria-label="Permalink to ClassifierPipeline::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>ClassifierPipeline</code>: predicts targets or labels for each row of x.</p>
+<p class="api-desc">Predicts hard class labels through the fitted pipeline.</p>
 </article>
-<article class="api-item api-item--method" id="api-spec-classifierpipeline-predict-proba" data-search="spec method classifierpipeline::predict_proba pub fn[t : transformer, c : classifier] classifierpipeline::predict_proba(self[t, c], @moonvec.ndarray) -&gt; @moonvec.ndarray raise refused `predict_proba` on `classifierpipeline`: returns class probabilities for each row of x.">
+<article class="api-item api-item--method" id="api-spec-classifierpipeline-predict-proba" data-search="spec method classifierpipeline::predict_proba pub fn[t : transformer, c : classifier] classifierpipeline::predict_proba(self[t, c], @moonvec.ndarray) -&gt; @moonvec.ndarray raise refused predicts class probabilities through the fitted pipeline.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
 <code>pub fn[T : Transformer, C : Classifier] ClassifierPipeline::predict_proba(Self[T, C], @moonvec.NDArray) -&gt; @moonvec.NDArray raise Refused</code>
 <a class="anchor" href="#api-spec-classifierpipeline-predict-proba" aria-label="Permalink to ClassifierPipeline::predict_proba" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict_proba</code> on <code>ClassifierPipeline</code>: returns class probabilities for each row of x.</p>
+<p class="api-desc">Predicts class probabilities through the fitted pipeline.</p>
+</article>
+<article class="api-item api-item--struct" id="api-spec-ddm" data-search="spec struct ddm pub struct ddm { gama et al. drift detection method (`ddm`) tracking binary error rate and standard deviation.">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub struct Ddm {</code>
+<a class="anchor" href="#api-spec-ddm" aria-label="Permalink to Ddm" title="Permalink">#</a>
+</div>
+<p class="api-desc">Gama et al. Drift Detection Method (<code>DDM</code>) tracking binary error rate and standard deviation.</p>
+<ul class="api-fields">
+<li><code>min_samples : Int32</code> &mdash; Density threshold for DBSCAN.</li>
+<li><code>drift_level : Double</code> &mdash; Field <code>drift_level</code> of <code>Ddm</code>.</li>
+<li><code>mut count : Int32</code> &mdash; Field <code>mut</code> of <code>Ddm</code>.</li>
+<li><code>mut err_rate : Double</code> &mdash; Field <code>mut</code> of <code>Ddm</code>.</li>
+<li><code>mut p_min : Double</code> &mdash; Field <code>mut</code> of <code>Ddm</code>.</li>
+<li><code>mut s_min : Double</code> &mdash; Field <code>mut</code> of <code>Ddm</code>.</li>
+</ul>
+</article>
+<article class="api-item api-item--method" id="api-spec-ddm-new" data-search="spec method ddm::new pub fn ddm::new(min_samples? : int32, drift_level? : double) -&gt; self create a `ddm` detector requiring `min_samples` observations before signaling drift.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn Ddm::new(min_samples? : Int32, drift_level? : Double) -&gt; Self</code>
+<a class="anchor" href="#api-spec-ddm-new" aria-label="Permalink to Ddm::new" title="Permalink">#</a>
+</div>
+<p class="api-desc">Create a <code>Ddm</code> detector requiring <code>min_samples</code> observations before signaling drift.</p>
+</article>
+<article class="api-item api-item--method" id="api-spec-ddm-update" data-search="spec method ddm::update pub fn ddm::update(self, bool) -&gt; bool update `ddm` with a binary error (`true` when prediction was wrong); returns `true` on drift.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn Ddm::update(Self, Bool) -&gt; Bool</code>
+<a class="anchor" href="#api-spec-ddm-update" aria-label="Permalink to Ddm::update" title="Permalink">#</a>
+</div>
+<p class="api-desc">Update <code>Ddm</code> with a binary error (<code>true</code> when prediction was wrong); returns <code>true</code> on drift.</p>
 </article>
 <article class="api-item api-item--struct" id="api-spec-fittedrecipe" data-search="spec struct fittedrecipe pub struct fittedrecipe { fitted preprocessing recipe holding training-fold statistics; implements `@moondata/pipe.frametransform`.">
 <div class="api-item__sig">
@@ -712,6 +776,22 @@
 <a class="anchor" href="#api-spec-fittedrecipe-apply-frame" aria-label="Permalink to FittedRecipe::apply_frame" title="Permalink">#</a>
 </div>
 <p class="api-desc">Transform a <code>DataFrame</code> using training-fold statistics without mutating <code>self</code>.</p>
+</article>
+<article class="api-item api-item--method" id="api-spec-fittedrecipe-from-json-str" data-search="spec method fittedrecipe::from_json_str pub fn fittedrecipe::from_json_str(string) -&gt; self raise refused deserialize a `fittedrecipe` from strict json via `@moonjson` (`flavor=@moonjson.strict`).">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn FittedRecipe::from_json_str(String) -&gt; Self raise Refused</code>
+<a class="anchor" href="#api-spec-fittedrecipe-from-json-str" aria-label="Permalink to FittedRecipe::from_json_str" title="Permalink">#</a>
+</div>
+<p class="api-desc">Deserialize a <code>FittedRecipe</code> from strict JSON via <code>@moonjson</code> (<code>flavor=@moonjson.strict</code>).</p>
+</article>
+<article class="api-item api-item--method" id="api-spec-fittedrecipe-to-json-str" data-search="spec method fittedrecipe::to_json_str pub fn fittedrecipe::to_json_str(self) -&gt; string serialize a `fittedrecipe` to strict json via `@moonjson`.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn FittedRecipe::to_json_str(Self) -&gt; String</code>
+<a class="anchor" href="#api-spec-fittedrecipe-to-json-str" aria-label="Permalink to FittedRecipe::to_json_str" title="Permalink">#</a>
+</div>
+<p class="api-desc">Serialize a <code>FittedRecipe</code> to strict JSON via <code>@moonjson</code>.</p>
 </article>
 <article class="api-item api-item--impl" id="api-spec-pub-impl-pipe-frametransform-for-fittedrecipe" data-search="spec impl pub impl @pipe.frametransform for fittedrecipe pub impl @pipe.frametransform for fittedrecipe implements `frametransform` for `fittedrecipe`.">
 <div class="api-item__sig">
@@ -828,13 +908,13 @@
 <li><code>regressor : R</code> &mdash; Fitted regression estimator.</li>
 </ul>
 </article>
-<article class="api-item api-item--method" id="api-spec-pipeline-fit" data-search="spec method pipeline::fit pub fn[t : transformer, r : regressor] pipeline::fit(self[t, r], @moonvec.ndarray, array[double]) -&gt; self[t, r] raise refused `fit` on `pipeline`: fits the estimator on (x, y) and returns a fitted model.">
+<article class="api-item api-item--method" id="api-spec-pipeline-fit" data-search="spec method pipeline::fit pub fn[t : transformer, r : regressor] pipeline::fit(self[t, r], @moonvec.ndarray, array[double]) -&gt; self[t, r] raise refused fits the transformer and regressor in sequence on `(x, y)`.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
 <code>pub fn[T : Transformer, R : Regressor] Pipeline::fit(Self[T, R], @moonvec.NDArray, Array[Double]) -&gt; Self[T, R] raise Refused</code>
 <a class="anchor" href="#api-spec-pipeline-fit" aria-label="Permalink to Pipeline::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>Pipeline</code>: fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc">Fits the transformer and regressor in sequence on <code>(x, y)</code>.</p>
 </article>
 <article class="api-item api-item--method" id="api-spec-pipeline-new" data-search="spec method pipeline::new pub fn[t, r] pipeline::new(t, r) -&gt; self[t, r] creates a pipeline from an unfitted transformer and regressor.">
 <div class="api-item__sig">
@@ -844,13 +924,13 @@
 </div>
 <p class="api-desc">Creates a pipeline from an unfitted transformer and regressor.</p>
 </article>
-<article class="api-item api-item--method" id="api-spec-pipeline-predict" data-search="spec method pipeline::predict pub fn[t : transformer, r : regressor] pipeline::predict(self[t, r], @moonvec.ndarray) -&gt; array[double] raise refused `predict` on `pipeline`: predicts targets or labels for each row of x.">
+<article class="api-item api-item--method" id="api-spec-pipeline-predict" data-search="spec method pipeline::predict pub fn[t : transformer, r : regressor] pipeline::predict(self[t, r], @moonvec.ndarray) -&gt; array[double] raise refused applies the fitted transformer and predicts targets with the fitted regressor.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
 <code>pub fn[T : Transformer, R : Regressor] Pipeline::predict(Self[T, R], @moonvec.NDArray) -&gt; Array[Double] raise Refused</code>
 <a class="anchor" href="#api-spec-pipeline-predict" aria-label="Permalink to Pipeline::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>Pipeline</code>: predicts targets or labels for each row of x.</p>
+<p class="api-desc">Applies the fitted transformer and predicts targets with the fitted regressor.</p>
 </article>
 <article class="api-item api-item--struct" id="api-spec-recipe" data-search="spec struct recipe pub struct recipe { unfitted leakage-proof preprocessing recipe (steps fit strictly inside training folds).">
 <div class="api-item__sig">
@@ -882,6 +962,28 @@
 </div>
 <p class="api-desc">Create a new unfitted tabular <code>Recipe</code>.</p>
 </article>
+<article class="api-item api-item--struct" id="api-spec-shapexplanation" data-search="spec struct shapexplanation pub(all) struct shapexplanation { standardized shapley attribution payload compatible with plotting and observability dashboards.">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub(all) struct ShapExplanation {</code>
+<a class="anchor" href="#api-spec-shapexplanation" aria-label="Permalink to ShapExplanation" title="Permalink">#</a>
+</div>
+<p class="api-desc">Standardized Shapley attribution payload compatible with plotting and observability dashboards.</p>
+<ul class="api-fields">
+<li><code>base_values : Array[Double]</code> &mdash; Field <code>base_values</code> of <code>ShapExplanation</code>.</li>
+<li><code>values : Array[Array[Double]]</code> &mdash; Field <code>values</code> of <code>ShapExplanation</code>.</li>
+<li><code>feature_names : Array[String]</code> &mdash; Field <code>feature_names</code> of <code>ShapExplanation</code>.</li>
+</ul>
+<p class="api-item__derive">derive: #derive(Eq, @debug.Debug)</p>
+</article>
+<article class="api-item api-item--method" id="api-spec-shapexplanation-to-json-str" data-search="spec method shapexplanation::to_json_str pub fn shapexplanation::to_json_str(self) -&gt; string serialize a `shapexplanation` to strict json via `@moonjson`.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn ShapExplanation::to_json_str(Self) -&gt; String</code>
+<a class="anchor" href="#api-spec-shapexplanation-to-json-str" aria-label="Permalink to ShapExplanation::to_json_str" title="Permalink">#</a>
+</div>
+<p class="api-desc">Serialize a <code>ShapExplanation</code> to strict JSON via <code>@moonjson</code>.</p>
+</article>
 <h3 class="api-group">Traits</h3>
 <article class="api-item api-item--trait" id="api-spec-aotcompilable" data-search="spec trait aotcompilable pub(open) trait aotcompilable { open contract emitting zero-dependency pure moonbit inference source code.">
 <div class="api-item__sig">
@@ -905,6 +1007,40 @@
 <li><code>fn fit(Self, @moonvec.NDArray, Array[Int32]) -&gt; Self raise Refused</code> &mdash; Fits the estimator on (x, y) and returns a fitted model.</li>
 <li><code>fn predict(Self, @moonvec.NDArray) -&gt; Array[Int32] raise Refused</code> &mdash; Predicts targets or labels for each row of x.</li>
 <li><code>fn predict_proba(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise Refused</code> &mdash; Returns class probabilities for each row of x.</li>
+</ul>
+</article>
+<article class="api-item api-item--trait" id="api-spec-clusterer" data-search="spec trait clusterer pub(open) trait clusterer { open trait for unsupervised clustering estimators returning integer cluster ids.">
+<div class="api-item__sig">
+<span class="api-item__kind">trait</span>
+<code>pub(open) trait Clusterer {</code>
+<a class="anchor" href="#api-spec-clusterer" aria-label="Permalink to Clusterer" title="Permalink">#</a>
+</div>
+<p class="api-desc">Open trait for unsupervised clustering estimators returning integer cluster IDs.</p>
+<ul class="api-fields">
+<li><code>fn fit_predict(Self, @moonvec.NDArray) -&gt; Array[Int32] raise Refused</code> &mdash; Trait method of <code>Clusterer</code>.</li>
+</ul>
+</article>
+<article class="api-item api-item--trait" id="api-spec-online" data-search="spec trait online pub(open) trait online { open trait for streaming/online estimators supporting single-pass incremental updates.">
+<div class="api-item__sig">
+<span class="api-item__kind">trait</span>
+<code>pub(open) trait Online {</code>
+<a class="anchor" href="#api-spec-online" aria-label="Permalink to Online" title="Permalink">#</a>
+</div>
+<p class="api-desc">Open trait for streaming/online estimators supporting single-pass incremental updates.</p>
+<ul class="api-fields">
+<li><code>fn partial_fit(Self, @moonvec.NDArray, Array[Double]) -&gt; Self raise Refused</code> &mdash; Trait method of <code>Online</code>.</li>
+</ul>
+</article>
+<article class="api-item api-item--trait" id="api-spec-outlier" data-search="spec trait outlier pub(open) trait outlier { open trait for anomaly/outlier detectors exposing continuous scores and binary predictions.">
+<div class="api-item__sig">
+<span class="api-item__kind">trait</span>
+<code>pub(open) trait Outlier {</code>
+<a class="anchor" href="#api-spec-outlier" aria-label="Permalink to Outlier" title="Permalink">#</a>
+</div>
+<p class="api-desc">Open trait for anomaly/outlier detectors exposing continuous scores and binary predictions.</p>
+<ul class="api-fields">
+<li><code>fn fit_outlier(Self, @moonvec.NDArray) -&gt; Self raise Refused</code> &mdash; Trait method of <code>Outlier</code>.</li>
+<li><code>fn score_samples(Self, @moonvec.NDArray) -&gt; Array[Double] raise Refused</code> &mdash; Trait method of <code>Outlier</code>.</li>
 </ul>
 </article>
 <article class="api-item api-item--trait" id="api-spec-regressor" data-search="spec trait regressor pub(open) trait regressor { open trait for regression estimators that learn from `ndarray` features and `array[double]` targets.">
@@ -980,6 +1116,47 @@
 <p class="api-desc">Detect Tomek link boundary sample indices between binary classes <code>0</code> and <code>1</code> using <code>@neighbors.knn_graph</code>.</p>
 </article>
 <h3 class="api-group">Types and methods</h3>
+<article class="api-item api-item--struct" id="api-preprocess-binarizer" data-search="preprocess struct binarizer pub struct binarizer { binary threshold transformer mapping values `&gt; threshold` to `1.0`, else `0.0`.">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub struct Binarizer {</code>
+<a class="anchor" href="#api-preprocess-binarizer" aria-label="Permalink to Binarizer" title="Permalink">#</a>
+</div>
+<p class="api-desc">Binary threshold transformer mapping values <code>&gt; threshold</code> to <code>1.0</code>, else <code>0.0</code>.</p>
+<ul class="api-fields">
+<li><code>threshold : Double</code> &mdash; Field <code>threshold</code> of <code>Binarizer</code>.</li>
+</ul>
+</article>
+<article class="api-item api-item--method" id="api-preprocess-binarizer-new" data-search="preprocess method binarizer::new pub fn binarizer::new(threshold? : double) -&gt; self creates a `binarizer` with split cutoff `threshold`.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn Binarizer::new(threshold? : Double) -&gt; Self</code>
+<a class="anchor" href="#api-preprocess-binarizer-new" aria-label="Permalink to Binarizer::new" title="Permalink">#</a>
+</div>
+<p class="api-desc">Creates a <code>Binarizer</code> with split cutoff <code>threshold</code>.</p>
+</article>
+<article class="api-item api-item--impl" id="api-preprocess-pub-impl-spec-transformer-for-binarizer" data-search="preprocess impl pub impl @spec.transformer for binarizer pub impl @spec.transformer for binarizer implements `transformer` for `binarizer`.">
+<div class="api-item__sig">
+<span class="api-item__kind">impl</span>
+<code>pub impl @spec.Transformer for Binarizer</code>
+<a class="anchor" href="#api-preprocess-pub-impl-spec-transformer-for-binarizer" aria-label="Permalink to pub impl @spec.Transformer for Binarizer" title="Permalink">#</a>
+</div>
+<p class="api-desc">Implements <code>Transformer</code> for <code>Binarizer</code>.</p>
+</article>
+<article class="api-item api-item--enum" id="api-preprocess-imputestrategy" data-search="preprocess enum imputestrategy pub(all) enum imputestrategy { imputation strategy for `simpleimputer`.">
+<div class="api-item__sig">
+<span class="api-item__kind">enum</span>
+<code>pub(all) enum ImputeStrategy {</code>
+<a class="anchor" href="#api-preprocess-imputestrategy" aria-label="Permalink to ImputeStrategy" title="Permalink">#</a>
+</div>
+<p class="api-desc">Imputation strategy for <code>SimpleImputer</code>.</p>
+<ul class="api-fields">
+<li><code>Mean</code> &mdash; Variant of <code>ImputeStrategy</code>.</li>
+<li><code>Median</code> &mdash; Variant of <code>ImputeStrategy</code>.</li>
+<li><code>Constant(Double)</code> &mdash; Variant of <code>ImputeStrategy</code>.</li>
+</ul>
+<p class="api-item__derive">derive: #derive(Eq, @debug.Debug)</p>
+</article>
 <article class="api-item api-item--struct" id="api-preprocess-maxabsscaler" data-search="preprocess struct maxabsscaler pub struct maxabsscaler { scale each feature by its maximum absolute value (`[-1, 1]` without shifting sparsity).">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -990,6 +1167,14 @@
 <ul class="api-fields">
 <li><code>max_abs : Array[Double]</code> &mdash; Field <code>max_abs</code> of <code>MaxAbsScaler</code>.</li>
 </ul>
+</article>
+<article class="api-item api-item--method" id="api-preprocess-maxabsscaler-inverse-transform" data-search="preprocess method maxabsscaler::inverse_transform pub fn maxabsscaler::inverse_transform(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @spec.refused maps scaled rows back using the learned per-column maximum absolute value.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn MaxAbsScaler::inverse_transform(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @spec.Refused</code>
+<a class="anchor" href="#api-preprocess-maxabsscaler-inverse-transform" aria-label="Permalink to MaxAbsScaler::inverse_transform" title="Permalink">#</a>
+</div>
+<p class="api-desc">Maps scaled rows back using the learned per-column maximum absolute value.</p>
 </article>
 <article class="api-item api-item--method" id="api-preprocess-maxabsscaler-new" data-search="preprocess method maxabsscaler::new pub fn maxabsscaler::new() -&gt; self creates an unfitted max-absolute scaler.">
 <div class="api-item__sig">
@@ -1062,6 +1247,47 @@
 </div>
 <p class="api-desc">Implements <code>Transformer</code> for <code>MinMaxScaler</code>.</p>
 </article>
+<article class="api-item api-item--enum" id="api-preprocess-normkind" data-search="preprocess enum normkind pub(all) enum normkind { row-wise vector normalizer (`l1`, `l2`, or `max` norm).">
+<div class="api-item__sig">
+<span class="api-item__kind">enum</span>
+<code>pub(all) enum NormKind {</code>
+<a class="anchor" href="#api-preprocess-normkind" aria-label="Permalink to NormKind" title="Permalink">#</a>
+</div>
+<p class="api-desc">Row-wise vector normalizer (<code>L1</code>, <code>L2</code>, or <code>Max</code> norm).</p>
+<ul class="api-fields">
+<li><code>L1</code> &mdash; Variant of <code>NormKind</code>.</li>
+<li><code>L2</code> &mdash; Variant of <code>NormKind</code>.</li>
+<li><code>Max</code> &mdash; Variant of <code>NormKind</code>.</li>
+</ul>
+<p class="api-item__derive">derive: #derive(Eq, @debug.Debug)</p>
+</article>
+<article class="api-item api-item--struct" id="api-preprocess-normalizer" data-search="preprocess struct normalizer pub struct normalizer { scales each sample row independently to unit norm.">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub struct Normalizer {</code>
+<a class="anchor" href="#api-preprocess-normalizer" aria-label="Permalink to Normalizer" title="Permalink">#</a>
+</div>
+<p class="api-desc">Scales each sample row independently to unit norm.</p>
+<ul class="api-fields">
+<li><code>kind : NormKind</code> &mdash; Field <code>kind</code> of <code>Normalizer</code>.</li>
+</ul>
+</article>
+<article class="api-item api-item--method" id="api-preprocess-normalizer-new" data-search="preprocess method normalizer::new pub fn normalizer::new(kind? : normkind) -&gt; self creates a row-wise normalizer with norm `kind` (default `l2`).">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn Normalizer::new(kind? : NormKind) -&gt; Self</code>
+<a class="anchor" href="#api-preprocess-normalizer-new" aria-label="Permalink to Normalizer::new" title="Permalink">#</a>
+</div>
+<p class="api-desc">Creates a row-wise normalizer with norm <code>kind</code> (default <code>L2</code>).</p>
+</article>
+<article class="api-item api-item--impl" id="api-preprocess-pub-impl-spec-transformer-for-normalizer" data-search="preprocess impl pub impl @spec.transformer for normalizer pub impl @spec.transformer for normalizer implements `transformer` for `normalizer`.">
+<div class="api-item__sig">
+<span class="api-item__kind">impl</span>
+<code>pub impl @spec.Transformer for Normalizer</code>
+<a class="anchor" href="#api-preprocess-pub-impl-spec-transformer-for-normalizer" aria-label="Permalink to pub impl @spec.Transformer for Normalizer" title="Permalink">#</a>
+</div>
+<p class="api-desc">Implements <code>Transformer</code> for <code>Normalizer</code>.</p>
+</article>
 <article class="api-item api-item--struct" id="api-preprocess-orderedtargetstats" data-search="preprocess struct orderedtargetstats pub struct orderedtargetstats { online permutation-ordered target statistics preventing target leakage (shared with `gbdt` &amp; `moonft`).">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -1106,13 +1332,13 @@
 <li><code>fitted : Bool</code> &mdash; Whether the estimator has been fitted.</li>
 </ul>
 </article>
-<article class="api-item api-item--method" id="api-preprocess-polynomialfeatures-fit" data-search="preprocess method polynomialfeatures::fit pub fn polynomialfeatures::fit(self, @moonvec.ndarray) -&gt; self raise @spec.refused `fit` on `polynomialfeatures`: fits the estimator on (x, y) and returns a fitted model.">
+<article class="api-item api-item--method" id="api-preprocess-polynomialfeatures-fit" data-search="preprocess method polynomialfeatures::fit pub fn polynomialfeatures::fit(self, @moonvec.ndarray) -&gt; self raise @spec.refused records the feature dimension seen during fitting.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
 <code>pub fn PolynomialFeatures::fit(Self, @moonvec.NDArray) -&gt; Self raise @spec.Refused</code>
 <a class="anchor" href="#api-preprocess-polynomialfeatures-fit" aria-label="Permalink to PolynomialFeatures::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>PolynomialFeatures</code>: fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc">Records the feature dimension seen during fitting.</p>
 </article>
 <article class="api-item api-item--method" id="api-preprocess-polynomialfeatures-new" data-search="preprocess method polynomialfeatures::new pub fn polynomialfeatures::new(degree? : int32, include_bias? : bool) -&gt; self raise @spec.refused creates a polynomial feature transformer of degree `degree` with optional bias column.">
 <div class="api-item__sig">
@@ -1122,13 +1348,13 @@
 </div>
 <p class="api-desc">Creates a polynomial feature transformer of degree <code>degree</code> with optional bias column.</p>
 </article>
-<article class="api-item api-item--method" id="api-preprocess-polynomialfeatures-transform" data-search="preprocess method polynomialfeatures::transform pub fn polynomialfeatures::transform(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @spec.refused `transform` on `polynomialfeatures`: transforms x with the fitted transformer.">
+<article class="api-item api-item--method" id="api-preprocess-polynomialfeatures-transform" data-search="preprocess method polynomialfeatures::transform pub fn polynomialfeatures::transform(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @spec.refused expands input rows into polynomial and pairwise interaction features.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
 <code>pub fn PolynomialFeatures::transform(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @spec.Refused</code>
 <a class="anchor" href="#api-preprocess-polynomialfeatures-transform" aria-label="Permalink to PolynomialFeatures::transform" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>transform</code> on <code>PolynomialFeatures</code>: transforms x with the fitted transformer.</p>
+<p class="api-desc">Expands input rows into polynomial and pairwise interaction features.</p>
 </article>
 <article class="api-item api-item--impl" id="api-preprocess-pub-impl-spec-transformer-for-polynomialfeatures" data-search="preprocess impl pub impl @spec.transformer for polynomialfeatures pub impl @spec.transformer for polynomialfeatures implements `transformer` for `polynomialfeatures`.">
 <div class="api-item__sig">
@@ -1149,6 +1375,22 @@
 <li><code>lambdas : Array[Double]</code> &mdash; Field <code>lambdas</code> of <code>PowerTransformer</code>.</li>
 </ul>
 </article>
+<article class="api-item api-item--method" id="api-preprocess-powertransformer-fit" data-search="preprocess method powertransformer::fit pub fn powertransformer::fit(self, @moonvec.ndarray) -&gt; self raise @spec.refused fit optimal per-column yeo-johnson `lambda` values by maximum likelihood grid search + golden-section refinement.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn PowerTransformer::fit(Self, @moonvec.NDArray) -&gt; Self raise @spec.Refused</code>
+<a class="anchor" href="#api-preprocess-powertransformer-fit" aria-label="Permalink to PowerTransformer::fit" title="Permalink">#</a>
+</div>
+<p class="api-desc">Fit optimal per-column Yeo-Johnson <code>lambda</code> values by maximum likelihood grid search + golden-section refinement.</p>
+</article>
+<article class="api-item api-item--method" id="api-preprocess-powertransformer-inverse-transform" data-search="preprocess method powertransformer::inverse_transform pub fn powertransformer::inverse_transform(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @spec.refused invert yeo-johnson transformation column-wise back to original feature scale.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn PowerTransformer::inverse_transform(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @spec.Refused</code>
+<a class="anchor" href="#api-preprocess-powertransformer-inverse-transform" aria-label="Permalink to PowerTransformer::inverse_transform" title="Permalink">#</a>
+</div>
+<p class="api-desc">Invert Yeo-Johnson transformation column-wise back to original feature scale.</p>
+</article>
 <article class="api-item api-item--method" id="api-preprocess-powertransformer-new" data-search="preprocess method powertransformer::new pub fn powertransformer::new(array[double]) -&gt; self construct a `powertransformer` with fixed per-column exponent `lambda`.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
@@ -1164,6 +1406,14 @@
 <a class="anchor" href="#api-preprocess-powertransformer-transform" aria-label="Permalink to PowerTransformer::transform" title="Permalink">#</a>
 </div>
 <p class="api-desc">Apply Yeo-Johnson transformation column-wise across <code>x</code>.</p>
+</article>
+<article class="api-item api-item--impl" id="api-preprocess-pub-impl-spec-transformer-for-powertransformer" data-search="preprocess impl pub impl @spec.transformer for powertransformer pub impl @spec.transformer for powertransformer implements `transformer` for `powertransformer`.">
+<div class="api-item__sig">
+<span class="api-item__kind">impl</span>
+<code>pub impl @spec.Transformer for PowerTransformer</code>
+<a class="anchor" href="#api-preprocess-pub-impl-spec-transformer-for-powertransformer" aria-label="Permalink to pub impl @spec.Transformer for PowerTransformer" title="Permalink">#</a>
+</div>
+<p class="api-desc">Implements <code>Transformer</code> for <code>PowerTransformer</code>.</p>
 </article>
 <article class="api-item api-item--struct" id="api-preprocess-robustscaler" data-search="preprocess struct robustscaler pub struct robustscaler { outlier-resistant scaler centering on the median and scaling by iqr (`q75 - q25`).">
 <div class="api-item__sig">
@@ -1217,6 +1467,35 @@
 <a class="anchor" href="#api-preprocess-pub-impl-spec-transformer-for-robustscaler" aria-label="Permalink to pub impl @spec.Transformer for RobustScaler" title="Permalink">#</a>
 </div>
 <p class="api-desc">Implements <code>Transformer</code> for <code>RobustScaler</code>.</p>
+</article>
+<article class="api-item api-item--struct" id="api-preprocess-simpleimputer" data-search="preprocess struct simpleimputer pub struct simpleimputer { stateful column-wise imputer replacing `nan` values strictly with training statistics.">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub struct SimpleImputer {</code>
+<a class="anchor" href="#api-preprocess-simpleimputer" aria-label="Permalink to SimpleImputer" title="Permalink">#</a>
+</div>
+<p class="api-desc">Stateful column-wise imputer replacing <code>NaN</code> values strictly with training statistics.</p>
+<ul class="api-fields">
+<li><code>strategy : ImputeStrategy</code> &mdash; Boost strategy selected for fitting.</li>
+<li><code>fill_values : Array[Double]</code> &mdash; Field <code>fill_values</code> of <code>SimpleImputer</code>.</li>
+<li><code>fitted : Bool</code> &mdash; Whether the estimator has been fitted.</li>
+</ul>
+</article>
+<article class="api-item api-item--method" id="api-preprocess-simpleimputer-new" data-search="preprocess method simpleimputer::new pub fn simpleimputer::new(strategy? : imputestrategy) -&gt; self creates an unfitted `simpleimputer` with the given strategy (default `mean`).">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn SimpleImputer::new(strategy? : ImputeStrategy) -&gt; Self</code>
+<a class="anchor" href="#api-preprocess-simpleimputer-new" aria-label="Permalink to SimpleImputer::new" title="Permalink">#</a>
+</div>
+<p class="api-desc">Creates an unfitted <code>SimpleImputer</code> with the given strategy (default <code>Mean</code>).</p>
+</article>
+<article class="api-item api-item--impl" id="api-preprocess-pub-impl-spec-transformer-for-simpleimputer" data-search="preprocess impl pub impl @spec.transformer for simpleimputer pub impl @spec.transformer for simpleimputer implements `transformer` for `simpleimputer`.">
+<div class="api-item__sig">
+<span class="api-item__kind">impl</span>
+<code>pub impl @spec.Transformer for SimpleImputer</code>
+<a class="anchor" href="#api-preprocess-pub-impl-spec-transformer-for-simpleimputer" aria-label="Permalink to pub impl @spec.Transformer for SimpleImputer" title="Permalink">#</a>
+</div>
+<p class="api-desc">Implements <code>Transformer</code> for <code>SimpleImputer</code>.</p>
 </article>
 <article class="api-item api-item--struct" id="api-preprocess-standardscaler" data-search="preprocess struct standardscaler pub struct standardscaler { standardises each feature column to zero mean and unit population standard deviation; constant columns keep scale `1.0`.">
 <div class="api-item__sig">
@@ -1279,6 +1558,35 @@
 </div>
 <p class="api-desc">Implements <code>Transformer</code> for <code>StandardScaler</code>.</p>
 </article>
+<article class="api-item api-item--struct" id="api-preprocess-varthresh" data-search="preprocess struct varthresh pub struct varthresh { variance-threshold feature selector dropping constant or near-constant columns.">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub struct VarThresh {</code>
+<a class="anchor" href="#api-preprocess-varthresh" aria-label="Permalink to VarThresh" title="Permalink">#</a>
+</div>
+<p class="api-desc">Variance-threshold feature selector dropping constant or near-constant columns.</p>
+<ul class="api-fields">
+<li><code>threshold : Double</code> &mdash; Field <code>threshold</code> of <code>VarThresh</code>.</li>
+<li><code>kept : Array[Int32]</code> &mdash; Field <code>kept</code> of <code>VarThresh</code>.</li>
+<li><code>fitted : Bool</code> &mdash; Whether the estimator has been fitted.</li>
+</ul>
+</article>
+<article class="api-item api-item--method" id="api-preprocess-varthresh-new" data-search="preprocess method varthresh::new pub fn varthresh::new(threshold? : double) -&gt; self creates a `varthresh` selector dropping columns with variance `&lt;= threshold`.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn VarThresh::new(threshold? : Double) -&gt; Self</code>
+<a class="anchor" href="#api-preprocess-varthresh-new" aria-label="Permalink to VarThresh::new" title="Permalink">#</a>
+</div>
+<p class="api-desc">Creates a <code>VarThresh</code> selector dropping columns with variance <code>&lt;= threshold</code>.</p>
+</article>
+<article class="api-item api-item--impl" id="api-preprocess-pub-impl-spec-transformer-for-varthresh" data-search="preprocess impl pub impl @spec.transformer for varthresh pub impl @spec.transformer for varthresh implements `transformer` for `varthresh`.">
+<div class="api-item__sig">
+<span class="api-item__kind">impl</span>
+<code>pub impl @spec.Transformer for VarThresh</code>
+<a class="anchor" href="#api-preprocess-pub-impl-spec-transformer-for-varthresh" aria-label="Permalink to pub impl @spec.Transformer for VarThresh" title="Permalink">#</a>
+</div>
+<p class="api-desc">Implements <code>Transformer</code> for <code>VarThresh</code>.</p>
+</article>
 </section>
 <section class="api-pkg" id="pkg-linear" data-pkg="moonml/linear">
 <div class="api-pkg__head">
@@ -1287,6 +1595,30 @@
 <p>Linear and kernel models: OLS, Ridge, Lasso, ElasticNet, GLMs, logistic and softmax regression, naive Bayes, SVM, MLP and more.</p>
 </div>
 <h3 class="api-group">Values</h3>
+<article class="api-item api-item--function" id="api-linear-apply-group-thresholds" data-search="linear fn apply_group_thresholds pub fn apply_group_thresholds(arrayview[double], arrayview[int32], map[int32, double], default_thr? : double) -&gt; array[int32] apply learned per-group thresholds to raw probabilities to produce fair binary predictions.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn apply_group_thresholds(ArrayView[Double], ArrayView[Int32], Map[Int32, Double], default_thr? : Double) -&gt; Array[Int32]</code>
+<a class="anchor" href="#api-linear-apply-group-thresholds" aria-label="Permalink to apply_group_thresholds" title="Permalink">#</a>
+</div>
+<p class="api-desc">Apply learned per-group thresholds to raw probabilities to produce fair binary predictions.</p>
+</article>
+<article class="api-item api-item--function" id="api-linear-fair-threshold-optimize" data-search="linear fn fair_threshold_optimize pub fn fair_threshold_optimize(arrayview[int32], arrayview[double], arrayview[int32], eps? : double, n_grid? : int32) -&gt; map[int32, double] raise @moonbitstack/moonml/spec.refused post-hoc per-group threshold optimizer achieving demographic parity within `eps` while maximizing binary classification accuracy.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn fair_threshold_optimize(ArrayView[Int32], ArrayView[Double], ArrayView[Int32], eps? : Double, n_grid? : Int32) -&gt; Map[Int32, Double] raise @moonbitstack/moonml/spec.Refused</code>
+<a class="anchor" href="#api-linear-fair-threshold-optimize" aria-label="Permalink to fair_threshold_optimize" title="Permalink">#</a>
+</div>
+<p class="api-desc">Post-hoc per-group threshold optimizer achieving demographic parity within <code>eps</code> while maximizing binary classification accuracy.</p>
+</article>
+<article class="api-item api-item--function" id="api-linear-fairness-audit" data-search="linear fn fairness_audit pub fn fairness_audit(arrayview[int32], arrayview[int32], arrayview[int32]) -&gt; fairnessreport raise @moonbitstack/moonml/spec.refused compute demographic parity difference, disparate impact ratio, and equalized odds difference across binary/integer protected groups.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn fairness_audit(ArrayView[Int32], ArrayView[Int32], ArrayView[Int32]) -&gt; FairnessReport raise @moonbitstack/moonml/spec.Refused</code>
+<a class="anchor" href="#api-linear-fairness-audit" aria-label="Permalink to fairness_audit" title="Permalink">#</a>
+</div>
+<p class="api-desc">Compute demographic parity difference, disparate impact ratio, and equalized odds difference across binary/integer protected groups.</p>
+</article>
 <article class="api-item api-item--function" id="api-linear-label-spreading" data-search="linear fn label_spreading pub fn label_spreading(@moonvec.ndarray, arrayview[int32], n_classes~ : int32, k? : int32, alpha? : double, max_iter? : int32) -&gt; array[int32] raise @moonbitstack/moonml/spec.refused graph-based semi-supervised label propagation reusing `@neighbors.knn_graph` (`-1` marks unlabeled rows).">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -1480,6 +1812,20 @@
 </div>
 <p class="api-desc">Implements <code>Regressor</code> for <code>ElasticNet</code>.</p>
 </article>
+<article class="api-item api-item--struct" id="api-linear-fairnessreport" data-search="linear struct fairnessreport pub(all) struct fairnessreport { group fairness audit metrics (`fairlearn`-style) over binary predictions and sensitive group labels.">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub(all) struct FairnessReport {</code>
+<a class="anchor" href="#api-linear-fairnessreport" aria-label="Permalink to FairnessReport" title="Permalink">#</a>
+</div>
+<p class="api-desc">Group fairness audit metrics (<code>Fairlearn</code>-style) over binary predictions and sensitive group labels.</p>
+<ul class="api-fields">
+<li><code>demographic_parity_diff : Double</code> &mdash; Field <code>demographic_parity_diff</code> of <code>FairnessReport</code>.</li>
+<li><code>disparity_ratio : Double</code> &mdash; Field <code>disparity_ratio</code> of <code>FairnessReport</code>.</li>
+<li><code>equalized_odds_diff : Double</code> &mdash; Field <code>equalized_odds_diff</code> of <code>FairnessReport</code>.</li>
+</ul>
+<p class="api-item__derive">derive: #derive(Eq, @debug.Debug)</p>
+</article>
 <article class="api-item api-item--struct" id="api-linear-fm" data-search="linear struct fm pub struct fm { second-order factorization machine (`libfm`) modeling pairwise feature interactions in `o(k * p)`.">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -1640,13 +1986,13 @@
 </div>
 <p class="api-desc">Predict piecewise-constant monotonic values for query points <code>xs</code>.</p>
 </article>
-<article class="api-item api-item--enum" id="api-linear-kernel" data-search="linear enum kernel pub(all) enum kernel { public enum `kernel`.">
+<article class="api-item api-item--enum" id="api-linear-kernel" data-search="linear enum kernel pub(all) enum kernel { kernel function used by the kernel svm estimators.">
 <div class="api-item__sig">
 <span class="api-item__kind">enum</span>
 <code>pub(all) enum Kernel {</code>
 <a class="anchor" href="#api-linear-kernel" aria-label="Permalink to Kernel" title="Permalink">#</a>
 </div>
-<p class="api-desc">Public enum <code>Kernel</code>.</p>
+<p class="api-desc">Kernel function used by the kernel SVM estimators.</p>
 <ul class="api-fields">
 <li><code>Linear</code> &mdash; Linear kernel x·y.</li>
 <li><code>Poly(Int32, Double, Double)</code> &mdash; Polynomial kernel (gamma x·y + coef0)^degree.</li>
@@ -1695,6 +2041,14 @@
 </div>
 <p class="api-desc"><code>predict</code> on <code>Lasso</code>: predicts targets or labels for each row of x.</p>
 </article>
+<article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-aotcompilable-for-lasso" data-search="linear impl pub impl @moonbitstack/moonml/spec.aotcompilable for lasso pub impl @moonbitstack/moonml/spec.aotcompilable for lasso implements `aotcompilable` for `lasso`.">
+<div class="api-item__sig">
+<span class="api-item__kind">impl</span>
+<code>pub impl @moonbitstack/moonml/spec.AotCompilable for Lasso</code>
+<a class="anchor" href="#api-linear-pub-impl-moonbitstack-moonml-spec-aotcompilable-for-lasso" aria-label="Permalink to pub impl @moonbitstack/moonml/spec.AotCompilable for Lasso" title="Permalink">#</a>
+</div>
+<p class="api-desc">Implements <code>AotCompilable</code> for <code>Lasso</code>.</p>
+</article>
 <article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-regressor-for-lasso" data-search="linear impl pub impl @moonbitstack/moonml/spec.regressor for lasso pub impl @moonbitstack/moonml/spec.regressor for lasso implements `regressor` for `lasso`.">
 <div class="api-item__sig">
 <span class="api-item__kind">impl</span>
@@ -1719,13 +2073,13 @@
 <li><code>fitted : Bool</code> &mdash; Whether the estimator has been fitted.</li>
 </ul>
 </article>
-<article class="api-item api-item--method" id="api-linear-logisticregression-fit" data-search="linear method logisticregression::fit pub fn logisticregression::fit(self, @moonvec.ndarray, array[int32]) -&gt; self raise @moonbitstack/moonml/spec.refused `fit` on `logisticregression`: fits the estimator on (x, y) and returns a fitted model.">
+<article class="api-item api-item--method" id="api-linear-logisticregression-fit" data-search="linear method logisticregression::fit pub fn logisticregression::fit(self, @moonvec.ndarray, array[int32]) -&gt; self raise @moonbitstack/moonml/spec.refused fits binary logistic regression with optional sample weights.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
 <code>pub fn LogisticRegression::fit(Self, @moonvec.NDArray, Array[Int32]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-logisticregression-fit" aria-label="Permalink to LogisticRegression::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>LogisticRegression</code>: fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc">Fits binary logistic regression with optional sample weights.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-logisticregression-new" data-search="linear method logisticregression::new pub fn logisticregression::new(c? : double, max_iter? : int32, tol? : double) -&gt; self raise @moonbitstack/moonml/spec.refused creates an unfitted logistic classifier; `c` must be positive (default `1.0`).">
 <div class="api-item__sig">
@@ -1750,6 +2104,14 @@
 <a class="anchor" href="#api-linear-logisticregression-predict-proba" aria-label="Permalink to LogisticRegression::predict_proba" title="Permalink">#</a>
 </div>
 <p class="api-desc"><code>predict_proba</code> on <code>LogisticRegression</code>: returns class probabilities for each row of x.</p>
+</article>
+<article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-aotcompilable-for-logisticregression" data-search="linear impl pub impl @moonbitstack/moonml/spec.aotcompilable for logisticregression pub impl @moonbitstack/moonml/spec.aotcompilable for logisticregression implements `aotcompilable` for `logisticregression`.">
+<div class="api-item__sig">
+<span class="api-item__kind">impl</span>
+<code>pub impl @moonbitstack/moonml/spec.AotCompilable for LogisticRegression</code>
+<a class="anchor" href="#api-linear-pub-impl-moonbitstack-moonml-spec-aotcompilable-for-logisticregression" aria-label="Permalink to pub impl @moonbitstack/moonml/spec.AotCompilable for LogisticRegression" title="Permalink">#</a>
+</div>
+<p class="api-desc">Implements <code>AotCompilable</code> for <code>LogisticRegression</code>.</p>
 </article>
 <article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-classifier-for-logisticregression" data-search="linear impl pub impl @moonbitstack/moonml/spec.classifier for logisticregression pub impl @moonbitstack/moonml/spec.classifier for logisticregression implements `classifier` for `logisticregression`.">
 <div class="api-item__sig">
@@ -1799,13 +2161,13 @@
 <li><code>fitted : Bool</code> &mdash; Whether the estimator has been fitted.</li>
 </ul>
 </article>
-<article class="api-item api-item--method" id="api-linear-ols-fit" data-search="linear method ols::fit pub fn ols::fit(self, @moonvec.ndarray, array[double]) -&gt; self raise @moonbitstack/moonml/spec.refused `fit` on `ols`: fits the estimator on (x, y) and returns a fitted model.">
+<article class="api-item api-item--method" id="api-linear-ols-fit" data-search="linear method ols::fit pub fn ols::fit(self, @moonvec.ndarray, array[double], sample_weight? : arrayview[double]) -&gt; self raise @moonbitstack/moonml/spec.refused fits ols regression with optional per-sample weights.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
-<code>pub fn OLS::fit(Self, @moonvec.NDArray, Array[Double]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
+<code>pub fn OLS::fit(Self, @moonvec.NDArray, Array[Double], sample_weight? : ArrayView[Double]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-ols-fit" aria-label="Permalink to OLS::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>OLS</code>: fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc">Fits OLS regression with optional per-sample weights.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-ols-new" data-search="linear method ols::new pub fn ols::new() -&gt; self creates an unfitted ols regressor.">
 <div class="api-item__sig">
@@ -1815,13 +2177,21 @@
 </div>
 <p class="api-desc">Creates an unfitted OLS regressor.</p>
 </article>
-<article class="api-item api-item--method" id="api-linear-ols-predict" data-search="linear method ols::predict pub fn ols::predict(self, @moonvec.ndarray) -&gt; array[double] raise @moonbitstack/moonml/spec.refused `predict` on `ols`: predicts targets or labels for each row of x.">
+<article class="api-item api-item--method" id="api-linear-ols-predict" data-search="linear method ols::predict pub fn ols::predict(self, @moonvec.ndarray) -&gt; array[double] raise @moonbitstack/moonml/spec.refused predicts continuous targets for rows of `x`.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
 <code>pub fn OLS::predict(Self, @moonvec.NDArray) -&gt; Array[Double] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-ols-predict" aria-label="Permalink to OLS::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>OLS</code>: predicts targets or labels for each row of x.</p>
+<p class="api-desc">Predicts continuous targets for rows of <code>x</code>.</p>
+</article>
+<article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-aotcompilable-for-ols" data-search="linear impl pub impl @moonbitstack/moonml/spec.aotcompilable for ols pub impl @moonbitstack/moonml/spec.aotcompilable for ols implements `aotcompilable` for `ols`.">
+<div class="api-item__sig">
+<span class="api-item__kind">impl</span>
+<code>pub impl @moonbitstack/moonml/spec.AotCompilable for OLS</code>
+<a class="anchor" href="#api-linear-pub-impl-moonbitstack-moonml-spec-aotcompilable-for-ols" aria-label="Permalink to pub impl @moonbitstack/moonml/spec.AotCompilable for OLS" title="Permalink">#</a>
+</div>
+<p class="api-desc">Implements <code>AotCompilable</code> for <code>OLS</code>.</p>
 </article>
 <article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-regressor-for-ols" data-search="linear impl pub impl @moonbitstack/moonml/spec.regressor for ols pub impl @moonbitstack/moonml/spec.regressor for ols implements `regressor` for `ols`.">
 <div class="api-item__sig">
@@ -1830,6 +2200,36 @@
 <a class="anchor" href="#api-linear-pub-impl-moonbitstack-moonml-spec-regressor-for-ols" aria-label="Permalink to pub impl @moonbitstack/moonml/spec.Regressor for OLS" title="Permalink">#</a>
 </div>
 <p class="api-desc">Implements <code>Regressor</code> for <code>OLS</code>.</p>
+</article>
+<article class="api-item api-item--struct" id="api-linear-omp" data-search="linear struct omp pub struct omp { orthogonal matching pursuit (`omp`) greedy sparse linear regressor.">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub struct Omp {</code>
+<a class="anchor" href="#api-linear-omp" aria-label="Permalink to Omp" title="Permalink">#</a>
+</div>
+<p class="api-desc">Orthogonal Matching Pursuit (<code>OMP</code>) greedy sparse linear regressor.</p>
+<ul class="api-fields">
+<li><code>n_nonzero : Int32</code> &mdash; Field <code>n_nonzero</code> of <code>Omp</code>.</li>
+<li><code>coef : Array[Double]</code> &mdash; Fitted coefficient vector, one entry per feature.</li>
+<li><code>intercept : Double</code> &mdash; Fitted intercept term.</li>
+<li><code>fitted : Bool</code> &mdash; Whether the estimator has been fitted.</li>
+</ul>
+</article>
+<article class="api-item api-item--method" id="api-linear-omp-new" data-search="linear method omp::new pub fn omp::new(n_nonzero? : int32) -&gt; self raise @moonbitstack/moonml/spec.refused creates an `omp` regressor selecting at most `n_nonzero` active features.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn Omp::new(n_nonzero? : Int32) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
+<a class="anchor" href="#api-linear-omp-new" aria-label="Permalink to Omp::new" title="Permalink">#</a>
+</div>
+<p class="api-desc">Creates an <code>Omp</code> regressor selecting at most <code>n_nonzero</code> active features.</p>
+</article>
+<article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-regressor-for-omp" data-search="linear impl pub impl @moonbitstack/moonml/spec.regressor for omp pub impl @moonbitstack/moonml/spec.regressor for omp implements `regressor` for `omp`.">
+<div class="api-item__sig">
+<span class="api-item__kind">impl</span>
+<code>pub impl @moonbitstack/moonml/spec.Regressor for Omp</code>
+<a class="anchor" href="#api-linear-pub-impl-moonbitstack-moonml-spec-regressor-for-omp" aria-label="Permalink to pub impl @moonbitstack/moonml/spec.Regressor for Omp" title="Permalink">#</a>
+</div>
+<p class="api-desc">Implements <code>Regressor</code> for <code>Omp</code>.</p>
 </article>
 <article class="api-item api-item--struct" id="api-linear-quantileregressor" data-search="linear struct quantileregressor pub struct quantileregressor { exact quantile linear regression (`min sum rho_q(y_i - x_i^t b - b0)`) solved via `@moonopt/simplex`.">
 <div class="api-item__sig">
@@ -1859,6 +2259,39 @@
 <a class="anchor" href="#api-linear-pub-impl-moonbitstack-moonml-spec-regressor-for-quantileregressor" aria-label="Permalink to pub impl @moonbitstack/moonml/spec.Regressor for QuantileRegressor" title="Permalink">#</a>
 </div>
 <p class="api-desc">Implements <code>Regressor</code> for <code>QuantileRegressor</code>.</p>
+</article>
+<article class="api-item api-item--struct" id="api-linear-rbffeature" data-search="linear struct rbffeature pub struct rbffeature { random fourier feature approximation for the rbf kernel (`rahimi &amp; recht`).">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub struct RbfFeature {</code>
+<a class="anchor" href="#api-linear-rbffeature" aria-label="Permalink to RbfFeature" title="Permalink">#</a>
+</div>
+<p class="api-desc">Random Fourier feature approximation for the RBF kernel (<code>Rahimi &amp; Recht</code>).</p>
+<ul class="api-fields">
+<li><code>gamma : Double</code> &mdash; Field <code>gamma</code> of <code>RbfFeature</code>.</li>
+<li><code>n_components : Int32</code> &mdash; Number of principal components.</li>
+<li><code>seed : UInt64</code> &mdash; Seed controlling shuffling, sampling and initialisation.</li>
+<li><code>weights : Array[Double]</code> &mdash; Field <code>weights</code> of <code>RbfFeature</code>.</li>
+<li><code>offsets : Array[Double]</code> &mdash; Field <code>offsets</code> of <code>RbfFeature</code>.</li>
+<li><code>in_dim : Int32</code> &mdash; Number of input features seen during fit.</li>
+<li><code>fitted : Bool</code> &mdash; Whether the estimator has been fitted.</li>
+</ul>
+</article>
+<article class="api-item api-item--method" id="api-linear-rbffeature-new" data-search="linear method rbffeature::new pub fn rbffeature::new(gamma? : double, n_components? : int32, seed? : uint64) -&gt; self raise @moonbitstack/moonml/spec.refused creates an `rbffeature` map approximating `exp(-gamma ||x - y||^2)`.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn RbfFeature::new(gamma? : Double, n_components? : Int32, seed? : UInt64) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
+<a class="anchor" href="#api-linear-rbffeature-new" aria-label="Permalink to RbfFeature::new" title="Permalink">#</a>
+</div>
+<p class="api-desc">Creates an <code>RbfFeature</code> map approximating <code>exp(-gamma ||x - y||^2)</code>.</p>
+</article>
+<article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-transformer-for-rbffeature" data-search="linear impl pub impl @moonbitstack/moonml/spec.transformer for rbffeature pub impl @moonbitstack/moonml/spec.transformer for rbffeature implements `transformer` for `rbffeature`.">
+<div class="api-item__sig">
+<span class="api-item__kind">impl</span>
+<code>pub impl @moonbitstack/moonml/spec.Transformer for RbfFeature</code>
+<a class="anchor" href="#api-linear-pub-impl-moonbitstack-moonml-spec-transformer-for-rbffeature" aria-label="Permalink to pub impl @moonbitstack/moonml/spec.Transformer for RbfFeature" title="Permalink">#</a>
+</div>
+<p class="api-desc">Implements <code>Transformer</code> for <code>RbfFeature</code>.</p>
 </article>
 <article class="api-item api-item--struct" id="api-linear-regressorchain" data-search="linear struct regressorchain pub struct regressorchain { ordered regressor chain passing previous target predictions as extra features.">
 <div class="api-item__sig">
@@ -1901,13 +2334,13 @@
 <li><code>fitted : Bool</code> &mdash; Whether the estimator has been fitted.</li>
 </ul>
 </article>
-<article class="api-item api-item--method" id="api-linear-ridge-fit" data-search="linear method ridge::fit pub fn ridge::fit(self, @moonvec.ndarray, array[double]) -&gt; self raise @moonbitstack/moonml/spec.refused `fit` on `ridge`: fits the estimator on (x, y) and returns a fitted model.">
+<article class="api-item api-item--method" id="api-linear-ridge-fit" data-search="linear method ridge::fit pub fn ridge::fit(self, @moonvec.ndarray, array[double], sample_weight? : arrayview[double]) -&gt; self raise @moonbitstack/moonml/spec.refused fits ridge regression with optional per-sample weights.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
-<code>pub fn Ridge::fit(Self, @moonvec.NDArray, Array[Double]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
+<code>pub fn Ridge::fit(Self, @moonvec.NDArray, Array[Double], sample_weight? : ArrayView[Double]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-ridge-fit" aria-label="Permalink to Ridge::fit" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>fit</code> on <code>Ridge</code>: fits the estimator on (x, y) and returns a fitted model.</p>
+<p class="api-desc">Fits Ridge regression with optional per-sample weights.</p>
 </article>
 <article class="api-item api-item--method" id="api-linear-ridge-new" data-search="linear method ridge::new pub fn ridge::new(alpha? : double) -&gt; self raise @moonbitstack/moonml/spec.refused creates an unfitted ridge regressor; `alpha` must be non-negative (default `1.0`).">
 <div class="api-item__sig">
@@ -1917,13 +2350,21 @@
 </div>
 <p class="api-desc">Creates an unfitted Ridge regressor; <code>alpha</code> must be non-negative (default <code>1.0</code>).</p>
 </article>
-<article class="api-item api-item--method" id="api-linear-ridge-predict" data-search="linear method ridge::predict pub fn ridge::predict(self, @moonvec.ndarray) -&gt; array[double] raise @moonbitstack/moonml/spec.refused `predict` on `ridge`: predicts targets or labels for each row of x.">
+<article class="api-item api-item--method" id="api-linear-ridge-predict" data-search="linear method ridge::predict pub fn ridge::predict(self, @moonvec.ndarray) -&gt; array[double] raise @moonbitstack/moonml/spec.refused predicts continuous targets for rows of `x`.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
 <code>pub fn Ridge::predict(Self, @moonvec.NDArray) -&gt; Array[Double] raise @moonbitstack/moonml/spec.Refused</code>
 <a class="anchor" href="#api-linear-ridge-predict" aria-label="Permalink to Ridge::predict" title="Permalink">#</a>
 </div>
-<p class="api-desc"><code>predict</code> on <code>Ridge</code>: predicts targets or labels for each row of x.</p>
+<p class="api-desc">Predicts continuous targets for rows of <code>x</code>.</p>
+</article>
+<article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-aotcompilable-for-ridge" data-search="linear impl pub impl @moonbitstack/moonml/spec.aotcompilable for ridge pub impl @moonbitstack/moonml/spec.aotcompilable for ridge implements `aotcompilable` for `ridge`.">
+<div class="api-item__sig">
+<span class="api-item__kind">impl</span>
+<code>pub impl @moonbitstack/moonml/spec.AotCompilable for Ridge</code>
+<a class="anchor" href="#api-linear-pub-impl-moonbitstack-moonml-spec-aotcompilable-for-ridge" aria-label="Permalink to pub impl @moonbitstack/moonml/spec.AotCompilable for Ridge" title="Permalink">#</a>
+</div>
+<p class="api-desc">Implements <code>AotCompilable</code> for <code>Ridge</code>.</p>
 </article>
 <article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-regressor-for-ridge" data-search="linear impl pub impl @moonbitstack/moonml/spec.regressor for ridge pub impl @moonbitstack/moonml/spec.regressor for ridge implements `regressor` for `ridge`.">
 <div class="api-item__sig">
@@ -1932,6 +2373,53 @@
 <a class="anchor" href="#api-linear-pub-impl-moonbitstack-moonml-spec-regressor-for-ridge" aria-label="Permalink to pub impl @moonbitstack/moonml/spec.Regressor for Ridge" title="Permalink">#</a>
 </div>
 <p class="api-desc">Implements <code>Regressor</code> for <code>Ridge</code>.</p>
+</article>
+<article class="api-item api-item--struct" id="api-linear-ridgecv" data-search="linear struct ridgecv pub struct ridgecv { ridge regression with automatic cross-validation alpha selection.">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub struct RidgeCv {</code>
+<a class="anchor" href="#api-linear-ridgecv" aria-label="Permalink to RidgeCv" title="Permalink">#</a>
+</div>
+<p class="api-desc">Ridge regression with automatic cross-validation alpha selection.</p>
+<ul class="api-fields">
+<li><code>alphas : Array[Double]</code> &mdash; Field <code>alphas</code> of <code>RidgeCv</code>.</li>
+<li><code>folds : Int32</code> &mdash; Number of cross-validation folds.</li>
+<li><code>best_alpha : Double</code> &mdash; Field <code>best_alpha</code> of <code>RidgeCv</code>.</li>
+<li><code>model : Ridge</code> &mdash; Field <code>model</code> of <code>RidgeCv</code>.</li>
+<li><code>fitted : Bool</code> &mdash; Whether the estimator has been fitted.</li>
+</ul>
+</article>
+<article class="api-item api-item--method" id="api-linear-ridgecv-fit" data-search="linear method ridgecv::fit pub fn ridgecv::fit(self, @moonvec.ndarray, array[double]) -&gt; self raise @moonbitstack/moonml/spec.refused fits `ridgecv` and selects the penalty with lowest mean validation mse.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn RidgeCv::fit(Self, @moonvec.NDArray, Array[Double]) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
+<a class="anchor" href="#api-linear-ridgecv-fit" aria-label="Permalink to RidgeCv::fit" title="Permalink">#</a>
+</div>
+<p class="api-desc">Fits <code>RidgeCv</code> and selects the penalty with lowest mean validation MSE.</p>
+</article>
+<article class="api-item api-item--method" id="api-linear-ridgecv-new" data-search="linear method ridgecv::new pub fn ridgecv::new(alphas? : array[double], folds? : int32) -&gt; self raise @moonbitstack/moonml/spec.refused creates a `ridgecv` selector evaluating candidate `alphas` over `folds` cv splits.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn RidgeCv::new(alphas? : Array[Double], folds? : Int32) -&gt; Self raise @moonbitstack/moonml/spec.Refused</code>
+<a class="anchor" href="#api-linear-ridgecv-new" aria-label="Permalink to RidgeCv::new" title="Permalink">#</a>
+</div>
+<p class="api-desc">Creates a <code>RidgeCv</code> selector evaluating candidate <code>alphas</code> over <code>folds</code> CV splits.</p>
+</article>
+<article class="api-item api-item--method" id="api-linear-ridgecv-predict" data-search="linear method ridgecv::predict pub fn ridgecv::predict(self, @moonvec.ndarray) -&gt; array[double] raise @moonbitstack/moonml/spec.refused predicts continuous targets using the cross-validated ridge model.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn RidgeCv::predict(Self, @moonvec.NDArray) -&gt; Array[Double] raise @moonbitstack/moonml/spec.Refused</code>
+<a class="anchor" href="#api-linear-ridgecv-predict" aria-label="Permalink to RidgeCv::predict" title="Permalink">#</a>
+</div>
+<p class="api-desc">Predicts continuous targets using the cross-validated Ridge model.</p>
+</article>
+<article class="api-item api-item--impl" id="api-linear-pub-impl-moonbitstack-moonml-spec-regressor-for-ridgecv" data-search="linear impl pub impl @moonbitstack/moonml/spec.regressor for ridgecv pub impl @moonbitstack/moonml/spec.regressor for ridgecv implements `regressor` for `ridgecv`.">
+<div class="api-item__sig">
+<span class="api-item__kind">impl</span>
+<code>pub impl @moonbitstack/moonml/spec.Regressor for RidgeCv</code>
+<a class="anchor" href="#api-linear-pub-impl-moonbitstack-moonml-spec-regressor-for-ridgecv" aria-label="Permalink to pub impl @moonbitstack/moonml/spec.Regressor for RidgeCv" title="Permalink">#</a>
+</div>
+<p class="api-desc">Implements <code>Regressor</code> for <code>RidgeCv</code>.</p>
 </article>
 <article class="api-item api-item--struct" id="api-linear-svc" data-search="linear struct svc pub struct svc { kernel support vector classifier trained with simplified smo dual optimization.">
 <div class="api-item__sig">
@@ -2617,13 +3105,13 @@
 </div>
 <p class="api-desc">Implements <code>Surrogate</code> for <code>RandomForestRegressor</code>.</p>
 </article>
-<article class="api-item api-item--enum" id="api-tree-splitcriterion" data-search="tree enum splitcriterion pub(all) enum splitcriterion { public enum `splitcriterion`.">
+<article class="api-item api-item--enum" id="api-tree-splitcriterion" data-search="tree enum splitcriterion pub(all) enum splitcriterion { split quality criterion used by classification trees.">
 <div class="api-item__sig">
 <span class="api-item__kind">enum</span>
 <code>pub(all) enum SplitCriterion {</code>
 <a class="anchor" href="#api-tree-splitcriterion" aria-label="Permalink to SplitCriterion" title="Permalink">#</a>
 </div>
-<p class="api-desc">Public enum <code>SplitCriterion</code>.</p>
+<p class="api-desc">Split quality criterion used by classification trees.</p>
 <ul class="api-fields">
 <li><code>Gini</code> &mdash; Gini impurity gain.</li>
 <li><code>Entropy</code> &mdash; Shannon entropy information gain.</li>
@@ -2661,6 +3149,14 @@
 <a class="anchor" href="#api-gbdt-enforce-monotone-pair" aria-label="Permalink to enforce_monotone_pair" title="Permalink">#</a>
 </div>
 <p class="api-desc">Enforce a monotone constraint (<code>+1</code> non-decreasing, <code>-1</code> non-increasing, <code>0</code> free) on a leaf pair.</p>
+</article>
+<article class="api-item api-item--function" id="api-gbdt-fisher-cat-split" data-search="gbdt fn fisher_cat_split pub fn fisher_cat_split(arrayview[double], arrayview[double], reg_lambda? : double) -&gt; (array[int32], double) native categorical fisher optimal split: orders category bins by `grad / (hess + reg_lambda)` and scans `k - 1` contiguous partitions in `o(k log k)`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn fisher_cat_split(ArrayView[Double], ArrayView[Double], reg_lambda? : Double) -&gt; (Array[Int32], Double)</code>
+<a class="anchor" href="#api-gbdt-fisher-cat-split" aria-label="Permalink to fisher_cat_split" title="Permalink">#</a>
+</div>
+<p class="api-desc">Native categorical Fisher optimal split: orders category bins by <code>grad / (hess + reg_lambda)</code> and scans <code>K - 1</code> contiguous partitions in <code>O(K log K)</code>.</p>
 </article>
 <article class="api-item api-item--function" id="api-gbdt-l1-l2-leaf-weight" data-search="gbdt fn l1_l2_leaf_weight pub fn l1_l2_leaf_weight(double, double, reg_alpha? : double, reg_lambda? : double) -&gt; double apply l1 soft-thresholding (`reg_alpha`) and l2 regularization (`reg_lambda`) to compute optimal newton leaf weight.">
 <div class="api-item__sig">
@@ -2764,13 +3260,21 @@
 </div>
 <p class="api-desc"><code>predict</code> on <code>GBDT</code>: predicts targets or labels for each row of x.</p>
 </article>
-<article class="api-item api-item--method" id="api-gbdt-gbdt-predict-contrib" data-search="gbdt method gbdt::predict_contrib pub fn gbdt::predict_contrib(self, @moonvec.ndarray) -&gt; (array[double], array[array[double]]) raise @spec.refused exact additive feature contribution decomposition for a fitted `gbdt` regressor. returns `(base_values, contribs)` where for every row `i`: `base_values[i] + sum_j contribs[i][j] == predict(x)[i]` to machine precision!">
+<article class="api-item api-item--method" id="api-gbdt-gbdt-predict-contrib" data-search="gbdt method gbdt::predict_contrib pub fn gbdt::predict_contrib(self, @moonvec.ndarray) -&gt; (array[double], array[array[double]]) raise @spec.refused exact additive feature contribution decomposition for a fitted `gbdt` regressor. returns `(base_values, contribs)` satisfying `base_values[i] + sum_j contribs[i][j] == predict(x)[i]`.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
 <code>pub fn GBDT::predict_contrib(Self, @moonvec.NDArray) -&gt; (Array[Double], Array[Array[Double]]) raise @spec.Refused</code>
 <a class="anchor" href="#api-gbdt-gbdt-predict-contrib" aria-label="Permalink to GBDT::predict_contrib" title="Permalink">#</a>
 </div>
-<p class="api-desc">Exact additive feature contribution decomposition for a fitted <code>GBDT</code> regressor. Returns <code>(base_values, contribs)</code> where for every row <code>i</code>: <code>base_values[i] + sum_j contribs[i][j] == predict(x)[i]</code> to machine precision!</p>
+<p class="api-desc">Exact additive feature contribution decomposition for a fitted <code>GBDT</code> regressor. Returns <code>(base_values, contribs)</code> satisfying <code>base_values[i] + sum_j contribs[i][j] == predict(x)[i]</code>.</p>
+</article>
+<article class="api-item api-item--method" id="api-gbdt-gbdt-tree-shap" data-search="gbdt method gbdt::tree_shap pub fn gbdt::tree_shap(self, @moonvec.ndarray, feature_names? : array[string]) -&gt; @spec.shapexplanation raise @spec.refused exact polynomial-time path-tracking `treeshap` returning a standardized `@spec.shapexplanation`. uses lundberg&#x27;s recursive path weights on `splittree` engines (`histogram`/`secondorder`) and exact path attribution on `symmetric`/`exact` trees, always satisfying `base + sum(phi) == f(x)`.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn GBDT::tree_shap(Self, @moonvec.NDArray, feature_names? : Array[String]) -&gt; @spec.ShapExplanation raise @spec.Refused</code>
+<a class="anchor" href="#api-gbdt-gbdt-tree-shap" aria-label="Permalink to GBDT::tree_shap" title="Permalink">#</a>
+</div>
+<p class="api-desc">Exact polynomial-time path-tracking <code>TreeSHAP</code> returning a standardized <code>@spec.ShapExplanation</code>. Uses Lundberg's recursive path weights on <code>SplitTree</code> engines (<code>Histogram</code>/<code>SecondOrder</code>) and exact path attribution on <code>Symmetric</code>/<code>Exact</code> trees, always satisfying <code>base + sum(phi) == f(x)</code>.</p>
 </article>
 <article class="api-item api-item--impl" id="api-gbdt-pub-impl-spec-regressor-for-gbdt" data-search="gbdt impl pub impl @spec.regressor for gbdt pub impl @spec.regressor for gbdt implements `regressor` for `gbdt`.">
 <div class="api-item__sig">
@@ -3182,6 +3686,14 @@
 </div>
 <p class="api-desc">Build an HDBSCAN mutual-reachability MST reusing <code>@moongraph/tree.minimum_spanning</code>.</p>
 </article>
+<article class="api-item api-item--function" id="api-cluster-isomap" data-search="cluster fn isomap pub fn isomap(@moonvec.ndarray, n_components? : int32, k? : int32) -&gt; @moonvec.ndarray raise @spec.refused isomap nonlinear manifold embedding: constructs the symmetric k-nn graph via `@neighbors.knn_graph`, computes all-pairs shortest geodesic distances (floyd-warshall), and projects via classical mds.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn isomap(@moonvec.NDArray, n_components? : Int32, k? : Int32) -&gt; @moonvec.NDArray raise @spec.Refused</code>
+<a class="anchor" href="#api-cluster-isomap" aria-label="Permalink to isomap" title="Permalink">#</a>
+</div>
+<p class="api-desc">Isomap nonlinear manifold embedding: constructs the symmetric k-NN graph via <code>@neighbors.knn_graph</code>, computes all-pairs shortest geodesic distances (Floyd-Warshall), and projects via classical MDS.</p>
+</article>
 <article class="api-item api-item--function" id="api-cluster-nmf-fit-transform" data-search="cluster fn nmf_fit_transform pub fn nmf_fit_transform(@moonvec.ndarray, n_components~ : int32, max_iter? : int32) -&gt; (@moonvec.ndarray, @moonvec.ndarray) raise @spec.refused non-negative matrix factorization (nmf) via lee-seung multiplicative updates (`v ≈ w * h`).">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -3250,6 +3762,14 @@
 <a class="anchor" href="#api-cluster-agglomerativeclustering-new" aria-label="Permalink to AgglomerativeClustering::new" title="Permalink">#</a>
 </div>
 <p class="api-desc">Creates an agglomerative clustering model with <code>n_clusters</code> clusters and <code>linkage</code> criterion.</p>
+</article>
+<article class="api-item api-item--impl" id="api-cluster-pub-impl-spec-clusterer-for-agglomerativeclustering" data-search="cluster impl pub impl @spec.clusterer for agglomerativeclustering pub impl @spec.clusterer for agglomerativeclustering implements `clusterer` for `agglomerativeclustering`.">
+<div class="api-item__sig">
+<span class="api-item__kind">impl</span>
+<code>pub impl @spec.Clusterer for AgglomerativeClustering</code>
+<a class="anchor" href="#api-cluster-pub-impl-spec-clusterer-for-agglomerativeclustering" aria-label="Permalink to pub impl @spec.Clusterer for AgglomerativeClustering" title="Permalink">#</a>
+</div>
+<p class="api-desc">Implements <code>Clusterer</code> for <code>AgglomerativeClustering</code>.</p>
 </article>
 <article class="api-item api-item--struct" id="api-cluster-copod" data-search="cluster struct copod pub struct copod { copula-based outlier detection (`copod`, hyperparameter-free empirical copula tail sum).">
 <div class="api-item__sig">
@@ -3481,13 +4001,13 @@
 </div>
 <p class="api-desc"><code>predict</code> on <code>KMeans</code>: predicts targets or labels for each row of x.</p>
 </article>
-<article class="api-item api-item--enum" id="api-cluster-linkage" data-search="cluster enum linkage pub(all) enum linkage { public enum `linkage`.">
+<article class="api-item api-item--enum" id="api-cluster-linkage" data-search="cluster enum linkage pub(all) enum linkage { linkage criterion for agglomerative clustering.">
 <div class="api-item__sig">
 <span class="api-item__kind">enum</span>
 <code>pub(all) enum Linkage {</code>
 <a class="anchor" href="#api-cluster-linkage" aria-label="Permalink to Linkage" title="Permalink">#</a>
 </div>
-<p class="api-desc">Public enum <code>Linkage</code>.</p>
+<p class="api-desc">Linkage criterion for agglomerative clustering.</p>
 <ul class="api-fields">
 <li><code>Single</code> &mdash; Distance between the closest pair of points.</li>
 <li><code>Complete</code> &mdash; Distance between the farthest pair of points.</li>
@@ -3532,13 +4052,13 @@
 </div>
 <p class="api-desc"><code>fit</code> on <code>PCA</code>: fits the estimator on (x, y) and returns a fitted model.</p>
 </article>
-<article class="api-item api-item--method" id="api-cluster-pca-inverse-transform" data-search="cluster method pca::inverse_transform pub fn pca::inverse_transform(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @spec.refused maps projected rows back into the original feature space.">
+<article class="api-item api-item--method" id="api-cluster-pca-inverse-transform" data-search="cluster method pca::inverse_transform pub fn pca::inverse_transform(self, @moonvec.ndarray) -&gt; @moonvec.ndarray raise @spec.refused maps projected pca rows back into the original feature space.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
 <code>pub fn PCA::inverse_transform(Self, @moonvec.NDArray) -&gt; @moonvec.NDArray raise @spec.Refused</code>
 <a class="anchor" href="#api-cluster-pca-inverse-transform" aria-label="Permalink to PCA::inverse_transform" title="Permalink">#</a>
 </div>
-<p class="api-desc">Maps projected rows back into the original feature space.</p>
+<p class="api-desc">Maps projected PCA rows back into the original feature space.</p>
 </article>
 <article class="api-item api-item--method" id="api-cluster-pca-new" data-search="cluster method pca::new pub fn pca::new(n_components? : int32) -&gt; self raise @spec.refused creates an unfitted pca transformer with `n_components` components (default `2`).">
 <div class="api-item__sig">
@@ -3706,6 +4226,80 @@
 </div>
 <p class="api-desc">Return adjusted adaptive <code>(lo - q_hat, hi + q_hat)</code> intervals.</p>
 </article>
+<article class="api-item api-item--struct" id="api-conformal-mondrianclf" data-search="conformal struct mondrianclf pub struct mondrianclf { mondrian group-conditional conformal classifier using lac nonconformity scores `1 - p_y`.">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub struct MondrianClf {</code>
+<a class="anchor" href="#api-conformal-mondrianclf" aria-label="Permalink to MondrianClf" title="Permalink">#</a>
+</div>
+<p class="api-desc">Mondrian group-conditional conformal classifier using LAC nonconformity scores <code>1 - p_y</code>.</p>
+<ul class="api-fields">
+<li><code>alpha : Double</code> &mdash; Regularisation strength.</li>
+<li><code>group_q : Map[Int32, Double]</code> &mdash; Field <code>group_q</code> of <code>MondrianClf</code>.</li>
+<li><code>global_q : Double</code> &mdash; Field <code>global_q</code> of <code>MondrianClf</code>.</li>
+</ul>
+</article>
+<article class="api-item api-item--method" id="api-conformal-mondrianclf-calibrate" data-search="conformal method mondrianclf::calibrate pub fn mondrianclf::calibrate(self, array[array[double]], arrayview[int32], arrayview[int32]) -&gt; self raise @spec.refused calibrate per-group lac score quantiles on held-out probabilities and labels.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn MondrianClf::calibrate(Self, Array[Array[Double]], ArrayView[Int32], ArrayView[Int32]) -&gt; Self raise @spec.Refused</code>
+<a class="anchor" href="#api-conformal-mondrianclf-calibrate" aria-label="Permalink to MondrianClf::calibrate" title="Permalink">#</a>
+</div>
+<p class="api-desc">Calibrate per-group LAC score quantiles on held-out probabilities and labels.</p>
+</article>
+<article class="api-item api-item--method" id="api-conformal-mondrianclf-new" data-search="conformal method mondrianclf::new pub fn mondrianclf::new(alpha? : double) -&gt; self raise @spec.refused create a `mondrianclf` calibrator targeting miscoverage `alpha` within every group.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn MondrianClf::new(alpha? : Double) -&gt; Self raise @spec.Refused</code>
+<a class="anchor" href="#api-conformal-mondrianclf-new" aria-label="Permalink to MondrianClf::new" title="Permalink">#</a>
+</div>
+<p class="api-desc">Create a <code>MondrianClf</code> calibrator targeting miscoverage <code>alpha</code> within every group.</p>
+</article>
+<article class="api-item api-item--method" id="api-conformal-mondrianclf-predict-set" data-search="conformal method mondrianclf::predict_set pub fn mondrianclf::predict_set(self, arrayview[double], int32) -&gt; array[int32] predict label sets with group-conditional finite-sample coverage guarantee.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn MondrianClf::predict_set(Self, ArrayView[Double], Int32) -&gt; Array[Int32]</code>
+<a class="anchor" href="#api-conformal-mondrianclf-predict-set" aria-label="Permalink to MondrianClf::predict_set" title="Permalink">#</a>
+</div>
+<p class="api-desc">Predict label sets with group-conditional finite-sample coverage guarantee.</p>
+</article>
+<article class="api-item api-item--struct" id="api-conformal-mondrianreg" data-search="conformal struct mondrianreg pub struct mondrianreg { mondrian group-conditional conformal regressor guaranteeing `&gt;= 1 - alpha` coverage per group.">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub struct MondrianReg {</code>
+<a class="anchor" href="#api-conformal-mondrianreg" aria-label="Permalink to MondrianReg" title="Permalink">#</a>
+</div>
+<p class="api-desc">Mondrian group-conditional conformal regressor guaranteeing <code>&gt;= 1 - alpha</code> coverage per group.</p>
+<ul class="api-fields">
+<li><code>alpha : Double</code> &mdash; Regularisation strength.</li>
+<li><code>group_q : Map[Int32, Double]</code> &mdash; Field <code>group_q</code> of <code>MondrianReg</code>.</li>
+<li><code>global_q : Double</code> &mdash; Field <code>global_q</code> of <code>MondrianReg</code>.</li>
+</ul>
+</article>
+<article class="api-item api-item--method" id="api-conformal-mondrianreg-calibrate" data-search="conformal method mondrianreg::calibrate pub fn mondrianreg::calibrate(self, arrayview[double], arrayview[double], arrayview[int32]) -&gt; self raise @spec.refused calibrate per-group absolute residual quantiles from held-out calibration points.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn MondrianReg::calibrate(Self, ArrayView[Double], ArrayView[Double], ArrayView[Int32]) -&gt; Self raise @spec.Refused</code>
+<a class="anchor" href="#api-conformal-mondrianreg-calibrate" aria-label="Permalink to MondrianReg::calibrate" title="Permalink">#</a>
+</div>
+<p class="api-desc">Calibrate per-group absolute residual quantiles from held-out calibration points.</p>
+</article>
+<article class="api-item api-item--method" id="api-conformal-mondrianreg-new" data-search="conformal method mondrianreg::new pub fn mondrianreg::new(alpha? : double) -&gt; self raise @spec.refused create a `mondrianreg` calibrator targeting miscoverage `alpha` within every group.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn MondrianReg::new(alpha? : Double) -&gt; Self raise @spec.Refused</code>
+<a class="anchor" href="#api-conformal-mondrianreg-new" aria-label="Permalink to MondrianReg::new" title="Permalink">#</a>
+</div>
+<p class="api-desc">Create a <code>MondrianReg</code> calibrator targeting miscoverage <code>alpha</code> within every group.</p>
+</article>
+<article class="api-item api-item--method" id="api-conformal-mondrianreg-predict-interval" data-search="conformal method mondrianreg::predict_interval pub fn mondrianreg::predict_interval(self, arrayview[double], arrayview[int32]) -&gt; array[(double, double)] predict group-conditional `(lower, upper)` intervals for test forecasts.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn MondrianReg::predict_interval(Self, ArrayView[Double], ArrayView[Int32]) -&gt; Array[(Double, Double)]</code>
+<a class="anchor" href="#api-conformal-mondrianreg-predict-interval" aria-label="Permalink to MondrianReg::predict_interval" title="Permalink">#</a>
+</div>
+<p class="api-desc">Predict group-conditional <code>(lower, upper)</code> intervals for test forecasts.</p>
+</article>
 <article class="api-item api-item--struct" id="api-conformal-splitconformalregressor" data-search="conformal struct splitconformalregressor pub struct splitconformalregressor { distribution-free split conformal regression guaranteeing finite-sample `1 - alpha` coverage.">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -3858,6 +4452,14 @@
 </div>
 <p class="api-desc">Chernozhukov cross-fitted Partially Linear Regression Double Machine Learning (<code>DoubleMLPLR</code>). Eliminates high-dimensional confounding bias via orthogonalized residuals <code>y_res = y - g(X)</code>, <code>t_res = t - m(X)</code> fit strictly out-of-fold.</p>
 </article>
+<article class="api-item api-item--function" id="api-causal-dr-learner-cate" data-search="causal fn dr_learner_cate pub fn dr_learner_cate(@moonvec.ndarray, array[int32], array[double], @moonvec.ndarray, alpha? : double, clip_e? : double) -&gt; array[double] raise @spec.refused doubly-robust learner (`dr-learner`) combining outcome regressions and propensity scores for consistent cate estimation when either nuisance model is well-specified.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn dr_learner_cate(@moonvec.NDArray, Array[Int32], Array[Double], @moonvec.NDArray, alpha? : Double, clip_e? : Double) -&gt; Array[Double] raise @spec.Refused</code>
+<a class="anchor" href="#api-causal-dr-learner-cate" aria-label="Permalink to dr_learner_cate" title="Permalink">#</a>
+</div>
+<p class="api-desc">Doubly-Robust Learner (<code>DR-Learner</code>) combining outcome regressions and propensity scores for consistent CATE estimation when either nuisance model is well-specified.</p>
+</article>
 <article class="api-item api-item--function" id="api-causal-qini-coefficient" data-search="causal fn qini_coefficient pub fn qini_coefficient(arrayview[double], arrayview[int32], arrayview[double]) -&gt; double raise @spec.refused compute qini coefficient measuring incremental uplift ranking quality over binary treatment.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -3874,6 +4476,14 @@
 </div>
 <p class="api-desc">Cumulative Qini curve ordered by descending predicted uplift.</p>
 </article>
+<article class="api-item api-item--function" id="api-causal-s-learner-cate" data-search="causal fn s_learner_cate pub fn s_learner_cate(@moonvec.ndarray, array[int32], array[double], @moonvec.ndarray, alpha? : double) -&gt; array[double] raise @spec.refused s-learner estimating cate by fitting a single outcome model with treatment appended as a feature.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn s_learner_cate(@moonvec.NDArray, Array[Int32], Array[Double], @moonvec.NDArray, alpha? : Double) -&gt; Array[Double] raise @spec.Refused</code>
+<a class="anchor" href="#api-causal-s-learner-cate" aria-label="Permalink to s_learner_cate" title="Permalink">#</a>
+</div>
+<p class="api-desc">S-Learner estimating CATE by fitting a single outcome model with treatment appended as a feature.</p>
+</article>
 <article class="api-item api-item--function" id="api-causal-t-learner-cate" data-search="causal fn t_learner_cate pub fn t_learner_cate(@moonvec.ndarray, array[int32], array[double], @moonvec.ndarray, alpha? : double) -&gt; array[double] raise @spec.refused t-learner estimating conditional average treatment effects (cate = mu_1(x) - mu_0(x)) using separate ridge outcome models on treated (`t == 1`) and control (`t == 0`) subsets.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -3881,6 +4491,14 @@
 <a class="anchor" href="#api-causal-t-learner-cate" aria-label="Permalink to t_learner_cate" title="Permalink">#</a>
 </div>
 <p class="api-desc">T-Learner estimating Conditional Average Treatment Effects (CATE = mu_1(x) - mu_0(x)) using separate ridge outcome models on treated (<code>t == 1</code>) and control (<code>t == 0</code>) subsets.</p>
+</article>
+<article class="api-item api-item--function" id="api-causal-x-learner-cate" data-search="causal fn x_learner_cate pub fn x_learner_cate(@moonvec.ndarray, array[int32], array[double], @moonvec.ndarray, alpha? : double) -&gt; array[double] raise @spec.refused x-learner (künzel et al.) for cate under severe treatment/control imbalance.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn x_learner_cate(@moonvec.NDArray, Array[Int32], Array[Double], @moonvec.NDArray, alpha? : Double) -&gt; Array[Double] raise @spec.Refused</code>
+<a class="anchor" href="#api-causal-x-learner-cate" aria-label="Permalink to x_learner_cate" title="Permalink">#</a>
+</div>
+<p class="api-desc">X-Learner (Künzel et al.) for CATE under severe treatment/control imbalance.</p>
 </article>
 <h3 class="api-group">Types and methods</h3>
 <article class="api-item api-item--struct" id="api-causal-dmlresult" data-search="causal struct dmlresult pub(all) struct dmlresult { result of cross-fitted double machine learning (`doublemlplr`) ate estimation.">
@@ -4124,6 +4742,40 @@
 </ul>
 <p class="api-item__derive">derive: #derive(Eq, @debug.Debug)</p>
 </article>
+<article class="api-item api-item--struct" id="api-auto-priortabular" data-search="auto struct priortabular pub struct priortabular { zero-ad tabpfn-style prior-fitted contextual tabular ensemble adapter. standardizes context rows and predicts via multi-bandwidth rbf kernel attention over in-context support rows without gradient training or hyperparameter search.">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub struct PriorTabular {</code>
+<a class="anchor" href="#api-auto-priortabular" aria-label="Permalink to PriorTabular" title="Permalink">#</a>
+</div>
+<p class="api-desc">Zero-AD TabPFN-style prior-fitted contextual tabular ensemble adapter. Standardizes context rows and predicts via multi-bandwidth RBF kernel attention over in-context support rows without gradient training or hyperparameter search.</p>
+<ul class="api-fields">
+<li><code>bandwidths : Array[Double]</code> &mdash; Field <code>bandwidths</code> of <code>PriorTabular</code>.</li>
+<li><code>means : Array[Double]</code> &mdash; Field <code>means</code> of <code>PriorTabular</code>.</li>
+<li><code>stds : Array[Double]</code> &mdash; Field <code>stds</code> of <code>PriorTabular</code>.</li>
+<li><code>x_ctx : Array[Double]</code> &mdash; Field <code>x_ctx</code> of <code>PriorTabular</code>.</li>
+<li><code>y_ctx : Array[Double]</code> &mdash; Field <code>y_ctx</code> of <code>PriorTabular</code>.</li>
+<li><code>n_ctx : Int32</code> &mdash; Field <code>n_ctx</code> of <code>PriorTabular</code>.</li>
+<li><code>in_dim : Int32</code> &mdash; Number of input features seen during fit.</li>
+<li><code>fitted : Bool</code> &mdash; Whether the estimator has been fitted.</li>
+</ul>
+</article>
+<article class="api-item api-item--method" id="api-auto-priortabular-new" data-search="auto method priortabular::new pub fn priortabular::new(bandwidths? : array[double]) -&gt; self raise @spec.refused creates an unfitted `priortabular` contextual regressor/adapter.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn PriorTabular::new(bandwidths? : Array[Double]) -&gt; Self raise @spec.Refused</code>
+<a class="anchor" href="#api-auto-priortabular-new" aria-label="Permalink to PriorTabular::new" title="Permalink">#</a>
+</div>
+<p class="api-desc">Creates an unfitted <code>PriorTabular</code> contextual regressor/adapter.</p>
+</article>
+<article class="api-item api-item--impl" id="api-auto-pub-impl-spec-regressor-for-priortabular" data-search="auto impl pub impl @spec.regressor for priortabular pub impl @spec.regressor for priortabular implements `regressor` for `priortabular`.">
+<div class="api-item__sig">
+<span class="api-item__kind">impl</span>
+<code>pub impl @spec.Regressor for PriorTabular</code>
+<a class="anchor" href="#api-auto-pub-impl-spec-regressor-for-priortabular" aria-label="Permalink to pub impl @spec.Regressor for PriorTabular" title="Permalink">#</a>
+</div>
+<p class="api-desc">Implements <code>Regressor</code> for <code>PriorTabular</code>.</p>
+</article>
 <article class="api-item api-item--struct" id="api-auto-searchresult" data-search="auto struct searchresult pub(all) struct searchresult { grid search result holding the best parameter vector and score.">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -4203,6 +4855,14 @@
 </div>
 <p class="api-desc">Formal law: a k-NN neighbourhood size lies in <code>[1, n_samples]</code>.</p>
 </article>
+<article class="api-item api-item--function" id="api-laws-law-cat-split-nonempty" data-search="laws fn law_cat_split_nonempty pub fn law_cat_split_nonempty(int32, int32) -&gt; int32 native categorical fisher split point strictly partitions `k &gt;= 2` categories into two non-empty subsets.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn law_cat_split_nonempty(Int32, Int32) -&gt; Int32</code>
+<a class="anchor" href="#api-laws-law-cat-split-nonempty" aria-label="Permalink to law_cat_split_nonempty" title="Permalink">#</a>
+</div>
+<p class="api-desc">Native categorical Fisher split point strictly partitions <code>K &gt;= 2</code> categories into two non-empty subsets.</p>
+</article>
 <article class="api-item api-item--function" id="api-laws-law-conformal-quantile-idx" data-search="laws fn law_conformal_quantile_idx pub fn law_conformal_quantile_idx(int32, int32) -&gt; int32 conformal finite-sample quantile rank `ceil((n + 1) * (1 - alpha))` clamped into `[1, n]`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -4210,6 +4870,22 @@
 <a class="anchor" href="#api-laws-law-conformal-quantile-idx" aria-label="Permalink to law_conformal_quantile_idx" title="Permalink">#</a>
 </div>
 <p class="api-desc">Conformal finite-sample quantile rank <code>ceil((n + 1) * (1 - alpha))</code> clamped into <code>[1, n]</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-laws-law-cv-plus-rank-bounded" data-search="laws fn law_cv_plus_rank_bounded pub fn law_cv_plus_rank_bounded(int32, int32) -&gt; int32 cv+ conformal quantile index stays bounded inside `[0, n - 1]`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn law_cv_plus_rank_bounded(Int32, Int32) -&gt; Int32</code>
+<a class="anchor" href="#api-laws-law-cv-plus-rank-bounded" aria-label="Permalink to law_cv_plus_rank_bounded" title="Permalink">#</a>
+</div>
+<p class="api-desc">CV+ conformal quantile index stays bounded inside <code>[0, n - 1]</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-laws-law-fairness-diff-bounded" data-search="laws fn law_fairness_diff_bounded pub fn law_fairness_diff_bounded(int32, int32) -&gt; int32 fairness parity difference between two group rates in `[0, 10000]` bps lies in `[0, 10000]`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn law_fairness_diff_bounded(Int32, Int32) -&gt; Int32</code>
+<a class="anchor" href="#api-laws-law-fairness-diff-bounded" aria-label="Permalink to law_fairness_diff_bounded" title="Permalink">#</a>
+</div>
+<p class="api-desc">Fairness parity difference between two group rates in <code>[0, 10000]</code> bps lies in <code>[0, 10000]</code>.</p>
 </article>
 <article class="api-item api-item--function" id="api-laws-law-halving-budget-bounded" data-search="laws fn law_halving_budget_bounded pub fn law_halving_budget_bounded(int32, int32) -&gt; int32 successive halving keeps at least 1 and at most `active` candidates per rung.">
 <div class="api-item__sig">
@@ -4235,6 +4911,22 @@
 </div>
 <p class="api-desc">k-NN graph neighborhood count is strictly less than sample count for <code>n &gt;= 2</code>.</p>
 </article>
+<article class="api-item api-item--function" id="api-laws-law-knob-merge-idempotent" data-search="laws fn law_knob_merge_idempotent pub fn law_knob_merge_idempotent(int32, int32) -&gt; int32 `@moonknob` semilattice merge override law is idempotent: merging `x` with `x` preserves `x`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn law_knob_merge_idempotent(Int32, Int32) -&gt; Int32</code>
+<a class="anchor" href="#api-laws-law-knob-merge-idempotent" aria-label="Permalink to law_knob_merge_idempotent" title="Permalink">#</a>
+</div>
+<p class="api-desc"><code>@moonknob</code> semilattice merge override law is idempotent: merging <code>x</code> with <code>x</code> preserves <code>x</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-laws-law-mondrian-quantile-idx" data-search="laws fn law_mondrian_quantile_idx pub fn law_mondrian_quantile_idx(int32, int32) -&gt; int32 mondrian group-conditional conformal quantile rank stays within `[1, n_g]`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn law_mondrian_quantile_idx(Int32, Int32) -&gt; Int32</code>
+<a class="anchor" href="#api-laws-law-mondrian-quantile-idx" aria-label="Permalink to law_mondrian_quantile_idx" title="Permalink">#</a>
+</div>
+<p class="api-desc">Mondrian group-conditional conformal quantile rank stays within <code>[1, n_g]</code>.</p>
+</article>
 <article class="api-item api-item--function" id="api-laws-law-monotone-leaf-bounds-disjoint" data-search="laws fn law_monotone_leaf_bounds_disjoint pub fn law_monotone_leaf_bounds_disjoint(int32, int32) -&gt; int32 monotone-constrained left/right leaf pair always satisfies `left &lt;= right` for `+1` direction.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -4250,6 +4942,14 @@
 <a class="anchor" href="#api-laws-law-oblivious-bitmask-in-bounds" aria-label="Permalink to law_oblivious_bitmask_in_bounds" title="Permalink">#</a>
 </div>
 <p class="api-desc">ObliviousTree bitmask index after shifting one split bit lies strictly inside <code>[0, 2^d)</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-laws-law-tree-shap-interaction-idx" data-search="laws fn law_tree_shap_interaction_idx pub fn law_tree_shap_interaction_idx(int32, int32, int32) -&gt; int32 treeshap symmetric feature-pair interaction index stays within `[row_off, row_off + p)`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn law_tree_shap_interaction_idx(Int32, Int32, Int32) -&gt; Int32</code>
+<a class="anchor" href="#api-laws-law-tree-shap-interaction-idx" aria-label="Permalink to law_tree_shap_interaction_idx" title="Permalink">#</a>
+</div>
+<p class="api-desc">TreeSHAP symmetric feature-pair interaction index stays within <code>[row_off, row_off + p)</code>.</p>
 </article>
 <article class="api-item api-item--function" id="api-laws-minmax-clip-bounds" data-search="laws fn minmax_clip_bounds pub fn minmax_clip_bounds(int32, int32, int32) -&gt; int32 formal law: a clipped min-max feature stays inside its configured range.">
 <div class="api-item__sig">
@@ -4318,7 +5018,7 @@
     </div>
   </div>
   <div class="end">
-    <span>moonml &middot; <!--gen:version-->0.3.2<!--/gen--></span>
+    <span>moonml &middot; <!--gen:version-->0.4.0<!--/gen--></span>
     <span>wasm &middot; wasm-gc &middot; js &middot; native</span>
   </div>
 </footer>

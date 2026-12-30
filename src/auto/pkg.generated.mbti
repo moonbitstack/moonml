@@ -76,6 +76,19 @@ pub(all) struct MetaFeatures {
   target_std : Double
 }
 
+pub struct PriorTabular {
+  bandwidths : Array[Double]
+  means : Array[Double]
+  stds : Array[Double]
+  x_ctx : Array[Double]
+  y_ctx : Array[Double]
+  n_ctx : Int32
+  in_dim : Int32
+  fitted : Bool
+}
+pub fn PriorTabular::new(bandwidths? : Array[Double]) -> Self raise @spec.Refused
+pub impl @spec.Regressor for PriorTabular
+
 pub(all) struct SearchResult {
   best_idx : Int32
   best_score : Double

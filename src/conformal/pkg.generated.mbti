@@ -41,6 +41,24 @@ pub fn ConformalizedQuantileRegressor::calibrate(Self, ArrayView[Double], ArrayV
 pub fn ConformalizedQuantileRegressor::new(alpha? : Double) -> Self raise @spec.Refused
 pub fn ConformalizedQuantileRegressor::predict_interval(Self, ArrayView[Double], ArrayView[Double]) -> Array[(Double, Double)]
 
+pub struct MondrianClf {
+  alpha : Double
+  group_q : Map[Int32, Double]
+  global_q : Double
+}
+pub fn MondrianClf::calibrate(Self, Array[Array[Double]], ArrayView[Int32], ArrayView[Int32]) -> Self raise @spec.Refused
+pub fn MondrianClf::new(alpha? : Double) -> Self raise @spec.Refused
+pub fn MondrianClf::predict_set(Self, ArrayView[Double], Int32) -> Array[Int32]
+
+pub struct MondrianReg {
+  alpha : Double
+  group_q : Map[Int32, Double]
+  global_q : Double
+}
+pub fn MondrianReg::calibrate(Self, ArrayView[Double], ArrayView[Double], ArrayView[Int32]) -> Self raise @spec.Refused
+pub fn MondrianReg::new(alpha? : Double) -> Self raise @spec.Refused
+pub fn MondrianReg::predict_interval(Self, ArrayView[Double], ArrayView[Int32]) -> Array[(Double, Double)]
+
 pub struct SplitConformalRegressor {
   alpha : Double
   q_hat : Double

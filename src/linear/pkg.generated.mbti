@@ -8,6 +8,12 @@ import {
 }
 
 // Values
+pub fn apply_group_thresholds(ArrayView[Double], ArrayView[Int32], Map[Int32, Double], default_thr? : Double) -> Array[Int32]
+
+pub fn fair_threshold_optimize(ArrayView[Int32], ArrayView[Double], ArrayView[Int32], eps? : Double, n_grid? : Int32) -> Map[Int32, Double] raise @moonbitstack/moonml/spec.Refused
+
+pub fn fairness_audit(ArrayView[Int32], ArrayView[Int32], ArrayView[Int32]) -> FairnessReport raise @moonbitstack/moonml/spec.Refused
+
 pub fn label_spreading(@moonvec.NDArray, ArrayView[Int32], n_classes~ : Int32, k? : Int32, alpha? : Double, max_iter? : Int32) -> Array[Int32] raise @moonbitstack/moonml/spec.Refused
 
 // Errors
@@ -63,6 +69,13 @@ pub fn ElasticNet::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @moo
 pub fn ElasticNet::new(alpha? : Double, l1_ratio? : Double, max_iter? : Int32, tol? : Double) -> Self raise @moonbitstack/moonml/spec.Refused
 pub fn ElasticNet::predict(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
 pub impl @moonbitstack/moonml/spec.Regressor for ElasticNet
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FairnessReport {
+  demographic_parity_diff : Double
+  disparity_ratio : Double
+  equalized_odds_diff : Double
+}
 
 pub struct Fm {
   w0 : Double
@@ -124,6 +137,7 @@ pub struct Lasso {
 pub fn Lasso::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @moonbitstack/moonml/spec.Refused
 pub fn Lasso::new(alpha? : Double, max_iter? : Int32, tol? : Double) -> Self raise @moonbitstack/moonml/spec.Refused
 pub fn Lasso::predict(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.AotCompilable for Lasso
 pub impl @moonbitstack/moonml/spec.Regressor for Lasso
 
 pub struct LogisticRegression {
@@ -138,6 +152,7 @@ pub fn LogisticRegression::fit(Self, @moonvec.NDArray, Array[Int32]) -> Self rai
 pub fn LogisticRegression::new(c? : Double, max_iter? : Int32, tol? : Double) -> Self raise @moonbitstack/moonml/spec.Refused
 pub fn LogisticRegression::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @moonbitstack/moonml/spec.Refused
 pub fn LogisticRegression::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.AotCompilable for LogisticRegression
 pub impl @moonbitstack/moonml/spec.Classifier for LogisticRegression
 
 pub struct MultiOutReg {
@@ -151,10 +166,20 @@ pub struct OLS {
   intercept : Double
   fitted : Bool
 }
-pub fn OLS::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn OLS::fit(Self, @moonvec.NDArray, Array[Double], sample_weight? : ArrayView[Double]) -> Self raise @moonbitstack/moonml/spec.Refused
 pub fn OLS::new() -> Self
 pub fn OLS::predict(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.AotCompilable for OLS
 pub impl @moonbitstack/moonml/spec.Regressor for OLS
+
+pub struct Omp {
+  n_nonzero : Int32
+  coef : Array[Double]
+  intercept : Double
+  fitted : Bool
+}
+pub fn Omp::new(n_nonzero? : Int32) -> Self raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.Regressor for Omp
 
 pub struct QuantileRegressor {
   quantile : Double
@@ -163,6 +188,18 @@ pub struct QuantileRegressor {
 }
 pub fn QuantileRegressor::new(quantile? : Double) -> Self raise @moonbitstack/moonml/spec.Refused
 pub impl @moonbitstack/moonml/spec.Regressor for QuantileRegressor
+
+pub struct RbfFeature {
+  gamma : Double
+  n_components : Int32
+  seed : UInt64
+  weights : Array[Double]
+  offsets : Array[Double]
+  in_dim : Int32
+  fitted : Bool
+}
+pub fn RbfFeature::new(gamma? : Double, n_components? : Int32, seed? : UInt64) -> Self raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.Transformer for RbfFeature
 
 pub struct RegressorChain {
   models : Array[Ridge]
@@ -176,10 +213,23 @@ pub struct Ridge {
   intercept : Double
   fitted : Bool
 }
-pub fn Ridge::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn Ridge::fit(Self, @moonvec.NDArray, Array[Double], sample_weight? : ArrayView[Double]) -> Self raise @moonbitstack/moonml/spec.Refused
 pub fn Ridge::new(alpha? : Double) -> Self raise @moonbitstack/moonml/spec.Refused
 pub fn Ridge::predict(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.AotCompilable for Ridge
 pub impl @moonbitstack/moonml/spec.Regressor for Ridge
+
+pub struct RidgeCv {
+  alphas : Array[Double]
+  folds : Int32
+  best_alpha : Double
+  model : Ridge
+  fitted : Bool
+}
+pub fn RidgeCv::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn RidgeCv::new(alphas? : Array[Double], folds? : Int32) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn RidgeCv::predict(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.Regressor for RidgeCv
 
 pub struct SVC {
   c : Double

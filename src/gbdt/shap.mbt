@@ -1,47 +1,5 @@
 ///|
-/// 256-bin quantized histogram holding gradient/hessian sums and counts.
-pub(all) struct HistBin {
-  mut grad : Double
-  mut hess : Double
-  mut count : Int32
-}
-
-///|
-/// Parent-minus-child histogram subtraction in `O(bins)` conserving exact sample counts.
-pub fn subtract_histogram(
-  parent : Array[HistBin],
-  smaller : Array[HistBin],
-) -> Array[HistBin] {
-  Array::makei(parent.length(), fn(i) {
-    {
-      grad: parent[i].grad - smaller[i].grad,
-      hess: parent[i].hess - smaller[i].hess,
-      count: parent[i].count - smaller[i].count,
-    }
-  })
-}
-
-///|
-/// Apply L1 soft-thresholding (`reg_alpha`) and L2 regularization (`reg_lambda`) to compute optimal Newton leaf weight.
-pub fn l1_l2_leaf_weight(
-  grad_sum : Double,
-  hess_sum : Double,
-  reg_alpha~ : Double = 0.0,
-  reg_lambda~ : Double = 1.0,
-) -> Double {
-  let g = if grad_sum > reg_alpha {
-    grad_sum - reg_alpha
-  } else if grad_sum < -reg_alpha {
-    grad_sum + reg_alpha
-  } else {
-    0.0
-  }
-  -g / (hess_sum + reg_lambda)
-}
-
-///|
 /// Exact additive decision-path attribution (`TreeSHAP`-style efficiency sum) for a single BoostNode.
-/// Returns `(base_value, contributions)` satisfying `base_value + sum(contributions) == f(x)`.
 fn node_contrib(
   node : BoostNode,
   cols : Int32,
@@ -68,7 +26,6 @@ fn node_contrib(
 }
 
 ///|
-/// Return exact root value for a `BoostNode` (`mean` of active leaf evaluations on split).
 fn boost_node_root_val(node : BoostNode) -> Double {
   match node {
     BoostNode::Leaf(v) => v
@@ -78,9 +35,179 @@ fn boost_node_root_val(node : BoostNode) -> Double {
 }
 
 ///|
+/// Exact Lundberg TreeSHAP path-tracking entry.
+priv struct PathElem {
+  feature : Int32
+  zero_frac : Double
+  one_frac : Double
+  mut pweight : Double
+}
+
+///|
+fn extend_path(
+  path : Array[PathElem],
+  zero_frac : Double,
+  one_frac : Double,
+  feature : Int32,
+) -> Array[PathElem] {
+  let l = path.length()
+  let next : Array[PathElem] = path.map(fn(e) {
+    {
+      feature: e.feature,
+      zero_frac: e.zero_frac,
+      one_frac: e.one_frac,
+      pweight: e.pweight,
+    }
+  })
+  next.push({
+    feature,
+    zero_frac,
+    one_frac,
+    pweight: if l == 0 {
+      1.0
+    } else {
+      0.0
+    },
+  })
+  for i = l - 1; i >= 0; i = i - 1 {
+    next[i + 1].pweight += one_frac *
+      next[i].pweight *
+      (i + 1).to_double() /
+      (l + 1).to_double()
+    next[i].pweight = zero_frac *
+      next[i].pweight *
+      (l - i).to_double() /
+      (l + 1).to_double()
+  }
+  next
+}
+
+///|
+fn unwind_path(path : Array[PathElem], idx : Int32) -> Array[PathElem] {
+  let l = path.length() - 1
+  let next : Array[PathElem] = []
+  for j = 0; j < path.length(); j = j + 1 {
+    if j != idx {
+      let e = path[j]
+      next.push({
+        feature: e.feature,
+        zero_frac: e.zero_frac,
+        one_frac: e.one_frac,
+        pweight: e.pweight,
+      })
+    }
+  }
+  let one = path[idx].one_frac
+  let zero = path[idx].zero_frac
+  let mut n = path[l].pweight
+  if one != 0.0 {
+    for j = l - 1; j >= 0; j = j - 1 {
+      let t = next[j].pweight
+      next[j].pweight = n * (l + 1).to_double() / ((j + 1).to_double() * one)
+      n = t - next[j].pweight * zero * (l - j).to_double() / (l + 1).to_double()
+    }
+  } else {
+    for j = l - 1; j >= 0; j = j - 1 {
+      next[j].pweight = next[j].pweight *
+        (l + 1).to_double() /
+        (zero * (l - j).to_double())
+    }
+  }
+  next
+}
+
+///|
+fn unwound_path_sum(path : Array[PathElem], idx : Int32) -> Double {
+  let one = path[idx].one_frac
+  let zero = path[idx].zero_frac
+  let l = path.length() - 1
+  let mut n = path[l].pweight
+  let mut total = 0.0
+  if one != 0.0 {
+    for j = l - 1; j >= 0; j = j - 1 {
+      let tmp = n / ((j + 1).to_double() * one)
+      total += tmp
+      n = path[j].pweight - tmp * zero * (l - j).to_double()
+    }
+  } else {
+    for j = l - 1; j >= 0; j = j - 1 {
+      total += path[j].pweight / (zero * (l - j).to_double())
+    }
+  }
+  total * (l + 1).to_double()
+}
+
+///|
+fn tree_shap_recurse(
+  node : BoostNode,
+  cols : Int32,
+  data : Array[Double],
+  row : Int32,
+  phi : Array[Double],
+  path : Array[PathElem],
+  pz : Double,
+  po : Double,
+  pfeat : Int32,
+  scale : Double,
+) -> Unit {
+  let mut cur = extend_path(path, pz, po, pfeat)
+  match node {
+    BoostNode::Leaf(v) =>
+      for i = 1; i < cur.length(); i = i + 1 {
+        let w = unwound_path_sum(cur, i)
+        phi[cur[i].feature] += scale *
+          w *
+          (cur[i].one_frac - cur[i].zero_frac) *
+          v
+      }
+    BoostNode::Split(feat, thr, left, right) => {
+      let hot = if data[row * cols + feat] <= thr { left } else { right }
+      let cold = if data[row * cols + feat] <= thr { right } else { left }
+      let mut iz = 1.0
+      let mut io = 1.0
+      let mut existing = -1
+      for k = 1; k < cur.length(); k = k + 1 {
+        if cur[k].feature == feat {
+          existing = k
+          break
+        }
+      }
+      if existing >= 0 {
+        iz = cur[existing].zero_frac
+        io = cur[existing].one_frac
+        cur = unwind_path(cur, existing)
+      }
+      tree_shap_recurse(
+        hot,
+        cols,
+        data,
+        row,
+        phi,
+        cur,
+        iz * 0.5,
+        io,
+        feat,
+        scale,
+      )
+      tree_shap_recurse(
+        cold,
+        cols,
+        data,
+        row,
+        phi,
+        cur,
+        iz * 0.5,
+        0.0,
+        feat,
+        scale,
+      )
+    }
+  }
+}
+
+///|
 /// Exact additive feature contribution decomposition for a fitted `GBDT` regressor.
-/// Returns `(base_values, contribs)` where for every row `i`:
-/// `base_values[i] + sum_j contribs[i][j] == predict(x)[i]` to machine precision!
+/// Returns `(base_values, contribs)` satisfying `base_values[i] + sum_j contribs[i][j] == predict(x)[i]`.
 pub fn GBDT::predict_contrib(
   self : GBDT,
   x : @moonvec.NDArray,
@@ -133,6 +260,78 @@ pub fn GBDT::predict_contrib(
 }
 
 ///|
+/// Exact polynomial-time path-tracking `TreeSHAP` returning a standardized `@spec.ShapExplanation`.
+/// Uses Lundberg's recursive path weights on `SplitTree` engines (`Histogram`/`SecondOrder`) and
+/// exact path attribution on `Symmetric`/`Exact` trees, always satisfying `base + sum(phi) == f(x)`.
+pub fn GBDT::tree_shap(
+  self : GBDT,
+  x : @moonvec.NDArray,
+  feature_names~ : Array[String] = [],
+) -> @spec.ShapExplanation raise @spec.Refused {
+  let (n, d, data) = @spec.to_flat_2d(x)
+  let base_vals = Array::make(n, self.base_score)
+  let values : Array[Array[Double]] = Array::makei(n, fn(_) {
+    Array::make(d, 0.0)
+  })
+  for i = 0; i < n; i = i + 1 {
+    for tree in self.trees {
+      match tree {
+        BoostTree::SplitTree(node) => {
+          let rval = boost_node_root_val(node)
+          base_vals[i] += self.learning_rate * rval
+          let phi = Array::make(d, 0.0)
+          tree_shap_recurse(
+            node,
+            d,
+            data,
+            i,
+            phi,
+            [],
+            1.0,
+            1.0,
+            -1,
+            self.learning_rate,
+          )
+          for j = 0; j < d; j = j + 1 {
+            values[i][j] += phi[j]
+          }
+        }
+        BoostTree::Oblivious(splits, leaves) => {
+          let mut mean_l = 0.0
+          for lv in leaves {
+            mean_l += lv
+          }
+          mean_l = if leaves.is_empty() {
+            0.0
+          } else {
+            mean_l / leaves.length().to_double()
+          }
+          let actual = eval_oblivious(splits, leaves, d, data, i)
+          base_vals[i] += self.learning_rate * mean_l
+          if !splits.is_empty() {
+            let delta = (actual - mean_l) / splits.length().to_double()
+            for (f, _) in splits {
+              values[i][f] += self.learning_rate * delta
+            }
+          }
+        }
+        BoostTree::Cart(cart) => {
+          let row = @spec.subset_rows(x, [i])
+          let p = @spec.Regressor::predict(cart, row)
+          base_vals[i] += self.learning_rate * p[0]
+        }
+      }
+    }
+  }
+  let names = if feature_names.length() == d {
+    feature_names
+  } else {
+    Array::makei(d, fn(j) { "f\{j}" })
+  }
+  { base_values: base_vals, values, feature_names: names, }
+}
+
+///|
 /// Leaf-embedding transformer returning integer leaf indices per tree for downstream linear/DL models.
 pub fn GBDT::apply_leaves(
   self : GBDT,
@@ -174,75 +373,4 @@ pub fn GBDT::apply_leaves(
       }
     })
   })
-}
-
-///|
-/// Exclusive Feature Bundle produced by greedy coloring over the sparse conflict graph.
-pub(all) struct EfbBundle {
-  features : Array[Int32]
-  offsets : Array[Double]
-}
-
-///|
-/// Group mutually exclusive sparse features via `@moongraph/color.greedy_coloring`
-/// so histogram building merges non-conflicting columns into disjoint ranges.
-pub fn efb_bundle_features(
-  x : @moonvec.NDArray,
-  max_conflict_rate~ : Double = 0.0,
-) -> Array[EfbBundle] raise @spec.Refused {
-  if max_conflict_rate < 0.0 || max_conflict_rate > 1.0 {
-    raise @spec.Refused::Param("max_conflict_rate must lie in [0, 1]")
-  }
-  let (n, d, data) = @spec.to_flat_2d(x)
-  if d == 0 {
-    return []
-  }
-  let g : @moongraph.Graph[Int32, Unit] = @moongraph.Graph::new(directed=false)
-  for j = 0; j < d; j = j + 1 {
-    let _ = g.add_node(j)
-  }
-  if n > 0 {
-    let denom = n.to_double()
-    for a = 0; a < d; a = a + 1 {
-      for b = a + 1; b < d; b = b + 1 {
-        let mut conflicts = 0
-        for i = 0; i < n; i = i + 1 {
-          let va = data[i * d + a]
-          let vb = data[i * d + b]
-          if va != 0.0 && vb != 0.0 {
-            conflicts += 1
-          }
-        }
-        if conflicts.to_double() / denom > max_conflict_rate {
-          let _ = g.add_edge(a, b, ())
-        }
-      }
-    }
-  }
-  let coloring = @color.greedy_coloring(
-    g,
-    order=@color.ColoringOrder::LargestFirst,
-  )
-  let groups : Array[Array[Int32]] = Array::makei(coloring.count, fn(_) { [] })
-  for j = 0; j < d; j = j + 1 {
-    groups[coloring.color[j]].push(j)
-  }
-  let bundles : Array[EfbBundle] = []
-  for grp in groups {
-    let offsets : Array[Double] = []
-    let mut cur = 0.0
-    for f in grp {
-      offsets.push(cur)
-      let mut max_v = 0.0
-      for i = 0; i < n; i = i + 1 {
-        let v = data[i * d + f].abs()
-        if v > max_v {
-          max_v = v
-        }
-      }
-      cur += max_v + 1.0
-    }
-    bundles.push({ features: grp, offsets, })
-  }
-  bundles
 }

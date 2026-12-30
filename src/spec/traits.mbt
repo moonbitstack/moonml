@@ -1,12 +1,38 @@
 ///|
+/// Errors raised by moonml when inputs violate a precondition or an estimator is used before fitting.
 #derive(Eq, @debug.Debug)
 pub(all) suberror Refused {
-  /// Errors raised by moonml when inputs violate a precondition or an estimator is used before fitting.
   Shape(String)
   NotFitted(String)
   Param(String)
   Convergence(String)
   Data(String)
+}
+
+///|
+/// Return a human-readable message for a `Refused` error.
+pub fn Refused::message(self : Refused) -> String {
+  match self {
+    Shape(m) => "shape: " + m
+    NotFitted(m) => "not fitted: " + m
+    Param(m) => "param: " + m
+    Convergence(m) => "convergence: " + m
+    Data(m) => "data: " + m
+  }
+}
+
+///|
+/// Map a `Refused` error into its canonical `@moonward.ErrorClass`.
+pub fn Refused::error_class(self : Refused) -> @moonward.ErrorClass {
+  match self {
+    Convergence(_) => @moonward.ErrorClass::Broken
+    _ => @moonward.ErrorClass::Refused
+  }
+}
+
+///|
+pub impl @moonward.ErrorClassified for Refused with fn error_class(self) {
+  self.error_class()
 }
 
 ///|
@@ -175,120 +201,79 @@ pub(open) trait Transformer {
 }
 
 ///|
-/// Computes mean squared error between equal-length `y_true` and `y_pred`.
+/// Open trait for streaming/online estimators supporting single-pass incremental updates.
+pub(open) trait Online {
+  fn partial_fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise Refused
+}
+
+///|
+/// Open trait for unsupervised clustering estimators returning integer cluster IDs.
+pub(open) trait Clusterer {
+  fn fit_predict(Self, @moonvec.NDArray) -> Array[Int32] raise Refused
+}
+
+///|
+/// Open trait for anomaly/outlier detectors exposing continuous scores and binary predictions.
+pub(open) trait Outlier {
+  fn fit_outlier(Self, @moonvec.NDArray) -> Self raise Refused
+  fn score_samples(Self, @moonvec.NDArray) -> Array[Double] raise Refused
+}
+
+///|
+/// Computes mean squared error between equal-length `y_true` and `y_pred` via `@moonstat/metrics`.
 pub fn mse(
   y_true : Array[Double],
   y_pred : Array[Double],
 ) -> Double raise Refused {
-  if y_true.length() != y_pred.length() || y_true.length() == 0 {
-    raise Refused::Shape("length mismatch in mse")
+  @metrics.mse(y_true[:], y_pred[:]) catch {
+    e => raise Refused::Shape(e.message())
   }
-  let mut s = 0.0
-  for i = 0; i < y_true.length(); i = i + 1 {
-    let d = y_true[i] - y_pred[i]
-    s += d * d
-  }
-  s / y_true.length().to_double()
 }
 
 ///|
-/// Computes mean absolute error between equal-length `y_true` and `y_pred`.
+/// Computes mean absolute error between equal-length `y_true` and `y_pred` via `@moonstat/metrics`.
 pub fn mae(
   y_true : Array[Double],
   y_pred : Array[Double],
 ) -> Double raise Refused {
-  if y_true.length() != y_pred.length() || y_true.length() == 0 {
-    raise Refused::Shape("length mismatch in mae")
+  @metrics.mae(y_true[:], y_pred[:]) catch {
+    e => raise Refused::Shape(e.message())
   }
-  let mut s = 0.0
-  for i = 0; i < y_true.length(); i = i + 1 {
-    s += (y_true[i] - y_pred[i]).abs()
-  }
-  s / y_true.length().to_double()
 }
 
 ///|
-/// Computes the coefficient of determination `R²`; returns `1.0` for perfect predictions on a constant target.
+/// Computes the coefficient of determination `R²` via `@moonstat/metrics`.
 pub fn r2_score(
   y_true : Array[Double],
   y_pred : Array[Double],
 ) -> Double raise Refused {
-  if y_true.length() != y_pred.length() || y_true.length() == 0 {
-    raise Refused::Shape("length mismatch in r2_score")
-  }
-  let n = y_true.length().to_double()
-  let mut mean = 0.0
-  for v in y_true {
-    mean += v
-  }
-  mean /= n
-  let mut ss_res = 0.0
-  let mut ss_tot = 0.0
-  for i = 0; i < y_true.length(); i = i + 1 {
-    let d = y_true[i] - y_pred[i]
-    ss_res += d * d
-    let t = y_true[i] - mean
-    ss_tot += t * t
-  }
-  if ss_tot == 0.0 {
-    if ss_res == 0.0 {
-      1.0
-    } else {
-      0.0
-    }
-  } else {
-    1.0 - ss_res / ss_tot
+  @metrics.r2_score(y_true[:], y_pred[:]) catch {
+    e => raise Refused::Shape(e.message())
   }
 }
 
 ///|
-/// Computes the fraction of matching labels between `y_true` and `y_pred`.
+/// Computes the fraction of matching labels between `y_true` and `y_pred` via `@moonstat/metrics`.
 pub fn accuracy_score(
   y_true : Array[Int32],
   y_pred : Array[Int32],
 ) -> Double raise Refused {
-  if y_true.length() != y_pred.length() || y_true.length() == 0 {
-    raise Refused::Shape("length mismatch in accuracy_score")
+  @metrics.accuracy(y_true[:], y_pred[:]) catch {
+    e => raise Refused::Shape(e.message())
   }
-  let mut ok = 0
-  for i = 0; i < y_true.length(); i = i + 1 {
-    if y_true[i] == y_pred[i] {
-      ok += 1
-    }
-  }
-  ok.to_double() / y_true.length().to_double()
 }
 
 ///|
-/// Splits `n` indices into `k` shuffled train/validation folds with a seeded generator (default seed `42`).
+/// Splits `n` indices into `k` shuffled train/validation folds via `@moondata/split`.
 pub fn kfold_split(
   n : Int32,
   k : Int32,
   seed~ : Int32 = 42,
 ) -> Array[(Array[Int32], Array[Int32])] raise Refused {
-  if k < 2 || k > n {
-    raise Refused::Param("k must be in 2..=n")
+  let folds = @split.k_fold(n, n_splits=k, shuffle=true, seed=seed.to_uint64()) catch {
+    e => raise Refused::Param(e.message())
   }
-  let idx = Array::makei(n, fn(i) { i })
-  let seed_bytes = Bytes::makei(4, fn(i) {
-    ((seed >> (i * 8)) & 0xFF).to_byte()
-  })
-  let rng = @moonrand.seeded(seed_bytes)
-  @moonrand.shuffle(rng, idx)
-  let folds : Array[(Array[Int32], Array[Int32])] = []
-  for f = 0; f < k; f = f + 1 {
-    let val_idx : Array[Int32] = []
-    let tr_idx : Array[Int32] = []
-    for i = 0; i < n; i = i + 1 {
-      if i % k == f {
-        val_idx.push(idx[i])
-      } else {
-        tr_idx.push(idx[i])
-      }
-    }
-    folds.push((tr_idx, val_idx))
-  }
-  folds
+  folds.map(fn(f) { (f.train, f.val) })
 }
 
 ///|
@@ -305,6 +290,7 @@ pub fn[T, R] Pipeline::new(transformer : T, regressor : R) -> Pipeline[T, R] {
 }
 
 ///|
+/// Fits the transformer and regressor in sequence on `(x, y)`.
 pub fn[T : Transformer, R : Regressor] Pipeline::fit(
   self : Pipeline[T, R],
   x : @moonvec.NDArray,
@@ -317,6 +303,7 @@ pub fn[T : Transformer, R : Regressor] Pipeline::fit(
 }
 
 ///|
+/// Applies the fitted transformer and predicts targets with the fitted regressor.
 pub fn[T : Transformer, R : Regressor] Pipeline::predict(
   self : Pipeline[T, R],
   x : @moonvec.NDArray,

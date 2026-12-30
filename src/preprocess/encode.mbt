@@ -90,3 +90,170 @@ pub fn smote(
   }
   (@spec.from_flat_2d(n + n_synthetic, d, out_data), out_y)
 }
+
+///|
+/// Imputation strategy for `SimpleImputer`.
+#derive(Eq, @debug.Debug)
+pub(all) enum ImputeStrategy {
+  Mean
+  Median
+  Constant(Double)
+}
+
+///|
+/// Stateful column-wise imputer replacing `NaN` values strictly with training statistics.
+pub struct SimpleImputer {
+  strategy : ImputeStrategy
+  fill_values : Array[Double]
+  fitted : Bool
+}
+
+///|
+/// Creates an unfitted `SimpleImputer` with the given strategy (default `Mean`).
+pub fn SimpleImputer::new(
+  strategy~ : ImputeStrategy = ImputeStrategy::Mean,
+) -> SimpleImputer {
+  { strategy, fill_values: [], fitted: false, }
+}
+
+///|
+pub impl @spec.Transformer for SimpleImputer with fn fit(self, x) {
+  let (n, d, data) = @spec.to_flat_2d(x)
+  let fills = Array::make(d, 0.0)
+  for j = 0; j < d; j = j + 1 {
+    match self.strategy {
+      Constant(c) => fills[j] = c
+      Mean => {
+        let mut s = 0.0
+        let mut cnt = 0
+        for i = 0; i < n; i = i + 1 {
+          let v = data[i * d + j]
+          if !v.is_nan() {
+            s += v
+            cnt += 1
+          }
+        }
+        fills[j] = if cnt > 0 { s / cnt.to_double() } else { 0.0 }
+      }
+      Median => {
+        let vals : Array[Double] = []
+        for i = 0; i < n; i = i + 1 {
+          let v = data[i * d + j]
+          if !v.is_nan() {
+            vals.push(v)
+          }
+        }
+        if !vals.is_empty() {
+          vals.sort()
+          let m = vals.length()
+          fills[j] = if m % 2 == 1 {
+            vals[m / 2]
+          } else {
+            0.5 * (vals[m / 2 - 1] + vals[m / 2])
+          }
+        }
+      }
+    }
+  }
+  { strategy: self.strategy, fill_values: fills, fitted: true, }
+}
+
+///|
+pub impl @spec.Transformer for SimpleImputer with fn transform(self, x) {
+  if !self.fitted {
+    raise @spec.Refused::NotFitted("SimpleImputer is not fitted")
+  }
+  let (n, d, data) = @spec.to_flat_2d(x)
+  if d != self.fill_values.length() {
+    raise @spec.Refused::Shape("SimpleImputer: feature dimension mismatch")
+  }
+  let out = Array::makei(n * d, fn(idx) {
+    let v = data[idx]
+    if v.is_nan() {
+      self.fill_values[idx % d]
+    } else {
+      v
+    }
+  })
+  @spec.from_flat_2d(n, d, out)
+}
+
+///|
+/// Variance-threshold feature selector dropping constant or near-constant columns.
+pub struct VarThresh {
+  threshold : Double
+  kept : Array[Int32]
+  fitted : Bool
+}
+
+///|
+/// Creates a `VarThresh` selector dropping columns with variance `<= threshold`.
+pub fn VarThresh::new(threshold~ : Double = 0.0) -> VarThresh {
+  { threshold, kept: [], fitted: false, }
+}
+
+///|
+pub impl @spec.Transformer for VarThresh with fn fit(self, x) {
+  let (n, d, data) = @spec.to_flat_2d(x)
+  let kept : Array[Int32] = []
+  for j = 0; j < d; j = j + 1 {
+    let mut m = 0.0
+    for i = 0; i < n; i = i + 1 {
+      m += data[i * d + j]
+    }
+    m /= n.to_double()
+    let mut v = 0.0
+    for i = 0; i < n; i = i + 1 {
+      let diff = data[i * d + j] - m
+      v += diff * diff
+    }
+    v /= n.to_double()
+    if v > self.threshold {
+      kept.push(j)
+    }
+  }
+  if kept.is_empty() {
+    raise @spec.Refused::Data("VarThresh: no feature exceeds threshold")
+  }
+  { threshold: self.threshold, kept, fitted: true, }
+}
+
+///|
+pub impl @spec.Transformer for VarThresh with fn transform(self, x) {
+  if !self.fitted {
+    raise @spec.Refused::NotFitted("VarThresh is not fitted")
+  }
+  let (n, d, data) = @spec.to_flat_2d(x)
+  let k = self.kept.length()
+  let out = Array::make(n * k, 0.0)
+  for i = 0; i < n; i = i + 1 {
+    for c = 0; c < k; c = c + 1 {
+      out[i * k + c] = data[i * d + self.kept[c]]
+    }
+  }
+  @spec.from_flat_2d(n, k, out)
+}
+
+///|
+/// Binary threshold transformer mapping values `> threshold` to `1.0`, else `0.0`.
+pub struct Binarizer {
+  threshold : Double
+}
+
+///|
+/// Creates a `Binarizer` with split cutoff `threshold`.
+pub fn Binarizer::new(threshold~ : Double = 0.0) -> Binarizer {
+  { threshold, }
+}
+
+///|
+pub impl @spec.Transformer for Binarizer with fn fit(self, _x) {
+  self
+}
+
+///|
+pub impl @spec.Transformer for Binarizer with fn transform(self, x) {
+  let (n, d, data) = @spec.to_flat_2d(x)
+  let out = data.map(fn(v) { if v > self.threshold { 1.0 } else { 0.0 } })
+  @spec.from_flat_2d(n, d, out)
+}

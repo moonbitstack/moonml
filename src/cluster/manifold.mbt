@@ -1,57 +1,4 @@
 ///|
-/// Non-negative Matrix Factorization (NMF) via Lee-Seung multiplicative updates (`V ≈ W * H`).
-pub fn nmf_fit_transform(
-  v : @moonvec.NDArray,
-  n_components~ : Int32,
-  max_iter~ : Int32 = 80,
-) -> (@moonvec.NDArray, @moonvec.NDArray) raise @spec.Refused {
-  let (n, d, data) = @spec.to_flat_2d(v)
-  let r = if n_components < 1 { 1 } else { n_components }
-  let w = Array::makei(n * r, fn(i) { 0.5 + (i % 7).to_double() * 0.1 })
-  let h = Array::makei(r * d, fn(i) { 0.5 + (i % 5).to_double() * 0.1 })
-  let eps = 1.0e-12
-  for _it = 0; _it < max_iter; _it = _it + 1 {
-    // Update H: H <- H * (W^T V) / (W^T W H + eps)
-    for k = 0; k < r; k = k + 1 {
-      for j = 0; j < d; j = j + 1 {
-        let mut num = 0.0
-        for i = 0; i < n; i = i + 1 {
-          num += w[i * r + k] * data[i * d + j]
-        }
-        let mut den = eps
-        for i = 0; i < n; i = i + 1 {
-          let mut wh = 0.0
-          for q = 0; q < r; q = q + 1 {
-            wh += w[i * r + q] * h[q * d + j]
-          }
-          den += w[i * r + k] * wh
-        }
-        h[k * d + j] = h[k * d + j] * (num / den)
-      }
-    }
-    // Update W: W <- W * (V H^T) / (W H H^T + eps)
-    for i = 0; i < n; i = i + 1 {
-      for k = 0; k < r; k = k + 1 {
-        let mut num = 0.0
-        for j = 0; j < d; j = j + 1 {
-          num += data[i * d + j] * h[k * d + j]
-        }
-        let mut den = eps
-        for j = 0; j < d; j = j + 1 {
-          let mut wh = 0.0
-          for q = 0; q < r; q = q + 1 {
-            wh += w[i * r + q] * h[q * d + j]
-          }
-          den += wh * h[k * d + j]
-        }
-        w[i * r + k] = w[i * r + k] * (num / den)
-      }
-    }
-  }
-  (@spec.from_flat_2d(n, r, w), @spec.from_flat_2d(r, d, h))
-}
-
-///|
 /// Spectral clustering using `@neighbors.knn_graph` affinity and `@moonopt/cone.jacobi_eigh`.
 pub fn spectral_clustering(
   x : @moonvec.NDArray,
@@ -81,7 +28,6 @@ pub fn spectral_clustering(
       1.0
     }
   })
-  // Normalized Laplacian L = I - D^-1/2 W D^-1/2
   let lap : Array[Array[Double]] = Array::makei(n, fn(i) {
     Array::makei(n, fn(j) {
       let base = if i == j { 1.0 } else { 0.0 }
@@ -90,15 +36,7 @@ pub fn spectral_clustering(
   })
   let (evals, evecs) = @cone.jacobi_eigh(lap)
   let order = Array::makei(n, fn(i) { i })
-  order.sort_by(fn(a, b) {
-    if evals[a] < evals[b] {
-      -1
-    } else if evals[a] > evals[b] {
-      1
-    } else {
-      0
-    }
-  })
+  order.sort_by(fn(a, b) { evals[a].compare(evals[b]) })
   let nc = if n_clusters < 1 {
     1
   } else if n_clusters > n {
@@ -115,4 +53,90 @@ pub fn spectral_clustering(
   let emb = @spec.from_flat_2d(n, nc, emb_data)
   let km = KMeans::new(k=nc).fit(emb)
   km.predict(emb)
+}
+
+///|
+/// Isomap nonlinear manifold embedding: constructs the symmetric k-NN graph via `@neighbors.knn_graph`,
+/// computes all-pairs shortest geodesic distances (Floyd-Warshall), and projects via classical MDS.
+pub fn isomap(
+  x : @moonvec.NDArray,
+  n_components~ : Int32 = 2,
+  k~ : Int32 = 5,
+) -> @moonvec.NDArray raise @spec.Refused {
+  let g = @neighbors.knn_graph(x, k~)
+  let n = g.n
+  let inf = 1.0e30
+  let dist = Array::makei(n, fn(i) {
+    Array::makei(n, fn(j) { if i == j { 0.0 } else { inf } })
+  })
+  for i = 0; i < n; i = i + 1 {
+    for t = 0; t < g.k; t = t + 1 {
+      let j = g.indices[i][t]
+      let d = g.distances[i][t]
+      if d < dist[i][j] {
+        dist[i][j] = d
+        dist[j][i] = d
+      }
+    }
+  }
+  for m = 0; m < n; m = m + 1 {
+    for i = 0; i < n; i = i + 1 {
+      for j = 0; j < n; j = j + 1 {
+        let cand = dist[i][m] + dist[m][j]
+        if cand < dist[i][j] {
+          dist[i][j] = cand
+        }
+      }
+    }
+  }
+  // Replace unreachable distances with finite max observed distance
+  let mut max_d = 1.0
+  for i = 0; i < n; i = i + 1 {
+    for j = 0; j < n; j = j + 1 {
+      if dist[i][j] < inf * 0.5 && dist[i][j] > max_d {
+        max_d = dist[i][j]
+      }
+    }
+  }
+  let d2 = Array::makei(n, fn(i) {
+    Array::makei(n, fn(j) {
+      let v = if dist[i][j] < inf * 0.5 { dist[i][j] } else { max_d * 1.5 }
+      v * v
+    })
+  })
+  // Double-center Gram matrix B = -0.5 * H * D^2 * H
+  let row_mean = Array::make(n, 0.0)
+  let mut grand_mean = 0.0
+  for i = 0; i < n; i = i + 1 {
+    let mut s = 0.0
+    for j = 0; j < n; j = j + 1 {
+      s += d2[i][j]
+    }
+    row_mean[i] = s / n.to_double()
+    grand_mean += row_mean[i]
+  }
+  grand_mean /= n.to_double()
+  let bmat = Array::makei(n, fn(i) {
+    Array::makei(n, fn(j) {
+      -0.5 * (d2[i][j] - row_mean[i] - row_mean[j] + grand_mean)
+    })
+  })
+  let (evals, evecs) = @cone.jacobi_eigh(bmat)
+  let order = Array::makei(n, fn(i) { i })
+  order.sort_by(fn(a, b) { evals[b].compare(evals[a]) })
+  let nc = if n_components < 1 {
+    1
+  } else if n_components > n {
+    n
+  } else {
+    n_components
+  }
+  let out = Array::make(n * nc, 0.0)
+  for c = 0; c < nc; c = c + 1 {
+    let lam = evals[order[c]].max(0.0).sqrt()
+    for i = 0; i < n; i = i + 1 {
+      out[i * nc + c] = evecs[i][order[c]] * lam
+    }
+  }
+  @spec.from_flat_2d(n, nc, out)
 }

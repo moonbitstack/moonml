@@ -1,6 +1,3 @@
-// Copyright 2026 Leo Cheng
-// SPDX-License-Identifier: Apache-2.0
-
 ///|
 /// Platt sigmoid probability calibrator mapping raw decision scores into calibrated probabilities.
 pub struct Calibrator {
@@ -151,4 +148,157 @@ pub fn RegressorChain::predict(
     cur_d += 1
   }
   @spec.from_flat_2d(n, m, out)
+}
+
+///|
+/// Two-layer perceptron regressor with one hidden layer trained by backpropagation and a seeded initialisation.
+pub struct ShallowMLP {
+  hidden : Int32
+  lr : Double
+  epochs : Int32
+  seed : Int32
+  w1 : Array[Double]
+  b1 : Array[Double]
+  w2 : Array[Double]
+  b2 : Double
+  in_dim : Int32
+  fitted : Bool
+}
+
+///|
+/// Creates an unfitted shallow perceptron with `hidden` units (default `8`), learning rate `lr` (default `0.05`), `epochs` (default `300`) and `seed` (default `42`).
+pub fn ShallowMLP::new(
+  hidden~ : Int32 = 8,
+  lr~ : Double = 0.05,
+  epochs~ : Int32 = 300,
+  seed~ : Int32 = 42,
+) -> ShallowMLP raise @spec.Refused {
+  if hidden <= 0 || lr <= 0.0 || epochs <= 0 {
+    raise @spec.Refused::Param("invalid ShallowMLP parameters")
+  }
+  ShallowMLP::{
+    hidden,
+    lr,
+    epochs,
+    seed,
+    w1: [],
+    b1: [],
+    w2: [],
+    b2: 0.0,
+    in_dim: 0,
+    fitted: false,
+  }
+}
+
+///|
+pub fn ShallowMLP::fit(
+  self : ShallowMLP,
+  x : @moonvec.NDArray,
+  y : Array[Double],
+) -> ShallowMLP raise @spec.Refused {
+  let (n, d, data) = @spec.to_flat_2d(x)
+  if n != y.length() {
+    raise @spec.Refused::Shape("X rows must match y length")
+  }
+  let h = self.hidden
+  let rng = @moonrand.seeded(
+    Bytes::makei(4, fn(i) { ((self.seed >> (i * 8)) & 0xFF).to_byte() }),
+  )
+  let w1 = Array::makei(d * h, fn(_) {
+    @moonrand.normalvariate(rng, mu=0.0, sigma=0.2)
+  })
+  let b1 = Array::make(h, 0.0)
+  let w2 = Array::makei(h, fn(_) {
+    @moonrand.normalvariate(rng, mu=0.0, sigma=0.2)
+  })
+  let mut b2 = 0.0
+  let nf = n.to_double()
+  for _ep = 0; _ep < self.epochs; _ep = _ep + 1 {
+    let gw1 = Array::make(d * h, 0.0)
+    let gb1 = Array::make(h, 0.0)
+    let gw2 = Array::make(h, 0.0)
+    let mut gb2 = 0.0
+    for i = 0; i < n; i = i + 1 {
+      let base = i * d
+      let hid = Array::make(h, 0.0)
+      let mut pred = b2
+      for k = 0; k < h; k = k + 1 {
+        let mut z = b1[k]
+        for j = 0; j < d; j = j + 1 {
+          z += data[base + j] * w1[j * h + k]
+        }
+        let act = @math.tanh(z)
+        hid[k] = act
+        pred += act * w2[k]
+      }
+      let err = 2.0 * (pred - y[i]) / nf
+      gb2 += err
+      for k = 0; k < h; k = k + 1 {
+        gw2[k] += err * hid[k]
+        let dz = err * w2[k] * (1.0 - hid[k] * hid[k])
+        gb1[k] += dz
+        for j = 0; j < d; j = j + 1 {
+          gw1[j * h + k] += dz * data[base + j]
+        }
+      }
+    }
+    b2 -= self.lr * gb2
+    for k = 0; k < h; k = k + 1 {
+      w2[k] -= self.lr * gw2[k]
+      b1[k] -= self.lr * gb1[k]
+      for j = 0; j < d; j = j + 1 {
+        w1[j * h + k] -= self.lr * gw1[j * h + k]
+      }
+    }
+  }
+  ShallowMLP::{
+    hidden: self.hidden,
+    lr: self.lr,
+    epochs: self.epochs,
+    seed: self.seed,
+    w1,
+    b1,
+    w2,
+    b2,
+    in_dim: d,
+    fitted: true,
+  }
+}
+
+///|
+pub fn ShallowMLP::predict(
+  self : ShallowMLP,
+  x : @moonvec.NDArray,
+) -> Array[Double] raise @spec.Refused {
+  if !self.fitted {
+    raise @spec.Refused::NotFitted("ShallowMLP is not fitted")
+  }
+  let (rows, cols, data) = @spec.to_flat_2d(x)
+  if cols != self.in_dim {
+    raise @spec.Refused::Shape("feature dimension mismatch")
+  }
+  let out = Array::make(rows, self.b2)
+  for i = 0; i < rows; i = i + 1 {
+    let base = i * cols
+    let mut pred = self.b2
+    for k = 0; k < self.hidden; k = k + 1 {
+      let mut z = self.b1[k]
+      for j = 0; j < self.in_dim; j = j + 1 {
+        z += data[base + j] * self.w1[j * self.hidden + k]
+      }
+      pred += @math.tanh(z) * self.w2[k]
+    }
+    out[i] = pred
+  }
+  out
+}
+
+///|
+pub impl @spec.Regressor for ShallowMLP with fn fit(self, x, y) {
+  self.fit(x, y)
+}
+
+///|
+pub impl @spec.Regressor for ShallowMLP with fn predict(self, x) {
+  self.predict(x)
 }

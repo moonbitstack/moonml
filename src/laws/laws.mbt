@@ -242,3 +242,104 @@ pub fn law_halving_budget_bounded(
     k
   }
 }
+
+///|
+/// Mondrian group-conditional conformal quantile rank stays within `[1, n_g]`.
+pub fn law_mondrian_quantile_idx(
+  n_group : Int32,
+  raw_rank : Int32,
+) -> Int32 where {
+  proof_require: n_group >= 1 &&
+  n_group <= 1000000 &&
+  raw_rank >= 0 &&
+  raw_rank <= 2000000,
+  proof_ensure: res => res >= 1 && res <= n_group,
+} {
+  if raw_rank < 1 {
+    1
+  } else if raw_rank > n_group {
+    n_group
+  } else {
+    raw_rank
+  }
+}
+
+///|
+/// Fairness parity difference between two group rates in `[0, 10000]` bps lies in `[0, 10000]`.
+pub fn law_fairness_diff_bounded(
+  rate_a_bps : Int32,
+  rate_b_bps : Int32,
+) -> Int32 where {
+  proof_require: rate_a_bps >= 0 &&
+  rate_a_bps <= 10000 &&
+  rate_b_bps >= 0 &&
+  rate_b_bps <= 10000,
+  proof_ensure: diff => diff >= 0 && diff <= 10000,
+} {
+  if rate_a_bps >= rate_b_bps {
+    rate_a_bps - rate_b_bps
+  } else {
+    rate_b_bps - rate_a_bps
+  }
+}
+
+///|
+/// Native categorical Fisher split point strictly partitions `K >= 2` categories into two non-empty subsets.
+pub fn law_cat_split_nonempty(
+  k : Int32,
+  cut : Int32,
+) -> Int32 where {
+  proof_require: k >= 2 && k <= 1024 && cut >= 1 && cut < k,
+  proof_ensure: right_cnt => right_cnt >= 1 && cut + right_cnt == k,
+} {
+  k - cut
+}
+
+///|
+/// TreeSHAP symmetric feature-pair interaction index stays within `[row_off, row_off + p)`.
+pub fn law_tree_shap_interaction_idx(
+  p : Int32,
+  row_off : Int32,
+  j : Int32,
+) -> Int32 where {
+  proof_require: p >= 1 &&
+  p <= 1024 &&
+  row_off >= 0 &&
+  row_off <= 1000000 &&
+  j >= 0 &&
+  j < p,
+  proof_ensure: idx => idx >= row_off && idx < row_off + p,
+} {
+  row_off + j
+}
+
+///|
+/// CV+ conformal quantile index stays bounded inside `[0, n - 1]`.
+pub fn law_cv_plus_rank_bounded(
+  n : Int32,
+  rank : Int32,
+) -> Int32 where {
+  proof_require: n >= 1 && n <= 1000000 && rank >= 0 && rank <= 2000000,
+  proof_ensure: idx => idx >= 0 && idx < n,
+} {
+  if rank >= n {
+    n - 1
+  } else {
+    rank
+  }
+}
+
+///|
+/// `@moonknob` semilattice merge override law is idempotent: merging `x` with `x` preserves `x`.
+pub fn law_knob_merge_idempotent(
+  base : Int32,
+  over : Int32,
+) -> Int32 where {
+  proof_require: base >= -1000000 &&
+  base <= 1000000 &&
+  over >= -1000000 &&
+  over <= 1000000,
+  proof_ensure: res => res == over,
+} {
+  over
+}

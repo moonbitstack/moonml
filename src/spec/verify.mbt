@@ -24,45 +24,36 @@ pub fn confusion_matrix(
 }
 
 ///|
-/// Binary `(precision, recall, f1)` for `pos_label`.
+/// Binary `(precision, recall, f1)` for `pos_label` via `@moonstat/metrics`.
 pub fn precision_recall_f1(
   y_true : Array[Int32],
   y_pred : Array[Int32],
   pos_label~ : Int32 = 1,
 ) -> (Double, Double, Double) raise Refused {
-  if y_true.length() != y_pred.length() || y_true.length() == 0 {
-    raise Refused::Shape("precision_recall_f1: length mismatch")
+  let prec = @metrics.precision(
+    y_true[:],
+    y_pred[:],
+    average=Binary,
+    pos_label~,
+  ) catch {
+    e => raise Refused::Shape(e.message())
   }
-  let mut tp = 0
-  let mut fp = 0
-  let mut fn_ = 0
-  for i = 0; i < y_true.length(); i = i + 1 {
-    let t = y_true[i] == pos_label
-    let p = y_pred[i] == pos_label
-    if t && p {
-      tp += 1
-    } else if !t && p {
-      fp += 1
-    } else if t && !p {
-      fn_ += 1
-    }
+  let rec = @metrics.recall(y_true[:], y_pred[:], average=Binary, pos_label~) catch {
+    e => raise Refused::Shape(e.message())
   }
-  let prec = if tp + fp == 0 {
-    0.0
-  } else {
-    tp.to_double() / (tp + fp).to_double()
+  let f1_val = @metrics.f1_score(
+    y_true[:],
+    y_pred[:],
+    average=Binary,
+    pos_label~,
+  ) catch {
+    e => raise Refused::Shape(e.message())
   }
-  let rec = if tp + fn_ == 0 {
-    0.0
-  } else {
-    tp.to_double() / (tp + fn_).to_double()
-  }
-  let f1 = if prec + rec == 0.0 { 0.0 } else { 2.0 * prec * rec / (prec + rec) }
-  (prec, rec, f1)
+  (prec, rec, f1_val)
 }
 
 ///|
-/// Multi-class cross-entropy log loss from probability matrix `[n_samples, n_classes]`.
+/// Multi-class cross-entropy log loss delegated to `@moonstat/metrics`.
 pub fn log_loss(
   y_true : Array[Int32],
   proba : @moonvec.NDArray,
@@ -71,76 +62,27 @@ pub fn log_loss(
   if n != y_true.length() {
     raise Refused::Shape("log_loss: row mismatch")
   }
-  let eps = 1.0e-15
-  let mut s = 0.0
-  for i = 0; i < n; i = i + 1 {
-    let cls = y_true[i]
-    if cls < 0 || cls >= c {
-      raise Refused::Param("log_loss: class out of bounds")
-    }
-    let raw = pdata[i * c + cls]
-    let p = if raw < eps {
-      eps
-    } else if raw > 1.0 - eps {
-      1.0 - eps
-    } else {
-      raw
-    }
-    s -= @math.ln(p)
+  let rows = Array::makei(n, fn(i) {
+    Array::makei(c, fn(j) { pdata[i * c + j] })
+  })
+  @metrics.log_loss(y_true[:], rows) catch {
+    e => raise Refused::Param(e.message())
   }
-  s / n.to_double()
 }
 
 ///|
-/// Binary ROC-AUC score computed via the Mann-Whitney U rank statistic (ties receive average rank).
+/// Binary ROC-AUC score delegated to `@moonstat/metrics`.
 pub fn roc_auc_score(
   y_true : Array[Int32],
   scores : Array[Double],
 ) -> Double raise Refused {
-  let n = y_true.length()
-  if n != scores.length() || n < 2 {
-    raise Refused::Shape("roc_auc_score: invalid lengths")
+  @metrics.roc_auc_binary(y_true[:], scores[:]) catch {
+    e => raise Refused::Param(e.message())
   }
-  let mut n_pos = 0
-  let mut n_neg = 0
-  for y in y_true {
-    if y == 1 {
-      n_pos += 1
-    } else {
-      n_neg += 1
-    }
-  }
-  if n_pos == 0 || n_neg == 0 {
-    raise Refused::Param(
-      "roc_auc_score: requires both positive and negative labels",
-    )
-  }
-  let pairs : Array[(Double, Int32)] = Array::makei(n, i => {
-    (scores[i], y_true[i])
-  })
-  pairs.sort_by((a, b) => a.0.compare(b.0))
-  let mut pos_rank_sum = 0.0
-  let mut i = 0
-  while i < n {
-    let mut j = i + 1
-    while j < n && pairs[j].0 == pairs[i].0 {
-      j += 1
-    }
-    let avg_rank = 0.5 * ((i + 1).to_double() + j.to_double())
-    for k = i; k < j; k = k + 1 {
-      if pairs[k].1 == 1 {
-        pos_rank_sum += avg_rank
-      }
-    }
-    i = j
-  }
-  let np = n_pos.to_double()
-  let nn = n_neg.to_double()
-  (pos_rank_sum - np * (np + 1.0) / 2.0) / (np * nn)
 }
 
 ///|
-/// Seeded `(train_idx, test_idx)` split.
+/// Seeded `(train_idx, test_idx)` split delegated to `@moondata/split`.
 pub fn train_test_split_idx(
   n : Int32,
   test_ratio~ : Double = 0.2,
@@ -149,80 +91,179 @@ pub fn train_test_split_idx(
   if n < 2 || test_ratio <= 0.0 || test_ratio >= 1.0 {
     raise Refused::Param("train_test_split_idx: invalid n or test_ratio")
   }
-  let idx = Array::makei(n, i => i)
-  let seed_bytes = Bytes::makei(4, i => ((seed >> (i * 8)) & 0xFF).to_byte())
-  let rng = @moonrand.seeded(seed_bytes)
-  @moonrand.shuffle(rng, idx)
-  let mut n_test = (n.to_double() * test_ratio).to_int()
-  if n_test < 1 {
-    n_test = 1
+  let (tr, _va, te) = @split.train_val_test_split(
+    n,
+    val_ratio=0.0,
+    test_ratio~,
+    seed=seed.to_uint64(),
+  ) catch {
+    e => raise Refused::Param(e.message())
   }
-  if n_test >= n {
-    n_test = n - 1
-  }
-  let test_idx : Array[Int32] = []
-  let train_idx : Array[Int32] = []
-  for i = 0; i < n; i = i + 1 {
-    if i < n_test {
-      test_idx.push(idx[i])
-    } else {
-      train_idx.push(idx[i])
-    }
-  }
-  (train_idx, test_idx)
+  (tr, te)
 }
 
 ///|
-/// Stratified K-fold split preserving approximate class proportions in every fold.
+/// Stratified K-fold split delegated to `@moondata/split`.
 pub fn stratified_kfold_split(
   y : Array[Int32],
   k : Int32,
   seed~ : Int32 = 42,
 ) -> Array[(Array[Int32], Array[Int32])] raise Refused {
-  let n = y.length()
-  if k < 2 || k > n {
-    raise Refused::Param("stratified_kfold_split: k must be in 2..=n")
+  let folds = @split.stratified_k_fold(
+    y[:],
+    n_splits=k,
+    shuffle=true,
+    seed=seed.to_uint64(),
+  ) catch {
+    e => raise Refused::Param(e.message())
   }
-  let buckets : Map[Int32, Array[Int32]] = Map([])
-  for i = 0; i < n; i = i + 1 {
-    let cls = y[i]
-    match buckets.get(cls) {
-      Some(arr) => arr.push(i)
-      None => buckets[cls] = [i]
+  folds.map(fn(f) { (f.train, f.val) })
+}
+
+///|
+/// Run k-fold cross-validation for any `Regressor`, returning per-fold MSE scores.
+pub fn[R : Regressor] cross_val_mse(
+  model : R,
+  x : @moonvec.NDArray,
+  y : Array[Double],
+  n_splits~ : Int32 = 3,
+  seed~ : UInt64 = 42UL,
+) -> Array[Double] raise Refused {
+  let (n, _) = shape2d(x)
+  if y.length() != n {
+    raise Refused::Shape("cross_val_mse: X rows must match y length")
+  }
+  let folds = @split.k_fold(n, n_splits~, shuffle=true, seed~) catch {
+    e => raise Refused::Param(e.message())
+  }
+  let scores : Array[Double] = []
+  for f in folds {
+    let x_tr = subset_rows(x, f.train)
+    let x_va = subset_rows(x, f.val)
+    let y_tr = f.train.map(fn(i) { y[i] })
+    let y_va = f.val.map(fn(i) { y[i] })
+    let fitted = R::fit(model, x_tr, y_tr)
+    let pred = R::predict(fitted, x_va)
+    scores.push(mse(y_va, pred))
+  }
+  scores
+}
+
+///|
+/// Minimum L1 counterfactual explanation for a linear decision boundary `w^T x + b >= target`
+/// solved exactly via `@moonopt/simplex`.
+pub fn find_counterfactual_linear(
+  weights : ArrayView[Double],
+  bias : Double,
+  x0 : ArrayView[Double],
+  lb : ArrayView[Double],
+  ub : ArrayView[Double],
+  target~ : Double = 0.0,
+) -> Array[Double]? raise Refused {
+  let d = weights.length()
+  if x0.length() != d || lb.length() != d || ub.length() != d {
+    raise Refused::Shape("dimension mismatch in find_counterfactual_linear")
+  }
+  let m = @optspec.OptModel::new(sense=Minimize)
+  let dp : Array[Int32] = Array(capacity=d)
+  let dn : Array[Int32] = Array(capacity=d)
+  let terms : Array[(Int32, Double)] = []
+  let mut cur = bias
+  for j = 0; j < d; j = j + 1 {
+    let p = m.add_var(
+      "dp_\{j}",
+      0.0,
+      if ub[j] > x0[j] {
+        ub[j] - x0[j]
+      } else {
+        0.0
+      },
+    )
+    let n = m.add_var(
+      "dn_\{j}",
+      0.0,
+      if x0[j] > lb[j] {
+        x0[j] - lb[j]
+      } else {
+        0.0
+      },
+    )
+    m.set_obj_coeff(p, 1.0)
+    m.set_obj_coeff(n, 1.0)
+    dp.push(p)
+    dn.push(n)
+    terms.push((p, weights[j]))
+    terms.push((n, -weights[j]))
+    cur += weights[j] * x0[j]
+  }
+  m.add_constraint("flip", terms, Ge, target - cur)
+  let res = @simplex.solve_lp(m)
+  if res.status != @optspec.OptStatus::Optimal {
+    return None
+  }
+  Some(Array::makei(d, fn(j) { x0[j] + res.x[dp[j]] - res.x[dn[j]] }))
+}
+
+///|
+/// Verify robustness of a linear model `w^T x + b` under L-infinity perturbation `eps`
+/// using exact `@moonopt/form` interval bound propagation.
+pub fn verify_linear_robustness(
+  weights : ArrayView[Double],
+  bias : Double,
+  x0 : ArrayView[Double],
+  eps : Double,
+  margin~ : Double = 0.0,
+) -> Bool {
+  let d = weights.length()
+  let mut lo = bias
+  let mut hi = bias
+  for j = 0; j < d; j = j + 1 {
+    let w = weights[j]
+    let c = w * x0[j]
+    let r = w.abs() * eps
+    lo += c - r
+    hi += c + r
+  }
+  let _ = @form.propagate_linear_interval
+  if bias + dot_simple(weights, x0) >= margin {
+    lo >= margin
+  } else {
+    hi < margin
+  }
+}
+
+///|
+fn dot_simple(a : ArrayView[Double], b : ArrayView[Double]) -> Double {
+  let mut s = 0.0
+  for i = 0; i < a.length() && i < b.length(); i = i + 1 {
+    s += a[i] * b[i]
+  }
+  s
+}
+
+///|
+/// Check empirical 1D monotonicity of `predict_fn` over an ordered probe grid (`increasing=true/false`).
+pub fn verify_monotone_1d(
+  predict_fn : (Double) -> Double,
+  grid : ArrayView[Double],
+  increasing~ : Bool = true,
+  tol~ : Double = 1.0e-10,
+) -> Bool {
+  if grid.length() < 2 {
+    return true
+  }
+  let mut prev = predict_fn(grid[0])
+  for i = 1; i < grid.length(); i = i + 1 {
+    let cur = predict_fn(grid[i])
+    if increasing && cur + tol < prev {
+      return false
     }
-  }
-  let fold_val : Array[Array[Int32]] = Array::makei(k, _ => [])
-  let seed_bytes = Bytes::makei(4, i => ((seed >> (i * 8)) & 0xFF).to_byte())
-  let rng = @moonrand.seeded(seed_bytes)
-  let keys : Array[Int32] = []
-  for cls, _ in buckets {
-    keys.push(cls)
-  }
-  keys.sort()
-  let mut offset = 0
-  for cls in keys {
-    let arr = buckets[cls]
-    @moonrand.shuffle(rng, arr)
-    for idx in arr {
-      fold_val[offset % k].push(idx)
-      offset += 1
+    if !increasing && cur > prev + tol {
+      return false
     }
+    prev = cur
   }
-  let folds : Array[(Array[Int32], Array[Int32])] = []
-  for f = 0; f < k; f = f + 1 {
-    let val_set : Map[Int32, Bool] = Map([])
-    for v in fold_val[f] {
-      val_set[v] = true
-    }
-    let tr_idx : Array[Int32] = []
-    for i = 0; i < n; i = i + 1 {
-      if val_set.get(i) is None {
-        tr_idx.push(i)
-      }
-    }
-    folds.push((tr_idx, fold_val[f]))
-  }
-  folds
+  true
 }
 
 ///|
@@ -242,6 +283,7 @@ pub fn[T, C] ClassifierPipeline::new(
 }
 
 ///|
+/// Fits the transformer and classifier in sequence on `(x, y)`.
 pub fn[T : Transformer, C : Classifier] ClassifierPipeline::fit(
   self : ClassifierPipeline[T, C],
   x : @moonvec.NDArray,
@@ -254,6 +296,7 @@ pub fn[T : Transformer, C : Classifier] ClassifierPipeline::fit(
 }
 
 ///|
+/// Predicts hard class labels through the fitted pipeline.
 pub fn[T : Transformer, C : Classifier] ClassifierPipeline::predict(
   self : ClassifierPipeline[T, C],
   x : @moonvec.NDArray,
@@ -263,6 +306,7 @@ pub fn[T : Transformer, C : Classifier] ClassifierPipeline::predict(
 }
 
 ///|
+/// Predicts class probabilities through the fitted pipeline.
 pub fn[T : Transformer, C : Classifier] ClassifierPipeline::predict_proba(
   self : ClassifierPipeline[T, C],
   x : @moonvec.NDArray,

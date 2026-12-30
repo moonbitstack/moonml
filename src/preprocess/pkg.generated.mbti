@@ -2,6 +2,7 @@
 package "moonbitstack/moonml/preprocess"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonml/spec",
   "moonbitstack/moonvec",
 }
@@ -20,9 +21,23 @@ pub fn tomek_links(@moonvec.NDArray, ArrayView[Int32]) -> Array[Int32] raise @sp
 // Errors
 
 // Types and methods
+pub struct Binarizer {
+  threshold : Double
+}
+pub fn Binarizer::new(threshold? : Double) -> Self
+pub impl @spec.Transformer for Binarizer
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ImputeStrategy {
+  Mean
+  Median
+  Constant(Double)
+}
+
 pub struct MaxAbsScaler {
   max_abs : Array[Double]
 }
+pub fn MaxAbsScaler::inverse_transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
 pub fn MaxAbsScaler::new() -> Self
 pub impl @spec.Transformer for MaxAbsScaler
 
@@ -38,6 +53,19 @@ pub fn MinMaxScaler::inverse_transform(Self, @moonvec.NDArray) -> @moonvec.NDArr
 pub fn MinMaxScaler::new(min_val? : Double, max_val? : Double) -> Self raise @spec.Refused
 pub fn MinMaxScaler::transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
 pub impl @spec.Transformer for MinMaxScaler
+
+#derive(Eq, @debug.Debug)
+pub(all) enum NormKind {
+  L1
+  L2
+  Max
+}
+
+pub struct Normalizer {
+  kind : NormKind
+}
+pub fn Normalizer::new(kind? : NormKind) -> Self
+pub impl @spec.Transformer for Normalizer
 
 pub struct OrderedTargetStats {
   prior : Double
@@ -62,8 +90,11 @@ pub impl @spec.Transformer for PolynomialFeatures
 pub struct PowerTransformer {
   lambdas : Array[Double]
 }
+pub fn PowerTransformer::fit(Self, @moonvec.NDArray) -> Self raise @spec.Refused
+pub fn PowerTransformer::inverse_transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
 pub fn PowerTransformer::new(Array[Double]) -> Self
 pub fn PowerTransformer::transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
+pub impl @spec.Transformer for PowerTransformer
 
 pub struct RobustScaler {
   center : Array[Double]
@@ -76,6 +107,14 @@ pub fn RobustScaler::new() -> Self
 pub fn RobustScaler::transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
 pub impl @spec.Transformer for RobustScaler
 
+pub struct SimpleImputer {
+  strategy : ImputeStrategy
+  fill_values : Array[Double]
+  fitted : Bool
+}
+pub fn SimpleImputer::new(strategy? : ImputeStrategy) -> Self
+pub impl @spec.Transformer for SimpleImputer
+
 pub struct StandardScaler {
   mean : Array[Double]
   scale : Array[Double]
@@ -87,6 +126,14 @@ pub fn StandardScaler::inverse_transform(Self, @moonvec.NDArray) -> @moonvec.NDA
 pub fn StandardScaler::new() -> Self
 pub fn StandardScaler::transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
 pub impl @spec.Transformer for StandardScaler
+
+pub struct VarThresh {
+  threshold : Double
+  kept : Array[Int32]
+  fitted : Bool
+}
+pub fn VarThresh::new(threshold? : Double) -> Self
+pub impl @spec.Transformer for VarThresh
 
 // Type aliases
 

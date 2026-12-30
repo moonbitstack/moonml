@@ -168,3 +168,54 @@ pub fn davies_bouldin(
   }
   sum_r / k.to_double()
 }
+
+///|
+/// Mean silhouette coefficient in `[-1, 1]` evaluating cluster cohesion and separation.
+pub fn silhouette_score(
+  x : @moonvec.NDArray,
+  labels : Array[Int32],
+) -> Double raise @spec.Refused {
+  let (n, d, data) = @spec.to_flat_2d(x)
+  if n != labels.length() || n < 2 {
+    raise @spec.Refused::Shape("silhouette_score: invalid inputs")
+  }
+  let mut total = 0.0
+  for i = 0; i < n; i = i + 1 {
+    let ci = labels[i]
+    let ri = row_slice(data, d, i)
+    let mut intra_sum = 0.0
+    let mut intra_cnt = 0
+    let inter_sum : Map[Int32, Double] = Map([])
+    let inter_cnt : Map[Int32, Int32] = Map([])
+    for j = 0; j < n; j = j + 1 {
+      if i == j {
+        continue
+      }
+      let dist = sq_dist(ri, row_slice(data, d, j)).sqrt()
+      let cj = labels[j]
+      if cj == ci {
+        intra_sum += dist
+        intra_cnt += 1
+      } else {
+        inter_sum[cj] = inter_sum.get(cj).unwrap_or(0.0) + dist
+        inter_cnt[cj] = inter_cnt.get(cj).unwrap_or(0) + 1
+      }
+    }
+    if intra_cnt == 0 || inter_sum.is_empty() {
+      continue
+    }
+    let a = intra_sum / intra_cnt.to_double()
+    let mut b = 1.0e300
+    for c, s in inter_sum {
+      let avg = s / inter_cnt[c].to_double()
+      if avg < b {
+        b = avg
+      }
+    }
+    let denom = a.max(b)
+    if denom > 0.0 {
+      total += (b - a) / denom
+    }
+  }
+  total / n.to_double()
+}

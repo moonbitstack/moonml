@@ -10,7 +10,13 @@ pub fn kfold_bounds_valid(Int32, Int32) -> Int32
 
 pub fn knn_k_bounded(Int32, Int32) -> Int32
 
+pub fn law_cat_split_nonempty(Int32, Int32) -> Int32
+
 pub fn law_conformal_quantile_idx(Int32, Int32) -> Int32
+
+pub fn law_cv_plus_rank_bounded(Int32, Int32) -> Int32
+
+pub fn law_fairness_diff_bounded(Int32, Int32) -> Int32
 
 pub fn law_halving_budget_bounded(Int32, Int32) -> Int32
 
@@ -18,9 +24,15 @@ pub fn law_hist_subtraction_conserved(Int32, Int32) -> Int32
 
 pub fn law_knn_k_valid(Int32, Int32) -> Int32
 
+pub fn law_knob_merge_idempotent(Int32, Int32) -> Int32
+
+pub fn law_mondrian_quantile_idx(Int32, Int32) -> Int32
+
 pub fn law_monotone_leaf_bounds_disjoint(Int32, Int32) -> Int32
 
 pub fn law_oblivious_bitmask_in_bounds(Int32, Int32, Int32) -> Int32
+
+pub fn law_tree_shap_interaction_idx(Int32, Int32, Int32) -> Int32
 
 pub fn minmax_clip_bounds(Int32, Int32, Int32) -> Int32
 

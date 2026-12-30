@@ -9,12 +9,15 @@ import {
   "moonbitstack/moonknob",
   "moonbitstack/moonstat/metrics",
   "moonbitstack/moonvec",
+  "moonbitstack/moonward",
 }
 
 // Values
 pub fn accuracy_score(Array[Int32], Array[Int32]) -> Double raise Refused
 
 pub fn confusion_matrix(Array[Int32], Array[Int32], n_classes? : Int32) -> Array[Array[Int32]] raise Refused
+
+pub fn[R : Regressor] cross_val_mse(R, @moonvec.NDArray, Array[Double], n_splits? : Int32, seed? : UInt64) -> Array[Double] raise Refused
 
 pub fn emit_typed_moonbit_fn(String, String) -> String raise Refused
 
@@ -56,6 +59,8 @@ pub fn mse(Array[Double], Array[Double]) -> Double raise Refused
 
 pub fn pdp_1d(@moonvec.NDArray, Int32, ArrayView[Double], (@moonvec.NDArray) -> Array[Double] raise Refused) -> Array[Double] raise Refused
 
+pub fn pdp_2d(@moonvec.NDArray, Int32, ArrayView[Double], Int32, ArrayView[Double], (@moonvec.NDArray) -> Array[Double] raise Refused) -> Array[Array[Double]] raise Refused
+
 pub fn permutation_importance((@moonvec.NDArray) -> Array[Double] raise Refused, @moonvec.NDArray, Array[Double], seed? : UInt64) -> Array[Double] raise Refused
 
 pub fn precision_recall_f1(Array[Int32], Array[Int32], pos_label? : Int32) -> (Double, Double, Double) raise Refused
@@ -95,7 +100,9 @@ pub(all) suberror Refused {
   Convergence(String)
   Data(String)
 }
+pub fn Refused::error_class(Self) -> @moonward.ErrorClass
 pub fn Refused::message(Self) -> String
+pub impl @moonward.ErrorClassified for Refused
 
 // Types and methods
 pub struct Adwin {
@@ -115,6 +122,17 @@ pub fn[T, C] ClassifierPipeline::new(T, C) -> Self[T, C]
 pub fn[T : Transformer, C : Classifier] ClassifierPipeline::predict(Self[T, C], @moonvec.NDArray) -> Array[Int32] raise Refused
 pub fn[T : Transformer, C : Classifier] ClassifierPipeline::predict_proba(Self[T, C], @moonvec.NDArray) -> @moonvec.NDArray raise Refused
 
+pub struct Ddm {
+  min_samples : Int32
+  drift_level : Double
+  mut count : Int32
+  mut err_rate : Double
+  mut p_min : Double
+  mut s_min : Double
+}
+pub fn Ddm::new(min_samples? : Int32, drift_level? : Double) -> Self
+pub fn Ddm::update(Self, Bool) -> Bool
+
 #derive(Eq, @debug.Debug)
 pub struct FittedRecipe {
   feature_cols : Array[String]
@@ -125,6 +143,8 @@ pub struct FittedRecipe {
   impute_median : Bool
 }
 pub fn FittedRecipe::apply_frame(Self, @col.DataFrame) -> @col.DataFrame raise Refused
+pub fn FittedRecipe::from_json_str(String) -> Self raise Refused
+pub fn FittedRecipe::to_json_str(Self) -> String
 pub impl @pipe.FrameTransform for FittedRecipe
 pub impl AotCompilable for FittedRecipe
 
@@ -176,6 +196,14 @@ pub struct Recipe {
 pub fn Recipe::fit_frame(Self, @col.DataFrame) -> FittedRecipe raise Refused
 pub fn Recipe::new(target~ : String, Array[String], standardize? : Bool, impute_median? : Bool) -> Self
 
+#derive(Eq, @debug.Debug)
+pub(all) struct ShapExplanation {
+  base_values : Array[Double]
+  values : Array[Array[Double]]
+  feature_names : Array[String]
+}
+pub fn ShapExplanation::to_json_str(Self) -> String
+
 // Type aliases
 
 // Traits
@@ -187,6 +215,19 @@ pub(open) trait Classifier {
   fn fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise Refused
   fn predict(Self, @moonvec.NDArray) -> Array[Int32] raise Refused
   fn predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise Refused
+}
+
+pub(open) trait Clusterer {
+  fn fit_predict(Self, @moonvec.NDArray) -> Array[Int32] raise Refused
+}
+
+pub(open) trait Online {
+  fn partial_fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise Refused
+}
+
+pub(open) trait Outlier {
+  fn fit_outlier(Self, @moonvec.NDArray) -> Self raise Refused
+  fn score_samples(Self, @moonvec.NDArray) -> Array[Double] raise Refused
 }
 
 pub(open) trait Regressor {
