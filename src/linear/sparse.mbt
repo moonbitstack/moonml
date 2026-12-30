@@ -228,3 +228,152 @@ pub impl @spec.Regressor for ElasticNet with fn predict(self, x) {
 }
 
 ///|
+/// Lasso regression with automatic k-fold cross-validation selection of `alpha`.
+pub struct LassoCv {
+  alphas : Array[Double]
+  folds : Int32
+  best_alpha : Double
+  model : Lasso
+  fitted : Bool
+}
+
+///|
+/// Creates an unfitted `LassoCv` selector over candidate `alphas` and `folds`.
+pub fn LassoCv::new(
+  alphas~ : Array[Double] = [0.001, 0.01, 0.1, 1.0, 10.0],
+  folds~ : Int32 = 3,
+) -> LassoCv raise @spec.Refused {
+  if alphas.is_empty() || folds < 2 {
+    raise @spec.Refused::Param("LassoCv: invalid alphas or folds")
+  }
+  {
+    alphas: alphas.copy(),
+    folds,
+    best_alpha: alphas[0],
+    model: Lasso::new(alpha=alphas[0]),
+    fitted: false,
+  }
+}
+
+///|
+pub impl @spec.Regressor for LassoCv with fn fit(self, x, y) {
+  let (n, _) = @spec.shape2d(x)
+  let splits = @spec.kfold_split(n, self.folds, seed=42)
+  let mut best_a = self.alphas[0]
+  let mut best_mse = 1.0e300
+  for alpha in self.alphas {
+    let mut sum_m = 0.0
+    for pair in splits {
+      let (tr, va) = pair
+      let m = Lasso::new(alpha~).fit(
+        @spec.subset_rows(x, tr),
+        tr.map(fn(i) { y[i] }),
+      )
+      let p = m.predict(@spec.subset_rows(x, va))
+      sum_m += @spec.mse(va.map(fn(i) { y[i] }), p)
+    }
+    let avg = sum_m / splits.length().to_double()
+    if avg < best_mse {
+      best_mse = avg
+      best_a = alpha
+    }
+  }
+  let model = Lasso::new(alpha=best_a).fit(x, y)
+  {
+    alphas: self.alphas,
+    folds: self.folds,
+    best_alpha: best_a,
+    model,
+    fitted: true,
+  }
+}
+
+///|
+pub impl @spec.Regressor for LassoCv with fn predict(self, x) {
+  if !self.fitted {
+    raise @spec.Refused::NotFitted("LassoCv is not fitted")
+  }
+  self.model.predict(x)
+}
+
+///|
+/// ElasticNet regression with automatic k-fold cross-validation over `(alpha, l1_ratio)`.
+pub struct ElasticNetCv {
+  alphas : Array[Double]
+  l1_ratios : Array[Double]
+  folds : Int32
+  best_alpha : Double
+  best_l1_ratio : Double
+  model : ElasticNet
+  fitted : Bool
+}
+
+///|
+/// Creates an unfitted `ElasticNetCv` selector over `alphas`, `l1_ratios`, and `folds`.
+pub fn ElasticNetCv::new(
+  alphas~ : Array[Double] = [0.01, 0.1, 1.0],
+  l1_ratios~ : Array[Double] = [0.2, 0.5, 0.8],
+  folds~ : Int32 = 3,
+) -> ElasticNetCv raise @spec.Refused {
+  if alphas.is_empty() || l1_ratios.is_empty() || folds < 2 {
+    raise @spec.Refused::Param("ElasticNetCv: invalid grid or folds")
+  }
+  {
+    alphas: alphas.copy(),
+    l1_ratios: l1_ratios.copy(),
+    folds,
+    best_alpha: alphas[0],
+    best_l1_ratio: l1_ratios[0],
+    model: ElasticNet::new(alpha=alphas[0], l1_ratio=l1_ratios[0]),
+    fitted: false,
+  }
+}
+
+///|
+pub impl @spec.Regressor for ElasticNetCv with fn fit(self, x, y) {
+  let (n, _) = @spec.shape2d(x)
+  let splits = @spec.kfold_split(n, self.folds, seed=42)
+  let mut best_a = self.alphas[0]
+  let mut best_r = self.l1_ratios[0]
+  let mut best_mse = 1.0e300
+  for alpha in self.alphas {
+    for l1_ratio in self.l1_ratios {
+      let mut sum_m = 0.0
+      for pair in splits {
+        let (tr, va) = pair
+        let m = ElasticNet::new(alpha~, l1_ratio~).fit(
+          @spec.subset_rows(x, tr),
+          tr.map(fn(i) { y[i] }),
+        )
+        let p = m.predict(@spec.subset_rows(x, va))
+        sum_m += @spec.mse(va.map(fn(i) { y[i] }), p)
+      }
+      let avg = sum_m / splits.length().to_double()
+      if avg < best_mse {
+        best_mse = avg
+        best_a = alpha
+        best_r = l1_ratio
+      }
+    }
+  }
+  let model = ElasticNet::new(alpha=best_a, l1_ratio=best_r).fit(x, y)
+  {
+    alphas: self.alphas,
+    l1_ratios: self.l1_ratios,
+    folds: self.folds,
+    best_alpha: best_a,
+    best_l1_ratio: best_r,
+    model,
+    fitted: true,
+  }
+}
+
+///|
+pub impl @spec.Regressor for ElasticNetCv with fn predict(self, x) {
+  if !self.fitted {
+    raise @spec.Refused::NotFitted("ElasticNetCv is not fitted")
+  }
+  self.model.predict(x)
+}
+
+///|

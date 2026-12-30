@@ -26,6 +26,44 @@ pub fn ShapExplanation::to_json_str(self : ShapExplanation) -> String {
 }
 
 ///|
+/// Standardized exact `TreeSHAP` interaction payload containing main values and `n × p × p`
+/// pairwise interaction matrices satisfying symmetry and `sum_k interactions[i][j][k] == values[i][j]`.
+#derive(Eq, @debug.Debug)
+pub(all) struct ShapInteraction {
+  base_values : Array[Double]
+  values : Array[Array[Double]]
+  interactions : Array[Array[Array[Double]]]
+  feature_names : Array[String]
+}
+
+///|
+/// Serialize a `ShapInteraction` payload to strict JSON via `@moonjson`.
+pub fn ShapInteraction::to_json_str(self : ShapInteraction) -> String {
+  let obj : Map[String, @json.Json] = Map([])
+  obj["base_values"] = @json.Json::array(
+    self.base_values.map(fn(v) { @json.Json::number(v) }),
+  )
+  obj["values"] = @json.Json::array(
+    self.values.map(fn(row) {
+      @json.Json::array(row.map(fn(v) { @json.Json::number(v) }))
+    }),
+  )
+  obj["interactions"] = @json.Json::array(
+    self.interactions.map(fn(mat) {
+      @json.Json::array(
+        mat.map(fn(row) {
+          @json.Json::array(row.map(fn(v) { @json.Json::number(v) }))
+        }),
+      )
+    }),
+  )
+  obj["feature_names"] = @json.Json::array(
+    self.feature_names.map(fn(s) { @json.Json::string(s) }),
+  )
+  @moonjson.dumps(@json.Json::object(obj), sort=true)
+}
+
+///|
 /// Partial dependence profile (`pdp_1d`) evaluating mean model output along a grid for `feature`.
 pub fn pdp_1d(
   x : @moonvec.NDArray,

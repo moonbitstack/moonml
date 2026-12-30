@@ -18,4 +18,5 @@ import {
   "moonbitstack/moondata/col",
   "moonbitstack/moonknob",
   "moonbitstack/moonopt/bo",
+  "moonbitstack/moonopt/spec" @optspec,
 } for "test"

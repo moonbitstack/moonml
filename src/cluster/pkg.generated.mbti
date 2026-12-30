@@ -24,6 +24,8 @@ pub fn hdbscan_mst(@moonvec.NDArray, min_samples? : Int32) -> MutualReachMst rai
 
 pub fn isomap(@moonvec.NDArray, n_components? : Int32, k? : Int32) -> @moonvec.NDArray raise @spec.Refused
 
+pub fn lle(@moonvec.NDArray, n_components? : Int32, k? : Int32, reg? : Double) -> @moonvec.NDArray raise @spec.Refused
+
 pub fn nmf_fit_transform(@moonvec.NDArray, n_components~ : Int32, max_iter? : Int32) -> (@moonvec.NDArray, @moonvec.NDArray) raise @spec.Refused
 
 pub fn nmi(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
@@ -31,6 +33,8 @@ pub fn nmi(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
 pub fn silhouette_score(@moonvec.NDArray, Array[Int32]) -> Double raise @spec.Refused
 
 pub fn spectral_clustering(@moonvec.NDArray, n_clusters~ : Int32, k? : Int32) -> Array[Int32] raise @spec.Refused
+
+pub fn tsne(@moonvec.NDArray, n_components? : Int32, perplexity? : Double, learning_rate? : Double, n_iter? : Int32, seed? : UInt64) -> @moonvec.NDArray raise @spec.Refused
 
 pub fn v_measure(ArrayView[Int32], ArrayView[Int32], beta? : Double) -> Double raise @spec.Refused
 
@@ -133,6 +137,23 @@ pub fn PCA::inverse_transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise 
 pub fn PCA::new(n_components? : Int32) -> Self raise @spec.Refused
 pub fn PCA::transform(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
 pub impl @spec.Transformer for PCA
+
+pub struct Umap {
+  n_components : Int32
+  n_neighbors : Int32
+  min_dist : Double
+  n_epochs : Int32
+  learning_rate : Double
+  seed : UInt64
+  x_train : Array[Double]
+  emb_train : Array[Double]
+  n_train : Int32
+  in_dim : Int32
+  fitted : Bool
+}
+pub fn Umap::fit_transform(Self, @moonvec.NDArray) -> (Self, @moonvec.NDArray) raise @spec.Refused
+pub fn Umap::new(n_components? : Int32, n_neighbors? : Int32, min_dist? : Double, n_epochs? : Int32, learning_rate? : Double, seed? : UInt64) -> Self raise @spec.Refused
+pub impl @spec.Transformer for Umap
 
 // Type aliases
 

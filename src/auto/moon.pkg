@@ -4,7 +4,6 @@ import {
   "moonbitstack/moondask",
   "moonbitstack/moonopt/bo",
   "moonbitstack/moonopt/spec" @optspec,
-  "moonbitstack/moonopt/swarm",
   "moonbitstack/moonvec",
   "moonbitstack/moonml/spec",
   "moonbitstack/moonml/linear",

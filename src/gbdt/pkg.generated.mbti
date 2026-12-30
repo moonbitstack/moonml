@@ -55,6 +55,7 @@ pub fn GBDT::new(n_estimators? : Int32, learning_rate? : Double, max_depth? : In
 pub fn GBDT::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
 pub fn GBDT::predict_contrib(Self, @moonvec.NDArray) -> (Array[Double], Array[Array[Double]]) raise @spec.Refused
 pub fn GBDT::tree_shap(Self, @moonvec.NDArray, feature_names? : Array[String]) -> @spec.ShapExplanation raise @spec.Refused
+pub fn GBDT::tree_shap_interactions(Self, @moonvec.NDArray, feature_names? : Array[String]) -> @spec.ShapInteraction raise @spec.Refused
 pub impl @spec.Regressor for GBDT
 
 pub struct GBDTClassifier {

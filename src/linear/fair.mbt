@@ -169,3 +169,186 @@ pub fn apply_group_thresholds(
     }
   })
 }
+
+///|
+/// Maximum absolute calibration error (`|mean(p) - mean(y)|`) across protected groups.
+pub fn group_calibration_error(
+  y_true : ArrayView[Int32],
+  probs : ArrayView[Double],
+  groups : ArrayView[Int32],
+) -> Double raise @spec.Refused {
+  let n = y_true.length()
+  if n == 0 || probs.length() != n || groups.length() != n {
+    raise @spec.Refused::Shape(
+      "group_calibration_error: array lengths must match",
+    )
+  }
+  let cnt : Map[Int32, Int32] = Map([])
+  let sum_p : Map[Int32, Double] = Map([])
+  let sum_y : Map[Int32, Double] = Map([])
+  for i = 0; i < n; i = i + 1 {
+    let g = groups[i]
+    cnt[g] = cnt.get(g).unwrap_or(0) + 1
+    sum_p[g] = sum_p.get(g).unwrap_or(0.0) + probs[i]
+    sum_y[g] = sum_y.get(g).unwrap_or(0.0) + y_true[i].to_double()
+  }
+  let mut max_err = 0.0
+  for g, c in cnt {
+    let mp = sum_p.get(g).unwrap_or(0.0) / c.to_double()
+    let my = sum_y.get(g).unwrap_or(0.0) / c.to_double()
+    let e = (mp - my).abs()
+    if e > max_err {
+      max_err = e
+    }
+  }
+  max_err
+}
+
+///|
+/// Distribution-free Venn-Abers binary probability calibrator producing `(p0, p1)` intervals
+/// via two isotonic regressions (PAVA) per calibration set.
+pub struct VennAbersCalibrator {
+  scores : Array[Double]
+  labels : Array[Double]
+}
+
+///|
+/// Fits a `VennAbersCalibrator` on calibration `scores` and binary `y_true` (`0`/`1`).
+pub fn VennAbersCalibrator::fit(
+  scores : ArrayView[Double],
+  y_true : ArrayView[Int32],
+) -> VennAbersCalibrator raise @spec.Refused {
+  let n = scores.length()
+  if n == 0 || y_true.length() != n {
+    raise @spec.Refused::Shape(
+      "VennAbersCalibrator::fit: array lengths must match",
+    )
+  }
+  {
+    scores: Array::makei(n, fn(i) { scores[i] }),
+    labels: Array::makei(n, fn(i) { if y_true[i] > 0 { 1.0 } else { 0.0 } }),
+  }
+}
+
+///|
+/// Predict `(p0, p1)` calibrated probability interval for each score.
+pub fn VennAbersCalibrator::predict_interval(
+  self : VennAbersCalibrator,
+  scores : ArrayView[Double],
+) -> Array[(Double, Double)] raise @spec.Refused {
+  let out : Array[(Double, Double)] = []
+  for s in scores {
+    let xs = self.scores.copy()
+    let ys0 = self.labels.copy()
+    let ys1 = self.labels.copy()
+    xs.push(s)
+    ys0.push(0.0)
+    ys1.push(1.0)
+    let iso0 = IsotonicRegression::new().fit(xs[:], ys0[:])
+    let iso1 = IsotonicRegression::new().fit(xs[:], ys1[:])
+    let p0 = iso0.predict([s][:])[0].max(0.0).min(1.0)
+    let p1 = iso1.predict([s][:])[0].max(0.0).min(1.0)
+    let lo = p0.min(p1)
+    let hi = p0.max(p1)
+    out.push((lo, hi))
+  }
+  out
+}
+
+///|
+/// Predict point probability using the standard Venn-Abers rule `p1 / (1 - p0 + p1)`.
+pub fn VennAbersCalibrator::predict_proba(
+  self : VennAbersCalibrator,
+  scores : ArrayView[Double],
+) -> Array[Double] raise @spec.Refused {
+  let ivs = self.predict_interval(scores)
+  ivs.map(fn(pair) {
+    let (p0, p1) = pair
+    let denom = 1.0 - p0 + p1
+    if denom > 1.0e-12 {
+      p1 / denom
+    } else {
+      0.5 * (p0 + p1)
+    }
+  })
+}
+
+///|
+/// LP-based fair post-hoc optimizer solving a `@moonopt/simplex` linear program to choose
+/// per-group positive selection rates `r_g in [0, 1]` maximizing accuracy subject to
+/// demographic parity `|r_g - r_ref| <= eps`.
+pub fn fair_threshold_lp(
+  y_true : ArrayView[Int32],
+  probs : ArrayView[Double],
+  groups : ArrayView[Int32],
+  eps~ : Double = 0.05,
+) -> Map[Int32, Double] raise @spec.Refused {
+  let n = y_true.length()
+  if n == 0 || probs.length() != n || groups.length() != n {
+    raise @spec.Refused::Shape("fair_threshold_lp: array lengths must match")
+  }
+  let g_rows : Map[Int32, Array[Int32]] = Map([])
+  let g_keys : Array[Int32] = []
+  for i = 0; i < n; i = i + 1 {
+    let g = groups[i]
+    match g_rows.get(g) {
+      Some(arr) => arr.push(i)
+      None => {
+        g_rows[g] = [i]
+        g_keys.push(g)
+      }
+    }
+  }
+  let m = @optspec.OptModel::new(sense=Maximize)
+  let r_ref = m.add_var("r_ref", 0.0, 1.0)
+  let sel_vars : Array[Int32] = []
+  for i = 0; i < n; i = i + 1 {
+    let v = m.add_var("s_\{i}", 0.0, 1.0)
+    let gain = if y_true[i] == 1 { probs[i] } else { -(1.0 - probs[i]) }
+    m.set_obj_coeff(v, gain)
+    sel_vars.push(v)
+  }
+  for g in g_keys {
+    let rows = g_rows.get(g).unwrap_or([])
+    let sz = rows.length().to_double()
+    if sz <= 0.0 {
+      continue
+    }
+    let upper : Array[(Int32, Double)] = [(r_ref, -1.0)]
+    let lower : Array[(Int32, Double)] = [(r_ref, -1.0)]
+    for idx in rows {
+      upper.push((sel_vars[idx], 1.0 / sz))
+      lower.push((sel_vars[idx], 1.0 / sz))
+    }
+    m.add_constraint("dp_hi_\{g}", upper, Le, eps)
+    m.add_constraint("dp_lo_\{g}", lower, Ge, -eps)
+  }
+  let res = @simplex.solve_lp(m)
+  let out : Map[Int32, Double] = Map([])
+  for g in g_keys {
+    let rows = g_rows.get(g).unwrap_or([])
+    if rows.is_empty() {
+      out[g] = 0.5
+      continue
+    }
+    let rate = if res.status == @optspec.OptStatus::Optimal {
+      let mut s = 0.0
+      for idx in rows {
+        s += res.x[sel_vars[idx]]
+      }
+      (s / rows.length().to_double()).max(0.0).min(1.0)
+    } else {
+      0.5
+    }
+    // Convert target positive selection rate to probability threshold quantile
+    let gp = rows.map(fn(idx) { probs[idx] })
+    gp.sort()
+    let cut_idx = ((1.0 - rate) * (gp.length() - 1).to_double())
+      .round()
+      .to_int()
+      .max(0)
+      .min(gp.length() - 1)
+    out[g] = gp[cut_idx]
+  }
+  out
+}

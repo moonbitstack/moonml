@@ -204,6 +204,15 @@ pub(all) struct ShapExplanation {
 }
 pub fn ShapExplanation::to_json_str(Self) -> String
 
+#derive(Eq, @debug.Debug)
+pub(all) struct ShapInteraction {
+  base_values : Array[Double]
+  values : Array[Array[Double]]
+  interactions : Array[Array[Array[Double]]]
+  feature_names : Array[String]
+}
+pub fn ShapInteraction::to_json_str(Self) -> String
+
 // Type aliases
 
 // Traits

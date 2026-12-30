@@ -5,27 +5,31 @@ import {
   "moonbitlang/core/debug",
   "moonbitstack/moonml/gbdt",
   "moonbitstack/moonml/linear",
-  "moonbitstack/moonml/spec",
   "moonbitstack/moonml/tree",
+  "moonbitstack/moonopt/bo",
   "moonbitstack/moonvec",
 }
 
 // Values
-pub fn caruana_ensemble_weights(Array[Array[Double]], Array[Double], n_steps? : Int32) -> Array[Double] raise @spec.Refused
+pub fn asha_scheduler(min_resource? : Double, max_resource? : Double, reduction_factor? : Double) -> @bo.AshaScheduler
+
+pub fn caruana_ensemble_weights(Array[Array[Double]], Array[Double], n_steps? : Int32) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
 
 pub fn cfo_search(Array[Double], step_init? : Double, max_evals? : Int32, (Array[Double]) -> Double) -> (Array[Double], Double)
 
-pub fn extract_meta_features(@moonvec.NDArray, ArrayView[Double]) -> MetaFeatures raise @spec.Refused
+pub fn extract_meta_features(@moonvec.NDArray, ArrayView[Double]) -> MetaFeatures raise @moonbitstack/moonml/spec.Refused
 
-pub fn grid_search(Int32, Int32, (Int32, Int32) -> Double raise @spec.Refused) -> SearchResult raise @spec.Refused
+pub fn fanova(Array[@moonbitstack/moonopt/spec.Trial], Array[String], n_bins? : Int32) -> Map[String, Double]
 
-pub fn halving_search(Int32, Int32, Int32, eta? : Int32, (Int32, Int32) -> Double raise @spec.Refused) -> SearchResult raise @spec.Refused
+pub fn grid_search(Int32, Int32, (Int32, Int32) -> Double raise @moonbitstack/moonml/spec.Refused) -> SearchResult raise @moonbitstack/moonml/spec.Refused
 
-pub fn random_search(Int32, Int32, Int32, (Int32, Int32) -> Double raise @spec.Refused, seed? : UInt64) -> SearchResult raise @spec.Refused
+pub fn halving_search(Int32, Int32, Int32, eta? : Int32, (Int32, Int32) -> Double raise @moonbitstack/moonml/spec.Refused) -> SearchResult raise @moonbitstack/moonml/spec.Refused
 
-pub fn tune_ridge_pso(@moonvec.NDArray, Array[Double], alpha_min? : Double, alpha_max? : Double, folds? : Int32, n_particles? : Int32, max_iter? : Int32, seed? : UInt64) -> TuneResult raise @spec.Refused
+pub fn random_search(Int32, Int32, Int32, (Int32, Int32) -> Double raise @moonbitstack/moonml/spec.Refused, seed? : UInt64) -> SearchResult raise @moonbitstack/moonml/spec.Refused
 
-pub fn tune_ridge_tpe(@moonvec.NDArray, Array[Double], folds? : Int32, n_trials? : Int32, seed? : UInt64) -> (Double, Double, Map[String, Double]) raise @spec.Refused
+pub fn tune_ridge_cfo(@moonvec.NDArray, Array[Double], alpha_min? : Double, alpha_max? : Double, folds? : Int32, max_trials? : Int32, seed? : UInt64) -> TuneResult raise @moonbitstack/moonml/spec.Refused
+
+pub fn tune_ridge_tpe(@moonvec.NDArray, Array[Double], folds? : Int32, n_trials? : Int32, seed? : UInt64) -> (Double, Double, Map[String, Double]) raise @moonbitstack/moonml/spec.Refused
 
 // Errors
 
@@ -42,10 +46,10 @@ pub struct AutoClassifier {
   rf_model : @tree.RandomForestClassifier?
   gbdt_model : @gbdt.GBDTClassifier?
 }
-pub fn AutoClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise @spec.Refused
-pub fn AutoClassifier::new(folds? : Int32, seed? : Int32) -> Self raise @spec.Refused
-pub fn AutoClassifier::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @spec.Refused
-pub fn AutoClassifier::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @spec.Refused
+pub fn AutoClassifier::fit(Self, @moonvec.NDArray, Array[Int32]) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn AutoClassifier::new(folds? : Int32, seed? : Int32) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn AutoClassifier::predict(Self, @moonvec.NDArray) -> Array[Int32] raise @moonbitstack/moonml/spec.Refused
+pub fn AutoClassifier::predict_proba(Self, @moonvec.NDArray) -> @moonvec.NDArray raise @moonbitstack/moonml/spec.Refused
 
 pub struct AutoRegressor {
   folds : Int32
@@ -58,14 +62,30 @@ pub struct AutoRegressor {
   rf_model : @tree.RandomForestRegressor?
   gbdt_model : @gbdt.GBDT?
 }
-pub fn AutoRegressor::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @spec.Refused
-pub fn AutoRegressor::new(folds? : Int32, seed? : Int32) -> Self raise @spec.Refused
-pub fn AutoRegressor::predict(Self, @moonvec.NDArray) -> Array[Double] raise @spec.Refused
+pub fn AutoRegressor::fit(Self, @moonvec.NDArray, Array[Double]) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn AutoRegressor::new(folds? : Int32, seed? : Int32) -> Self raise @moonbitstack/moonml/spec.Refused
+pub fn AutoRegressor::predict(Self, @moonvec.NDArray) -> Array[Double] raise @moonbitstack/moonml/spec.Refused
+
+pub struct CfoTuner {
+  space : @moonbitstack/moonopt/spec.SearchSpace
+  initial_step : Double
+  seed : UInt64
+}
+pub fn CfoTuner::new(@moonbitstack/moonopt/spec.SearchSpace, initial_step? : Double, seed? : UInt64) -> Self
+pub fn CfoTuner::run(Self, Int32, (Map[String, Double]) -> Double) -> Array[@moonbitstack/moonopt/spec.Trial]
 
 pub(all) struct ClfTrialResult {
   name : String
   cv_accuracy : Double
 }
+
+pub struct ConstrainedEi {
+  space : @moonbitstack/moonopt/spec.SearchSpace
+  feas_weight : Double
+  seed : UInt64
+}
+pub fn ConstrainedEi::new(@moonbitstack/moonopt/spec.SearchSpace, feas_weight? : Double, seed? : UInt64) -> Self
+pub fn ConstrainedEi::run(Self, Int32, (Map[String, Double]) -> Double) -> Array[@moonbitstack/moonopt/spec.Trial]
 
 #derive(Eq, @debug.Debug)
 pub(all) struct MetaFeatures {
@@ -75,6 +95,14 @@ pub(all) struct MetaFeatures {
   target_mean : Double
   target_std : Double
 }
+
+pub struct MotpeTuner {
+  space : @moonbitstack/moonopt/spec.SearchSpace
+  gamma : Double
+  seed : UInt64
+}
+pub fn MotpeTuner::new(@moonbitstack/moonopt/spec.SearchSpace, gamma? : Double, seed? : UInt64) -> Self
+pub fn MotpeTuner::run(Self, Int32, (Map[String, Double]) -> Double) -> Array[@moonbitstack/moonopt/spec.Trial]
 
 pub struct PriorTabular {
   bandwidths : Array[Double]
@@ -86,8 +114,8 @@ pub struct PriorTabular {
   in_dim : Int32
   fitted : Bool
 }
-pub fn PriorTabular::new(bandwidths? : Array[Double]) -> Self raise @spec.Refused
-pub impl @spec.Regressor for PriorTabular
+pub fn PriorTabular::new(bandwidths? : Array[Double]) -> Self raise @moonbitstack/moonml/spec.Refused
+pub impl @moonbitstack/moonml/spec.Regressor for PriorTabular
 
 pub(all) struct SearchResult {
   best_idx : Int32
