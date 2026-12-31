@@ -118,14 +118,28 @@
     pre.dataset.highlighted = "1";
   });
 
-  /* ---------- theme: day/night two-state toggle, system on first load ---------- */
-  const navEntries = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation") : [];
-  const isReload = navEntries.length > 0 && navEntries[0].type === "reload";
-  if (isReload) store.remove(LS_THEME);
-  let manual = store.get(LS_THEME);
-  if (manual !== "light" && manual !== "dark") manual = null;
+  /* ---------- theme: 4-state toggle (system / light / dark / scheduled) ---------- */
+  const THEME_MODES = ["system", "light", "dark", "scheduled"];
+  const THEME_LABELS_EN = { system: "System", light: "Light", dark: "Dark", scheduled: "Scheduled" };
+  const THEME_LABELS_ZH = { system: "跟随系统", light: "浅色", dark: "深色", scheduled: "定时" };
+  const LS_LANG = "moonml:lang";
+  let lang = store.get(LS_LANG);
+  if (lang !== "zh" && lang !== "en") {
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    lang = langs.some((l) => String(l).toLowerCase().startsWith("zh")) ? "zh" : "en";
+  }
+  const getThemeMode = () => {
+    const saved = store.get(LS_THEME);
+    return THEME_MODES.indexOf(saved) >= 0 ? saved : "system";
+  };
+  let themeMode = getThemeMode();
+  const isScheduledDark = () => {
+    const hour = new Date().getHours();
+    return hour < 7 || hour >= 19;
+  };
   const resolveTheme = () => {
-    if (manual) return manual;
+    if (themeMode === "light" || themeMode === "dark") return themeMode;
+    if (themeMode === "scheduled") return isScheduledDark() ? "dark" : "light";
     return media && media.matches ? "dark" : "light";
   };
   const themeLabel = document.querySelector("[data-theme-label]");
@@ -133,25 +147,58 @@
   const applyTheme = () => {
     const resolved = resolveTheme();
     root.setAttribute("data-theme", resolved);
+    root.setAttribute("data-theme-mode", themeMode);
     root.style.colorScheme = resolved;
-    if (themeLabel) themeLabel.textContent = resolved === "dark" ? "Dark" : "Light";
+    const labels = lang === "zh" ? THEME_LABELS_ZH : THEME_LABELS_EN;
+    const nextIdx = (THEME_MODES.indexOf(themeMode) + 1) % THEME_MODES.length;
+    const nextMode = THEME_MODES[nextIdx];
+    if (themeLabel) themeLabel.textContent = labels[themeMode];
     if (themeButton) {
-      const next = resolved === "dark" ? "light" : "dark";
-      themeButton.setAttribute("aria-label", "Switch to " + next + " theme");
-      themeButton.title = "Switch to " + next + " theme";
+      const tip = lang === "zh"
+        ? "主题：" + labels[themeMode] + "（点击切换至" + labels[nextMode] + "）"
+        : "Theme: " + labels[themeMode] + " (click for " + labels[nextMode] + ")";
+      themeButton.setAttribute("aria-label", tip);
+      themeButton.title = tip;
     }
-    document.dispatchEvent(new CustomEvent("moonml:theme", { detail: { theme: resolved } }));
+    document.dispatchEvent(new CustomEvent("moonml:theme", { detail: { theme: resolved, mode: themeMode } }));
   };
   if (themeButton) {
     themeButton.addEventListener("click", () => {
-      manual = resolveTheme() === "dark" ? "light" : "dark";
-      store.set(LS_THEME, manual);
+      const nextIdx = (THEME_MODES.indexOf(themeMode) + 1) % THEME_MODES.length;
+      themeMode = THEME_MODES[nextIdx];
+      store.set(LS_THEME, themeMode);
       applyTheme();
     });
   }
-  if (media && media.addEventListener) media.addEventListener("change", () => { if (!manual) applyTheme(); });
-  if (media && media.addListener) media.addListener(() => { if (!manual) applyTheme(); });
-  applyTheme();
+  if (media && media.addEventListener) media.addEventListener("change", () => { if (themeMode === "system") applyTheme(); });
+  if (media && media.addListener) media.addListener(() => { if (themeMode === "system") applyTheme(); });
+
+  /* ---------- language: zh / en bilingual toggle ---------- */
+  const langButton = document.getElementById("lang-button");
+  const langLabel = document.querySelector("[data-lang-label]");
+  const applyLang = () => {
+    root.setAttribute("lang", lang);
+    document.querySelectorAll("[data-en][data-zh]").forEach((el) => {
+      const text = lang === "zh" ? el.getAttribute("data-zh") : el.getAttribute("data-en");
+      if (text !== null) el.textContent = text;
+    });
+    if (langLabel) langLabel.textContent = lang === "zh" ? "中文" : "EN";
+    if (langButton) {
+      const tip = lang === "zh" ? "切换为英文" : "Switch to Chinese";
+      langButton.setAttribute("aria-label", tip);
+      langButton.title = tip;
+    }
+    applyTheme();
+    document.dispatchEvent(new CustomEvent("moonml:lang", { detail: { lang } }));
+  };
+  if (langButton) {
+    langButton.addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      store.set(LS_LANG, lang);
+      applyLang();
+    });
+  }
+  applyLang();
 
   /* ---------- logo roll: one roll per page load, 1 percent graph, 10 percent boundary, 89 percent main ---------- */
   const LOGO_BOUNDARY = "assets/logo-boundary.svg";

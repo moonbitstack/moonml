@@ -123,9 +123,9 @@ def check_common_page(name):
     for href in ("index.html", "guide.html", "api.html", "playground.html"):
         check(href in text, f"{name}: missing navigation target {href}")
     check('aria-current="page"' in text, f"{name}: missing current-page nav marker")
-    check('id="theme-button"' in text and "data-theme-label" in text, f"{name}: missing light/dark theme toggle")
-    check("data-theme-opt" not in text and "data-lang-set" not in text and "data-zh" not in text, f"{name}: site is English-only with a two-state theme")
-    check(not re.search(r"[\u4e00-\u9fff]", text), f"{name}: expected English-only content")
+    check('id="theme-button"' in text and "data-theme-label" in text, f"{name}: missing 4-state theme toggle")
+    check('id="lang-button"' in text and "data-lang-label" in text, f"{name}: missing zh/en language toggle")
+    check("data-zh=" in text and "data-en=" in text, f"{name}: missing bilingual data-zh/data-en attributes")
     check("assets/theme.css" in text and "assets/site.js" in text, f"{name}: missing shared assets")
     check("<!--gen:version-->" in text, f"{name}: missing generated version marker")
     emoji = re.findall(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", text)
@@ -144,12 +144,10 @@ def check_common_page(name):
 def check_assets_js():
     js = read(DOCS / "assets" / "site.js")
     css = read(DOCS / "assets" / "theme.css")
-    for token in ("sessionStorage", "moonml:theme", "prefers-color-scheme", "matchMedia",
+    for token in ("sessionStorage", "moonml:theme", "moonml:lang", "scheduled", "prefers-color-scheme", "matchMedia",
                   "dragstart", "keydown", "isSelectAll", "navigator.clipboard", "data-copy-text",
-                  "data-copy-code", "theme-button"):
+                  "data-copy-code", "theme-button", "lang-button", "data-zh", "navigator.languages"):
         check(token in js or token in css, f"site.js: missing behaviour token {token}")
-    for absent in ("Intl.DateTimeFormat", "timeZone", "scheduled", "moonml:lang", "zhPattern", "data-zh", "navigator.languages"):
-        check(absent not in js, f"site.js: unexpected token `{absent}` (theme is two-state, English-only)")
     check('prefers-color-scheme: dark' in js, "site.js: initial theme must follow the system preference")
     check('querySelector(".cp")' in js, "site.js: install copy feedback must target the copy label without rebuilding the button")
     check("withinPre(selection.anchorNode)" in js, "site.js: select-all inside a code block must select that block")

@@ -35,6 +35,23 @@ test {
 }
 ```
 
+### Pipeline and AutoML
+
+```moonbit
+test {
+  let x = @moonml.matrix([
+    [1.0, 2.0], [2.0, 1.0], [3.0, 4.0], [4.0, 3.0],
+    [5.0, 6.0], [6.0, 5.0], [7.0, 8.0], [8.0, 7.0],
+  ])
+  let y : Array[Double] = [5.2, 4.9, 11.1, 10.8, 17.3, 16.9, 23.0, 22.8]
+  let pipe = @spec.Pipeline::new(@moonml.standard_scaler(), @moonml.ridge(alpha=1.0)).fit(x, y)
+  let preds = pipe.predict(@moonml.matrix([[2.5, 3.5]]))
+  assert_eq(preds.length(), 1)
+  let auto = @moonml.auto_regressor(folds=3).fit(x, y)
+  assert_true(auto.trials.length() > 0)
+}
+```
+
 ## Things to know
 
 - Features are passed as `moonvec.NDArray` matrices built with `@moonml.matrix(rows)` or `@spec.matrix_from_rows(rows)`.

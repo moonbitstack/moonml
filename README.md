@@ -10,6 +10,7 @@
   <a href="https://moonbitstack.github.io/moonml/">Homepage</a> &nbsp;&middot;&nbsp;
   <a href="https://moonbitstack.github.io/moonml/guide.html">Guide</a> &nbsp;&middot;&nbsp;
   <a href="https://moonbitstack.github.io/moonml/api.html">API reference</a> &nbsp;&middot;&nbsp;
+  <a href="https://moonbitstack.github.io/moonml/playground.html">Playground</a> &nbsp;&middot;&nbsp;
   <a href="https://mooncakes.io/docs/moonbitstack/moonml">mooncakes.io</a>
 </p>
 
@@ -95,25 +96,55 @@ test {
 | Example | What it shows |
 | :-- | :-- |
 | `src/examples/01-ml-tour` | Ridge regression, `r2_score`, and `AutoRegressor` on a small regression table |
-| `src/examples/browser` | Foreign-library glue compiled to JavaScript for the interactive decision-surface demo on the site |
+| `src/examples/02-classification-bench` | `SVC` (RBF kernel), `GaussianNB`, `RandomForestClassifier`, `GBDTClassifier` (`SecondOrder`), and `precision_recall_f1` |
+| `src/examples/03-clustering-and-pca` | `GMM` (BIC), `AgglomerativeClustering` (Ward linkage), `silhouette_score`, and `PCA` `inverse_transform` |
+| `src/examples/04-pipeline-and-opt-automl` | `Pipeline` (`MinMaxScaler` + `Ridge`), hyperparameter search (`tune_ridge_cfo`), and DAG-scheduled `AutoRegressor` / `AutoClassifier` |
+| `src/examples/browser` | Foreign-library glue compiled to JavaScript for the interactive decision-surface playground on the site |
 
-Run the tour from the repository root:
+Run the native examples from the repository root:
 
 ```bash
 moon run src/examples/01-ml-tour --target native
+moon run src/examples/02-classification-bench --target native
+moon run src/examples/03-clustering-and-pca --target native
+moon run src/examples/04-pipeline-and-opt-automl --target native
 ```
+
+## Consistency
+
+Numerical parity is checked in `src/ml_test.mbt` and `src/diff_sklearn_test.mbt` against `scikit-learn 1.8` reference outputs:
+
+| Family | Estimators / metrics | Parity tolerance |
+| :-- | :-- | :-- |
+| Preprocessing | `StandardScaler`, `MinMaxScaler`, `RobustScaler` (`transform` & `inverse_transform`), `PolynomialFeatures` | `<= 1e-9` (`1e-12` for polynomial expansion) |
+| Linear & kernel | `OLS`, `Ridge`, `Lasso`, `ElasticNet`, `LogisticRegression`, `SoftmaxRegression`, `SVC`, `SVR`, `GaussianNB` | `<= 1e-6` (`1e-5` Lasso, `1e-4` Logistic proba, `1e-9` GaussianNB) |
+| Trees & GBDT | `DecisionTree`, `RandomForest`, `ExtraTrees`, `GBDT` (`Exact`, `Histogram`, `SecondOrder`, `Symmetric`) | `R² > 0.85–0.99` on benchmark fixtures |
+| Clustering & PCA | `KMeans`, `DBSCAN`, `GMM`, `AgglomerativeClustering`, `PCA` (`inverse_transform`), `silhouette_score` | `<= 1e-6` (`PCA`), `<= 1e-9` (`silhouette_score`) |
+| Metrics & CV | `confusion_matrix`, `precision_recall_f1`, `roc_auc_score`, `log_loss`, `StratifiedKFold` | `<= 1e-12` (`1e-9` `log_loss`), exact matrix counts |
 
 ## Machine-checked laws
 
-`moonml/laws` states four algebraic laws (`train_test_partition_exact`, `kfold_bounds_valid`, `tree_depth_bounded`, `ridge_alpha_strictly_positive`) with preconditions and postconditions that can be discharged by a proof tool.
+`moonml/laws` defines **21** formal theorems discharged by Z3 via `moon prove src/laws`:
+
+- Partitioning & CV: `train_test_partition_exact`, `kfold_bounds_valid`, `stratified_fold_nonempty`, `confusion_matrix_sum_exact`
+- Model bounds: `tree_depth_bounded`, `ridge_alpha_strictly_positive`, `minmax_clip_bounds`, `class_index_valid`, `knn_k_bounded`, `law_knn_k_valid`
+- Boosting & trees: `law_hist_subtraction_conserved`, `law_monotone_leaf_bounds_disjoint`, `law_oblivious_bitmask_in_bounds`, `law_cat_split_nonempty`, `law_tree_shap_interaction_idx`
+- Conformal, fairness & tuning: `law_conformal_quantile_idx`, `law_mondrian_quantile_idx`, `law_cv_plus_rank_bounded`, `law_halving_budget_bounded`, `law_fairness_diff_bounded`, `law_knob_merge_idempotent`
+
+In addition, `scripts/verify_formal.py` verifies **12** continuous optimality & KKT proofs:
+
+- **6 Z3 proofs**: Lasso soft-thresholding KKT optimality, Ridge Hessian strict positive definiteness, KMeans squared-distance non-negativity & zero-iff-equal, `R² <= 1.0` upper bound, RBF kernel distance symmetry & non-negativity, binary hinge loss non-negativity & margin saturation.
+- **6 SymPy proofs**: Ridge closed-form stationary point, logistic sigmoid derivative & symmetry, logistic NLL gradient & Hessian, CART SSE split gain non-negative identity, softmax log-sum-exp shift invariance, Gaussian NB posterior normalization.
 
 ## Conformance
 
 CI (`.github/workflows/ci.yml`) runs across `ubuntu-26.04`, `macos-26`, and `windows-2025`:
 
-- `moon check --target all --deny-warn`, `moon build --target all`, and `moon test --target all`
-- `moon prove src/laws` with Z3 (Linux) and `scripts/verify_formal.py` (Z3 and SymPy formal checks)
-- Native execution of `src/examples/*`, `moon fmt` cleanliness, `moon info --target all` interface sync, `agentskills validate` on `docs/skills/*`, and `scripts/check_snippets.py`
+- `moon check --target all --deny-warn`, `moon build --target all`, and `moon test --target all` (**80/80** passing on each of `wasm`, `wasm-gc`, `js`, and `native`)
+- `moon prove src/laws` with Z3 (Linux) and `scripts/verify_formal.py` (6 Z3 + 6 SymPy continuous proofs)
+- Native execution of `src/examples/01-*` through `04-*`, JS build of `src/examples/browser`
+- `moon fmt` cleanliness, `moon info --target all` interface sync, `agentskills validate` on `docs/skills/*`
+- `scripts/check_snippets.py`, `scripts/gen_api.py && git diff --exit-code docs/api.html`, and `scripts/check_site.py`
 
 ## License
 

@@ -25,9 +25,12 @@
       </a>
       <span class="mast-meta">v<!--gen:version-->0.6.0<!--/gen--> &middot; wasm &middot; wasm-gc &middot; js &middot; native</span>
       <div class="tools">
-        <button class="toolbtn" id="theme-button" type="button" aria-label="Toggle light or dark theme">
+        <button class="toolbtn" id="theme-button" type="button" aria-label="Theme: System (click for Light)">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor" stroke="none"/></svg>
-          <span class="toolbtn__label" data-theme-label>Light</span>
+          <span class="toolbtn__label" data-theme-label>System</span>
+        </button>
+        <button class="toolbtn" id="lang-button" type="button" aria-label="Switch to Chinese">
+          <span class="toolbtn__label" data-lang-label>EN</span>
         </button>
         <a class="repo-link" href="https://github.com/moonbitstack/moonml" target="_blank" rel="noopener" aria-label="GitHub repository">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.1-.9-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4a3.1 3.1 0 0 1 .8-2.1c-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.6v2.3c0 .2.1.5.5.4A8 8 0 0 0 8 .2z"/></svg>
@@ -38,10 +41,10 @@
   </div>
   <div class="mast-nav">
     <nav class="mast-inner mainnav" aria-label="Primary">
-      <a href="index.html"><span>Overview</span></a>
-      <a href="guide.html"><span>Guide</span></a>
-      <a href="api.html" aria-current="page"><span>Reference</span></a>
-      <a href="playground.html"><span>Playground</span></a>
+      <a href="index.html"><span data-en="Overview" data-zh="概览">Overview</span></a>
+      <a href="guide.html"><span data-en="Guide" data-zh="指南">Guide</span></a>
+      <a href="api.html" aria-current="page"><span data-en="Reference" data-zh="参考">Reference</span></a>
+      <a href="playground.html"><span data-en="Playground" data-zh="演练场">Playground</span></a>
     </nav>
   </div>
 </header>

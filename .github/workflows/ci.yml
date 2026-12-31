@@ -84,6 +84,18 @@ jobs:
         if: runner.os == 'Linux'
         run: python3 scripts/check_snippets.py
 
+      - name: docs API reference is up to date
+        if: runner.os == 'Linux'
+        run: python3 scripts/gen_api.py && git diff --exit-code docs/api.html
+
+      - name: docs site checks
+        if: runner.os == 'Linux'
+        run: python3 scripts/check_site.py
+
+      - name: browser foreign library builds
+        if: runner.os == 'Linux'
+        run: moon build --target js --release src/examples/browser
+
   conformance:
     permissions:
       contents: read
